@@ -22,6 +22,13 @@ object CrashLog {
 
     /** Catches anything that would end the process, and writes it down. */
     fun install(context: Context) {
+        // Read the version now, while the process is healthy. A crash report
+        // that does not say which build produced it is half a report.
+        val version = try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        } catch (t: Throwable) {
+            null
+        }
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             try {
@@ -31,6 +38,7 @@ object CrashLog {
                     append("\n")
                     append("${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} ")
                     append("(API ${Build.VERSION.SDK_INT})\n")
+                    append("App version: ${version ?: "unknown"}\n")
                     append("App targets API ${context.applicationInfo.targetSdkVersion}\n")
                     append("Thread: ${thread.name}\n\n")
                     append(android.util.Log.getStackTraceString(error))

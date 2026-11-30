@@ -3,6 +3,15 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// One place for the version. It names the APK file as well, so a build can
+// always be told apart from the one before it.
+val appVersionName = "1.8"
+val appVersionCode = 9
+
+base {
+    archivesName = "WiiRemoteProbe-$appVersionName"
+}
+
 android {
     namespace = "com.wiiprobe"
     compileSdk = 37
@@ -10,8 +19,8 @@ android {
     defaultConfig {
         applicationId = "com.wiiprobe"
         minSdk = 26
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = appVersionCode
+        versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
