@@ -6,8 +6,10 @@ import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothDevice
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.Settings
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.wiiprobe.bt.CapabilityProbe
@@ -123,7 +125,26 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * A permission the app does not need on a modern phone, but which some
+     * phones still want before they hand back any scan result. The Devices
+     * screen offers it only when a scan has found nothing.
+     */
+    fun fallbackPermissions(): Array<String> = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+
+    /** Opens the system Location screen, so the user can switch Location on. */
+    fun openLocationSettings() {
+        try {
+            val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        } catch (t: Throwable) {
+            LogStore.fail(TAG, "Could not open the Location settings", t)
+        }
+    }
+
     fun refreshPermissions() {
+        scanner.refreshReport()
         val missing = requiredPermissions().filter {
             context.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
         }

@@ -8,7 +8,13 @@
         android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
         android:maxSdkVersion="30" />
-    <!-- Android 11 and earlier needed a location permission for a classic scan. -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
-        android:maxSdkVersion="30" />
+    <!--
+      Android 11 and earlier needed a location permission for a classic scan.
+      This one is NOT capped at API 30, on purpose. BLUETOOTH_SCAN carries the
+      neverForLocation flag, so a modern phone should not need it. Some phones
+      still hand back no scan results without it, so the app keeps it as a
+      fallback that the user can grant from the Devices screen when a scan
+      finds nothing.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 </manifest>

@@ -7,14 +7,19 @@
 
       BLUETOOTH_SCAN is a runtime permission. It covers classic discovery, so
       the app can find a Wii Remote that is in discoverable mode.
-      Do not add android:usesPermissionFlags="neverForLocation" here: that flag
-      filters out results the system thinks can show a location, and it has no
-      benefit for this app.
+
+      The neverForLocation flag is important. Without it, Android treats a
+      scan as a way to work out where the phone is. The app must then also
+      hold a location permission, and on many phones the Location switch must
+      be on as well, or the system hands back no results at all and reports
+      no error. This app never uses a scan for location, so the flag states
+      that and the location rules stop applying.
 
       BLUETOOTH_CONNECT is a runtime permission. It covers createBond(),
       setPin(), getName() and the socket calls.
     -->
-    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
     <!--

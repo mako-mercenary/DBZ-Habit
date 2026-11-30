@@ -149,6 +149,7 @@ private fun DevicesScreen(vm: WiiProbeViewModel) {
     val devices by vm.scanner.devices.collectAsStateWithLifecycle()
     val scanning by vm.scanner.scanning.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
+    val scan by vm.scanner.report.collectAsStateWithLifecycle()
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
@@ -156,6 +157,10 @@ private fun DevicesScreen(vm: WiiProbeViewModel) {
 
     val bluetoothLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
+    ) { vm.refreshPermissions() }
+
+    val locationLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions(),
     ) { vm.refreshPermissions() }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -183,7 +188,9 @@ private fun DevicesScreen(vm: WiiProbeViewModel) {
         Section("Scan") {
             Note(
                 "Put the remote in pairing mode first, then scan. The four lights blink for " +
-                    "about 20 seconds, and the remote answers a scan only while they blink.",
+                    "about 20 seconds, and the remote answers a scan only while they blink. " +
+                    "One Android scan lasts about 12 seconds, so the app runs up to " +
+                    "${com.wiiprobe.bt.WiiScanner.MAX_PASSES} in a row to cover the whole window.",
             )
             Row {
                 Button(
@@ -196,9 +203,69 @@ private fun DevicesScreen(vm: WiiProbeViewModel) {
             if (scanning) Note("Scanning ...")
         }
 
+        // A scan that finds nothing looks the same as a scan Android never
+        // allowed to run. This block tells the two apart.
+        Section("Scan report") {
+            KeyValue(
+                "Nearby devices",
+                if (scan.scanPermission) "granted" else "DENIED",
+                if (scan.scanPermission) StatusColors.good else StatusColors.fail,
+            )
+            KeyValue(
+                "neverForLocation",
+                if (scan.neverForLocation) "yes, Location is not needed" else "no",
+                if (scan.neverForLocation) StatusColors.good else StatusColors.warn,
+            )
+            KeyValue(
+                "Location switch",
+                if (scan.locationServicesOn) "on" else "OFF",
+                if (scan.locationServicesOn) StatusColors.good else StatusColors.warn,
+            )
+            KeyValue(
+                "Location permission",
+                if (scan.locationPermission) "granted" else "not granted",
+            )
+            KeyValue("Last startDiscovery", scan.startResult)
+            KeyValue("Scan passes", "${scan.passes} of ${com.wiiprobe.bt.WiiScanner.MAX_PASSES}")
+            KeyValue(
+                "Devices that answered",
+                "${scan.foundBroadcasts} report(s), ${scan.newAddresses} new address(es)",
+                if (scan.foundBroadcasts > 0) StatusColors.good else StatusColors.warn,
+            )
+
+            scan.blocker?.let {
+                Note(it)
+            }
+
+            if (scan.passes > 0 && scan.foundBroadcasts == 0) {
+                Note(
+                    "Not one device answered the scan, not even headphones or another phone. " +
+                        "That points at the scan itself, not at the remote. Try the two " +
+                        "buttons below, then scan again.",
+                )
+            }
+
+            Row(Modifier.padding(top = 6.dp)) {
+                if (!scan.locationServicesOn) {
+                    OutlinedButton(onClick = { vm.openLocationSettings() }) { Text("Location settings") }
+                    Spacer(Modifier.padding(horizontal = 4.dp))
+                }
+                if (!scan.locationPermission) {
+                    OutlinedButton(onClick = { locationLauncher.launch(vm.fallbackPermissions()) }) {
+                        Text("Also grant location")
+                    }
+                }
+            }
+        }
+
         Section("Devices (${devices.size})") {
             if (devices.isEmpty()) {
                 Note("Nothing found yet.")
+            } else if (devices.none { it.fromScan }) {
+                Note(
+                    "Every device below is one this phone already knows. None of them " +
+                        "answered the scan.",
+                )
             }
             devices.sortedByDescending { it.likelyWiiRemote }.forEach { device ->
                 DeviceRow(device, device.address == selected) { vm.select(device) }
@@ -234,8 +301,16 @@ private fun DeviceRow(device: FoundDevice, selected: Boolean, onClick: () -> Uni
                 color = if (device.likelyWiiRemote) StatusColors.good else MaterialTheme.colorScheme.onSurface,
             )
             Spacer(Modifier.weight(1f))
-            if (device.bonded) {
-                Text("paired", style = MaterialTheme.typography.labelSmall, color = StatusColors.warn)
+            val marks = buildList {
+                if (device.fromScan) add("seen in scan")
+                if (device.bonded) add("paired")
+            }
+            if (marks.isNotEmpty()) {
+                Text(
+                    marks.joinToString(", "),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (device.fromScan) StatusColors.good else StatusColors.warn,
+                )
             }
         }
         Mono(

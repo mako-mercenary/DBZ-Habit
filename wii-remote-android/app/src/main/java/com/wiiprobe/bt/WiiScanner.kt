@@ -1,5 +1,6 @@
 package com.wiiprobe.bt
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
@@ -7,6 +8,10 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.location.LocationManager
+import android.os.Build
 import androidx.core.content.ContextCompat
 import com.wiiprobe.log.LogStore
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,10 +26,47 @@ data class FoundDevice(
     val majorClass: Int,
     val rssi: Int?,
     val bonded: Boolean,
+    val fromScan: Boolean,
     val likelyWiiRemote: Boolean,
     val whyWiiRemote: String,
 ) {
     val label: String get() = name ?: "(no name)"
+}
+
+/**
+ * Everything the app can measure about the last scan.
+ *
+ * A scan that finds nothing looks the same as a scan that was never allowed
+ * to run. This report tells the two apart, so the user does not have to
+ * guess, and neither does anyone reading the log.
+ */
+data class ScanReport(
+    val scanPermission: Boolean = false,
+    val connectPermission: Boolean = false,
+    val locationPermission: Boolean = false,
+    val neverForLocation: Boolean = false,
+    val locationServicesOn: Boolean = true,
+    val startResult: String = "not tried yet",
+    val passes: Int = 0,
+    val foundBroadcasts: Int = 0,
+    val newAddresses: Int = 0,
+    val running: Boolean = false,
+) {
+    /**
+     * The reason a scan can be expected to find nothing, or null if the app
+     * can see no reason and the remote is simply not answering.
+     */
+    val blocker: String?
+        get() = when {
+            !scanPermission ->
+                "The Nearby devices permission is not granted, so Android will not scan."
+            !locationServicesOn && !neverForLocation ->
+                "Location is switched off, and this build asks to scan without the " +
+                    "neverForLocation flag, so Android hands back no results."
+            !locationServicesOn && !locationPermission && Build.VERSION.SDK_INT < 31 ->
+                "Location is switched off. Android 11 and earlier need it for a classic scan."
+            else -> null
+        }
 }
 
 /**
@@ -34,10 +76,9 @@ data class FoundDevice(
  * must press SYNC, or 1 and 2 together, and then start the scan. The lights
  * blink for about 20 seconds.
  *
- * The app marks a device as a likely Wii Remote on three signs:
- *   - the name, which is "Nintendo RVL-CNT-01" on the original remote,
- *   - the class of device, which is 0x002504, "peripheral, gamepad",
- *   - the first three bytes of the address, which Nintendo owns.
+ * One classic scan runs for about 12 seconds, which is shorter than the
+ * window the remote gives. So the app runs the scan again, up to [MAX_PASSES]
+ * times, until the user stops it or a Wii Remote appears.
  */
 class WiiScanner(
     private val context: Context,
@@ -49,7 +90,11 @@ class WiiScanner(
     private val _scanning = MutableStateFlow(false)
     val scanning: StateFlow<Boolean> = _scanning.asStateFlow()
 
+    private val _report = MutableStateFlow(ScanReport())
+    val report: StateFlow<ScanReport> = _report.asStateFlow()
+
     private var receiver: BroadcastReceiver? = null
+    private var wantScan = false
 
     @SuppressLint("MissingPermission")
     fun start(): Boolean {
@@ -61,40 +106,62 @@ class WiiScanner(
             LogStore.fail(TAG, "Bluetooth is off. Turn it on and scan again.")
             return false
         }
+
+        wantScan = true
+        _report.value = readConditions().copy(running = true)
+        reportConditions()
         register()
         loadBonded()
-        return try {
-            if (a.isDiscovering) {
-                a.cancelDiscovery()
-                LogStore.trace(TAG, "Stopped a scan that was already running.")
-            }
-            val started = a.startDiscovery()
-            if (started) {
-                _scanning.value = true
-                LogStore.info(TAG, "Scan started. Put the remote in pairing mode now.")
-            } else {
-                LogStore.fail(
-                    TAG,
-                    "startDiscovery() returned false. The usual cause is a missing " +
-                        "BLUETOOTH_SCAN permission, or a missing location permission on " +
-                        "Android 11 and earlier.",
-                )
-            }
-            started
-        } catch (t: Throwable) {
-            LogStore.fail(TAG, "startDiscovery() threw", t)
-            false
+        return beginPass(a, first = true)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun beginPass(a: BluetoothAdapter, first: Boolean): Boolean = try {
+        if (a.isDiscovering) {
+            a.cancelDiscovery()
+            LogStore.trace(TAG, "Stopped a scan that was already running.")
         }
+        val started = a.startDiscovery()
+        val pass = _report.value.passes + 1
+        _report.value = _report.value.copy(
+            startResult = if (started) "startDiscovery() returned true" else "startDiscovery() returned false",
+            passes = pass,
+        )
+        if (started) {
+            _scanning.value = true
+            if (first) {
+                LogStore.info(TAG, "Scan pass $pass started. Put the remote in pairing mode now.")
+            } else {
+                LogStore.info(TAG, "Scan pass $pass started.")
+            }
+        } else {
+            _scanning.value = false
+            wantScan = false
+            LogStore.fail(
+                TAG,
+                "startDiscovery() returned false. The usual causes are a missing Nearby " +
+                    "devices permission, or another app holding the radio.",
+            )
+        }
+        started
+    } catch (t: Throwable) {
+        wantScan = false
+        _scanning.value = false
+        _report.value = _report.value.copy(startResult = "startDiscovery() threw: ${LogStore.describe(t)}")
+        LogStore.fail(TAG, "startDiscovery() threw", t)
+        false
     }
 
     @SuppressLint("MissingPermission")
     fun stop() {
+        wantScan = false
         try {
             adapter?.takeIf { it.isDiscovering }?.cancelDiscovery()
         } catch (t: Throwable) {
             LogStore.warn(TAG, "cancelDiscovery() threw: ${LogStore.describe(t)}")
         }
         _scanning.value = false
+        _report.value = _report.value.copy(running = false)
     }
 
     fun release() {
@@ -105,6 +172,17 @@ class WiiScanner(
         }
     }
 
+    /** Re-reads the permissions and the Location switch, without scanning. */
+    fun refreshReport() {
+        _report.value = readConditions().copy(
+            startResult = _report.value.startResult,
+            passes = _report.value.passes,
+            foundBroadcasts = _report.value.foundBroadcasts,
+            newAddresses = _report.value.newAddresses,
+            running = _report.value.running,
+        )
+    }
+
     /** Adds the devices that are already paired with this phone. */
     @SuppressLint("MissingPermission")
     fun loadBonded() {
@@ -112,11 +190,81 @@ class WiiScanner(
         try {
             val bonded = a.bondedDevices ?: emptySet()
             LogStore.info(TAG, "This phone has ${bonded.size} paired device(s).")
-            bonded.forEach { add(it, rssi = null) }
+            bonded.forEach { add(it, rssi = null, fromScan = false) }
         } catch (t: Throwable) {
             LogStore.fail(TAG, "getBondedDevices() threw", t)
         }
     }
+
+    // ---- conditions ------------------------------------------------------
+
+    private fun readConditions(): ScanReport = ScanReport(
+        scanPermission = granted(
+            if (Build.VERSION.SDK_INT >= 31) Manifest.permission.BLUETOOTH_SCAN else PERMISSION_BLUETOOTH_ADMIN,
+        ),
+        connectPermission = granted(
+            if (Build.VERSION.SDK_INT >= 31) Manifest.permission.BLUETOOTH_CONNECT else PERMISSION_BLUETOOTH,
+        ),
+        locationPermission = granted(Manifest.permission.ACCESS_FINE_LOCATION),
+        neverForLocation = neverForLocationDeclared(),
+        locationServicesOn = locationServicesOn(),
+    )
+
+    private fun granted(permission: String): Boolean =
+        context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+
+    /**
+     * True if this build asks for BLUETOOTH_SCAN with the neverForLocation
+     * flag. The app reads its own manifest rather than assuming, because the
+     * answer decides whether the Location switch matters.
+     */
+    private fun neverForLocationDeclared(): Boolean = try {
+        val info: PackageInfo = context.packageManager.getPackageInfo(
+            context.packageName,
+            PackageManager.GET_PERMISSIONS,
+        )
+        val names = info.requestedPermissions
+        val flags = info.requestedPermissionsFlags
+        var result = false
+        if (names != null && flags != null) {
+            for (i in names.indices) {
+                if (names[i] == Manifest.permission.BLUETOOTH_SCAN && i < flags.size) {
+                    result = (flags[i] and FLAG_NEVER_FOR_LOCATION) != 0
+                }
+            }
+        }
+        result
+    } catch (t: Throwable) {
+        LogStore.trace(TAG, "Cannot read the app's own permission flags: ${LogStore.describe(t)}")
+        false
+    }
+
+    private fun locationServicesOn(): Boolean = try {
+        val manager = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+        when {
+            manager == null -> true
+            Build.VERSION.SDK_INT >= 28 -> manager.isLocationEnabled
+            else -> manager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
+                manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+        }
+    } catch (t: Throwable) {
+        LogStore.trace(TAG, "Cannot read the Location switch: ${LogStore.describe(t)}")
+        true
+    }
+
+    private fun reportConditions() {
+        val r = _report.value
+        LogStore.info(
+            TAG,
+            "Scan conditions: scan permission=${r.scanPermission}, connect permission=" +
+                "${r.connectPermission}, location permission=${r.locationPermission}, " +
+                "neverForLocation=${r.neverForLocation}, Location switch=" +
+                if (r.locationServicesOn) "on." else "OFF.",
+        )
+        r.blocker?.let { LogStore.fail(TAG, "A scan cannot work now. $it") }
+    }
+
+    // ---- the receiver ----------------------------------------------------
 
     private fun register() {
         if (receiver != null) return
@@ -125,14 +273,17 @@ class WiiScanner(
             override fun onReceive(c: Context?, intent: Intent?) {
                 when (intent?.action) {
                     BluetoothDevice.ACTION_FOUND -> {
+                        _report.value = _report.value.copy(
+                            foundBroadcasts = _report.value.foundBroadcasts + 1,
+                        )
                         val device = intent.deviceExtra() ?: return
                         val rssi = intent.getShortExtra(BluetoothDevice.EXTRA_RSSI, Short.MIN_VALUE)
                             .takeIf { it != Short.MIN_VALUE }?.toInt()
-                        add(device, rssi)
+                        add(device, rssi, fromScan = true)
                     }
 
                     BluetoothDevice.ACTION_NAME_CHANGED -> {
-                        intent.deviceExtra()?.let { add(it, rssi = null) }
+                        intent.deviceExtra()?.let { add(it, rssi = null, fromScan = true) }
                     }
 
                     BluetoothAdapter.ACTION_DISCOVERY_STARTED -> {
@@ -140,10 +291,7 @@ class WiiScanner(
                         LogStore.trace(TAG, "The system reports the scan is running.")
                     }
 
-                    BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> {
-                        _scanning.value = false
-                        LogStore.info(TAG, "The scan finished. ${_devices.value.size} device(s) in the list.")
-                    }
+                    BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> onPassFinished()
                 }
             }
         }
@@ -159,7 +307,49 @@ class WiiScanner(
     }
 
     @SuppressLint("MissingPermission")
-    private fun add(device: BluetoothDevice, rssi: Int?) {
+    private fun onPassFinished() {
+        val r = _report.value
+        val wii = _devices.value.count { it.likelyWiiRemote && it.fromScan }
+        LogStore.info(
+            TAG,
+            "Scan pass ${r.passes} finished. ${r.foundBroadcasts} device report(s) arrived, " +
+                "${r.newAddresses} different address(es), $wii of them look like a Wii Remote.",
+        )
+
+        if (r.foundBroadcasts == 0 && r.passes == 1) {
+            LogStore.warn(
+                TAG,
+                "Not one device answered, not even a phone or a pair of headphones. That " +
+                    "points at the scan itself, not at the remote. " +
+                    (r.blocker ?: "Check the Scan report on the Devices screen."),
+            )
+        }
+
+        val a = adapter
+        if (wantScan && wii == 0 && r.passes < MAX_PASSES && a != null) {
+            LogStore.info(
+                TAG,
+                "No Wii Remote yet, so the app scans again. One pass lasts about 12 seconds, " +
+                    "and the remote blinks for about 20.",
+            )
+            beginPass(a, first = false)
+            return
+        }
+
+        wantScan = false
+        _scanning.value = false
+        _report.value = _report.value.copy(running = false)
+        if (wii == 0) {
+            LogStore.warn(
+                TAG,
+                "The scan found no Wii Remote. Press SYNC, or 1 and 2 together, so the four " +
+                    "lights blink, and scan again while they are still blinking.",
+            )
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun add(device: BluetoothDevice, rssi: Int?, fromScan: Boolean) {
         val name = try {
             device.name
         } catch (t: Throwable) {
@@ -187,32 +377,39 @@ class WiiScanner(
             majorClass = majorClass,
             rssi = rssi,
             bonded = bonded,
+            fromScan = fromScan,
             likelyWiiRemote = reasons.isNotEmpty(),
             whyWiiRemote = if (reasons.isEmpty()) "No sign of a Wii Remote." else reasons.joinToString("; "),
         )
 
         val current = _devices.value
         val existing = current.indexOfFirst { it.address == found.address }
-        _devices.value = if (existing >= 0) {
-            current.toMutableList().apply {
-                // Keep a name and an RSSI that an earlier report already gave.
-                val old = this[existing]
+        if (existing >= 0) {
+            val old = current[existing]
+            _devices.value = current.toMutableList().apply {
                 this[existing] = found.copy(
                     name = found.name ?: old.name,
                     rssi = found.rssi ?: old.rssi,
+                    fromScan = found.fromScan || old.fromScan,
                 )
             }
-        } else {
-            LogStore.info(
-                TAG,
-                "Found ${found.address} \"${found.label}\" class=0x%06X rssi=%s %s".format(
-                    deviceClass,
-                    rssi?.toString() ?: "-",
-                    if (found.likelyWiiRemote) "LIKELY WII REMOTE (${found.whyWiiRemote})" else "",
-                ),
-            )
-            current + found
+            return
         }
+
+        if (fromScan) {
+            _report.value = _report.value.copy(newAddresses = _report.value.newAddresses + 1)
+        }
+        LogStore.info(
+            TAG,
+            "Found %s \"%s\" class=0x%06X rssi=%s %s".format(
+                found.address,
+                found.label,
+                deviceClass,
+                rssi?.toString() ?: "-",
+                if (found.likelyWiiRemote) "LIKELY WII REMOTE (${found.whyWiiRemote})" else "",
+            ),
+        )
+        _devices.value = current + found
     }
 
     @Suppress("DEPRECATION")
@@ -221,6 +418,15 @@ class WiiScanner(
 
     companion object {
         private const val TAG = "Scan"
+
+        /** How many times in a row the app runs the scan before it gives up. */
+        const val MAX_PASSES = 3
+
+        /** PackageInfo.REQUESTED_PERMISSION_NEVER_FOR_LOCATION, added in API 31. */
+        private const val FLAG_NEVER_FOR_LOCATION = 0x00010000
+
+        private const val PERMISSION_BLUETOOTH = "android.permission.BLUETOOTH"
+        private const val PERMISSION_BLUETOOTH_ADMIN = "android.permission.BLUETOOTH_ADMIN"
 
         /** The class of device that an original Wii Remote reports. */
         const val WII_REMOTE_CLASS = 0x002504
