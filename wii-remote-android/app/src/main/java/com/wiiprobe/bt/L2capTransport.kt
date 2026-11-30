@@ -108,6 +108,7 @@ class L2capTransport(private val device: BluetoothDevice) {
     fun open(): Outcome {
         attempts.clear()
         logEnvironment()
+        logOwnership()
 
         for (strategy in strategies()) {
             val interruptSocket = tryStrategy(strategy, WiiProtocol.PSM_HID_INTERRUPT) ?: continue
@@ -175,6 +176,43 @@ class L2capTransport(private val device: BluetoothDevice) {
 
     private fun record(strategy: String, psm: Int, opened: Boolean, detail: String) {
         attempts += AttemptResult(strategy, psm, opened, detail)
+    }
+
+    /**
+     * Says whether the system already holds this remote.
+     *
+     * Android connects a bonded HID device to its own HID host by itself.
+     * That host takes the two HID channels, PSM 0x11 and PSM 0x13, which are
+     * the only channels this app wants. While the system owns them, no
+     * attempt below can work, whatever the non-SDK rules allow.
+     *
+     * The way out is to remove the bond. An unbonded Wii Remote in 1+2 mode
+     * accepts a plain L2CAP connection with no pairing at all, which is how
+     * every desktop Wii Remote library works.
+     */
+    @SuppressLint("MissingPermission")
+    private fun logOwnership() {
+        val bonded = runCatching { device.bondState == BluetoothDevice.BOND_BONDED }.getOrNull()
+        val aclConnected = runCatching {
+            BluetoothDevice::class.java.getMethod("isConnected").invoke(device) as? Boolean
+        }.getOrNull()
+
+        LogStore.info(
+            TAG,
+            "Before the attempts: bonded=${bonded ?: "unknown"}, " +
+                "already connected=${aclConnected ?: "cannot tell"}.",
+        )
+
+        if (aclConnected == true || bonded == true) {
+            LogStore.warn(
+                TAG,
+                "Android's own HID host takes a bonded remote as soon as it appears, and it " +
+                    "holds PSM 0x11 and 0x13. Those are the channels this app needs, so a " +
+                    "direct attempt is expected to be refused while the remote stays paired. " +
+                    "Use \"Forget, then connect directly\" on the Pair screen: an unbonded " +
+                    "remote in 1+2 mode accepts a channel with no pairing at all.",
+            )
+        }
     }
 
     private fun logEnvironment() {

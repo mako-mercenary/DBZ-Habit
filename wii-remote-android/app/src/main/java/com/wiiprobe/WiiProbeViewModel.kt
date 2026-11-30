@@ -1,6 +1,7 @@
 package com.wiiprobe
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Application
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
@@ -25,6 +26,7 @@ import com.wiiprobe.bt.WiiScanner
 import com.wiiprobe.input.HidInputMonitor
 import com.wiiprobe.log.LogStore
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -222,6 +224,42 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
     fun pairAndConnect() {
         val device = selectedDevice() ?: return
         pairing.start(device, _mode.value, _hostAddress.value?.address, _forgetFirst.value)
+    }
+
+    /**
+     * Removes the bond first, then opens a channel with no pairing at all.
+     *
+     * This is the route a desktop Wii Remote library uses. A Wii Remote in
+     * 1+2 mode accepts a plain L2CAP connection and needs no link key. It
+     * also keeps Android's own HID host out of the way: that host grabs any
+     * bonded HID device by itself and then holds PSM 0x11 and 0x13, which are
+     * the channels this app needs.
+     */
+    @SuppressLint("MissingPermission")
+    fun forgetThenConnectDirectly() {
+        val device = selectedDevice() ?: return
+        viewModelScope.launch {
+            val bonded = try {
+                device.bondState != BluetoothDevice.BOND_NONE
+            } catch (t: Throwable) {
+                false
+            }
+            if (bonded) {
+                LogStore.info(
+                    TAG,
+                    "Removing the pair first, so Android's HID host lets go of the remote.",
+                )
+                pairing.removeBond(device)
+                delay(2500)
+            }
+            LogStore.info(
+                TAG,
+                "Press 1 and 2 on the remote now if the lights are not blinking. An unbonded " +
+                    "remote answers a channel only while it is in pairing mode.",
+            )
+            session.connect(device)
+            hidInput.refresh()
+        }
     }
 
     /** Skips pairing and goes straight to the data channel. */

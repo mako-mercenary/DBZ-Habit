@@ -127,6 +127,22 @@ constructors each one can see.
 If the lights stop blinking, press the buttons again and scan again. A Wii
 Remote answers nothing once it leaves pairing mode.
 
+### Start here, if you want the motion data
+
+Do **not** pair first. Measured on a Galaxy S26+: pairing works, and then
+Android connects the remote to its own HID host, which holds the two channels
+this app needs and does nothing useful with them. The remote's lights keep
+blinking and no data arrives.
+
+Instead: choose the remote, press 1 and 2 so the lights blink, and use
+**"Forget, then connect directly"** on the Pair screen. A Wii Remote in 1+2
+mode accepts a channel with no pairing and no PIN, and an unpaired remote is
+one Android will not take for itself.
+
+Use the pairing buttons when you want to test the PIN arithmetic itself, or
+when you want the system HID host to try the remote on a phone whose kernel
+has the `hid-wiimote` driver.
+
 ### What to expect
 
 * **The pair itself** usually works. The app supplies the PIN that no keypad

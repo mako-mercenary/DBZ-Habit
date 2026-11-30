@@ -511,6 +511,29 @@ private fun PairScreen(vm: WiiProbeViewModel) {
             }
         }
 
+        Section("Direct route: no pairing at all") {
+            Note(
+                "This is how a desktop Wii Remote program works, and it may be the only route " +
+                    "that reaches the motion data on a phone.",
+            )
+            Note(
+                "A paired Wii Remote is a problem, not a help. Android connects any paired HID " +
+                    "device to its own HID host by itself. You can see that in the phone's " +
+                    "Bluetooth settings, where the remote reads \"Connected\". That host then " +
+                    "holds PSM 0x11 and 0x13, which are the two channels this app needs, so a " +
+                    "direct attempt is refused while the remote stays paired. The lights keep " +
+                    "blinking because nothing ever tells the remote which player it is.",
+            )
+            Note(
+                "A remote in 1+2 mode accepts a channel with no pairing and no PIN. So this " +
+                    "button removes the pair first, then opens a channel straight away. Press " +
+                    "1 and 2 so the lights blink, then tap it.",
+            )
+            Button(onClick = { vm.forgetThenConnectDirectly() }, enabled = selected != null) {
+                Text("Forget, then connect directly")
+            }
+        }
+
         Section("The privileged route, for the record") {
             Note(
                 "Android keeps its own HID host in BluetoothHidHost. That class is a system " +

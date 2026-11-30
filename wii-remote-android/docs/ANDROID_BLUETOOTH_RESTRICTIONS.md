@@ -218,6 +218,48 @@ answer is "no sign of it", not proof.
 
 ---
 
+### 2.9 Measured on hardware: pairing makes the direct route worse
+
+This came from a test on a Samsung Galaxy S26+ with a genuine
+`Nintendo RVL-CNT-01`, and it changes the advice above.
+
+What worked: the app computed the six PIN bytes, `setPin(byte[])` was
+accepted, and the bond state reached `BONDED`. **Automatic binary PIN pairing
+works on a current Samsung phone.** The pairing request arrived as
+`PAIRING_VARIANT_PIN`, as a Bluetooth 2.0 device should produce.
+
+What happened next was not expected. Android's Bluetooth settings then showed
+the remote as **"Connected"**, with a gamepad icon. The system HID host had
+taken the remote by itself, because Android connects any bonded HID device
+without being asked.
+
+That is bad in two ways:
+
+1. **Nothing useful comes of it.** The four lights on the remote keep
+   blinking. They stop only when a host sends output report `0x11` to say
+   which player the remote is. Android's generic HID driver does not know the
+   Wii Remote's vendor report set, so it never sends anything, and no input
+   device appears. The remote is "connected" and silent.
+
+2. **It shuts the direct route.** The system HID host holds PSM `0x11` and
+   PSM `0x13`. Those are exactly the two channels this app needs. While the
+   system owns them, no L2CAP attempt can work, whatever the non-SDK rules
+   would otherwise allow.
+
+So on Android, **a paired Wii Remote is a problem, not a step forward**,
+unless the kernel happens to have `hid-wiimote`.
+
+The way round it is the one every desktop library already uses: do not pair
+at all. A Wii Remote in 1+2 mode accepts a plain L2CAP connection with no
+link key and no PIN. With no bond, Android's HID host has no reason to take
+the remote, and the channels stay free. The app now offers this directly, as
+"Forget, then connect directly" on the Pair screen, and it warns in the log
+whenever an attempt starts while the remote is still bonded or already
+connected.
+
+This also means the SYNC-button mode, which exists to create a lasting bond,
+is the wrong mode for an app that wants the raw protocol. Use 1+2.
+
 ## 3. Notes for modern Samsung phones
 
 * One UI hides the Bluetooth address from apps in the same way as stock
@@ -229,6 +271,9 @@ answer is "no sign of it", not proof.
 * Samsung phones pair a Wii Remote as a game controller in some builds. Look
   in the Checks screen for a Nintendo input device. If one is there, the
   kernel has a driver for it and the Buttons screen shows real key events.
+* A Galaxy S26+ paired the remote correctly with the app's PIN, then connected
+  it to the system HID host, where it sat doing nothing. See 2.9. Use the
+  "Forget, then connect directly" route instead.
 * A stale link key is the most common failure. The remote drops its key
   often, and then the phone and the remote disagree. Switch
   "Forget the remote first" on, which the app does by default.
