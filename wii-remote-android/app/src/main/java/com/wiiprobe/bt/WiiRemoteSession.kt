@@ -85,11 +85,27 @@ class WiiRemoteSession(private val scope: CoroutineScope) {
     val state: StateFlow<RemoteState> = _state.asStateFlow()
 
     private var link: WiiLink? = null
+    private var opening = false
     private var readJob: Job? = null
     private var rateJob: Job? = null
 
     /** Opens the link and starts reading. Returns when the link is open or has failed. */
     suspend fun connect(device: BluetoothDevice) {
+        // One attempt at a time. Two at once fight over the same two channels
+        // and write every line of the log twice.
+        if (opening) {
+            LogStore.warn(TAG, "A connection attempt is already running. Ignoring this one.")
+            return
+        }
+        opening = true
+        try {
+            connectInternal(device)
+        } finally {
+            opening = false
+        }
+    }
+
+    private suspend fun connectInternal(device: BluetoothDevice) {
         disconnect()
         _state.value = RemoteState(stage = LinkStage.OPENING, deviceAddress = device.address)
 

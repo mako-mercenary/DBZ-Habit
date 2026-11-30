@@ -5,8 +5,8 @@ plugins {
 
 // One place for the version. It names the APK file as well, so a build can
 // always be told apart from the one before it.
-val appVersionName = "1.8"
-val appVersionCode = 9
+val appVersionName = "1.9"
+val appVersionCode = 10
 
 base {
     archivesName = "WiiRemoteProbe-$appVersionName"

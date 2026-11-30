@@ -107,6 +107,7 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
         refreshHostAddress()
         runDiagnostics()
         hidInput.refresh()
+        hidInput.startWatching(context)
     }
 
     // ---- permissions -----------------------------------------------------
@@ -374,6 +375,7 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
     )
 
     override fun onCleared() {
+        hidInput.stopWatching(context)
         session.disconnect()
         scanner.release()
         pairing.release()

@@ -6,6 +6,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Handler
+import android.os.Looper
 import androidx.core.content.ContextCompat
 import com.wiiprobe.log.LogStore
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -169,10 +171,6 @@ class PairingAutomator(
                 "so a person cannot type this PIN.",
         )
 
-        if (forgetFirst && safeBondState(device) != BluetoothDevice.BOND_NONE) {
-            removeBond(device)
-        }
-
         _state.value = PairingState(
             running = true,
             deviceAddress = device.address,
@@ -182,8 +180,28 @@ class PairingAutomator(
             message = "Waiting for the stack to ask for the PIN.",
         )
 
+        if (forgetFirst && safeBondState(device) != BluetoothDevice.BOND_NONE) {
+            removeBond(device)
+            // removeBond() returns long before the stack has finished. Reading
+            // the bond state now gives the old value, and the app used to take
+            // that as "already paired" and never call createBond() at all.
+            LogStore.info(
+                TAG,
+                "Waiting ${REMOVE_SETTLE_MS} ms for the stack to finish removing the pair.",
+            )
+            Handler(Looper.getMainLooper()).postDelayed({ beginBond(device) }, REMOVE_SETTLE_MS)
+            return true
+        }
+        return beginBond(device)
+    }
+
+    /** Starts the bond itself, once any old pair is really gone. */
+    @SuppressLint("MissingPermission")
+    private fun beginBond(device: BluetoothDevice): Boolean {
         return try {
-            if (safeBondState(device) == BluetoothDevice.BOND_BONDED) {
+            val state = safeBondState(device)
+            _state.value = _state.value.copy(bondState = bondStateName(state))
+            if (state == BluetoothDevice.BOND_BONDED) {
                 LogStore.info(TAG, "The remote is already paired. Going straight to the connection step.")
                 _state.value = _state.value.copy(running = false, message = "Already paired.")
                 onBonded(device)
@@ -431,7 +449,7 @@ class PairingAutomator(
         LogStore.info(
             TAG,
             "Bond state of ${device.address}: ${bondStateName(before)} -> ${bondStateName(now)}" +
-                (if (reason >= 0) " (reason code $reason)" else "") +
+                (if (reason >= 0) " because ${unbondReasonName(reason)}" else "") +
                 (if (lossReason >= 0) " (loss: ${lossReasonName(lossReason)})" else ""),
         )
         if (lossReason == BluetoothDevice.BOND_LOSS_REASON_BREDR_AUTH_FAILURE) {
@@ -456,9 +474,16 @@ class PairingAutomator(
             BluetoothDevice.BOND_NONE -> if (before == BluetoothDevice.BOND_BONDING) {
                 LogStore.fail(
                     TAG,
-                    "Pairing failed. The stack went from BONDING back to NONE." +
-                        if (reason >= 0) " Reason code $reason." else "",
+                    "Pairing failed. The stack went from BONDING back to NONE" +
+                        if (reason >= 0) ", because ${unbondReasonName(reason)}." else ".",
                 )
+                if (reason == 4) {
+                    LogStore.warn(
+                        TAG,
+                        "The remote stopped answering. It leaves pairing mode after about 20 " +
+                            "seconds. Press 1 and 2 again so the lights blink, then try at once.",
+                    )
+                }
                 _state.value = _state.value.copy(
                     running = false,
                     message = "Pairing failed. Check whether the PIN mode matches the button you pressed.",
@@ -517,6 +542,26 @@ class PairingAutomator(
             BluetoothDevice.BOND_LOSS_REASON_LE_ENCRYPT_FAILURE -> "LE encryption failed (3)"
             BluetoothDevice.BOND_LOSS_REASON_LE_INCOMING_PAIRING -> "an incoming LE pair replaced it (4)"
             else -> "not reported ($value)"
+        }
+
+        /** How long to wait for removeBond() to finish before pairing again. */
+        const val REMOVE_SETTLE_MS = 1500L
+
+        /**
+         * The reason codes the stack sends with a bond-state change. They have
+         * never been in the SDK, but the values have not moved in many years.
+         */
+        fun unbondReasonName(value: Int): String = when (value) {
+            1 -> "the PIN was wrong, or the remote refused it (AUTH_FAILED)"
+            2 -> "the remote rejected the pair (AUTH_REJECTED)"
+            3 -> "the pair was cancelled (AUTH_CANCELED)"
+            4 -> "the remote went away, usually out of pairing mode (REMOTE_DEVICE_DOWN)"
+            5 -> "a scan was running at the same time (DISCOVERY_IN_PROGRESS)"
+            6 -> "the remote did not answer in time (AUTH_TIMEOUT)"
+            7 -> "too many tries too quickly (REPEATED_ATTEMPTS)"
+            8 -> "the remote cancelled it (REMOTE_AUTH_CANCELED)"
+            9 -> "the app removed the pair (REMOVED)"
+            else -> "code $value"
         }
 
         fun bondStateName(state: Int): String = when (state) {

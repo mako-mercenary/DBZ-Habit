@@ -1,5 +1,9 @@
 package com.wiiprobe.input
 
+import android.content.Context
+import android.hardware.input.InputManager
+import android.os.Handler
+import android.os.Looper
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -52,6 +56,53 @@ class HidInputMonitor {
     private val _events = MutableStateFlow<List<HidEvent>>(emptyList())
     val events: StateFlow<List<HidEvent>> = _events.asStateFlow()
 
+    private var listener: InputManager.InputDeviceListener? = null
+
+    /**
+     * Watches for input devices arriving and going.
+     *
+     * This matters on a phone whose kernel holds the hid-wiimote driver. The
+     * moment Android's HID host hands the remote over, the kernel builds an
+     * input device for it, and the app should notice at once rather than when
+     * somebody next opens a screen.
+     */
+    fun startWatching(context: Context) {
+        if (listener != null) return
+        val manager = context.getSystemService(Context.INPUT_SERVICE) as? InputManager ?: run {
+            LogStore.warn(TAG, "No input manager, so the app cannot watch for new controllers.")
+            return
+        }
+        val watcher = object : InputManager.InputDeviceListener {
+            override fun onInputDeviceAdded(deviceId: Int) {
+                val name = InputDevice.getDevice(deviceId)?.name ?: "id $deviceId"
+                LogStore.good(TAG, "An input device arrived: \"$name\".")
+                refresh()
+            }
+
+            override fun onInputDeviceRemoved(deviceId: Int) {
+                LogStore.info(TAG, "Input device $deviceId went away.")
+                refresh()
+            }
+
+            override fun onInputDeviceChanged(deviceId: Int) {
+                refresh()
+            }
+        }
+        runCatching { manager.registerInputDeviceListener(watcher, Handler(Looper.getMainLooper())) }
+            .onSuccess {
+                listener = watcher
+                LogStore.info(TAG, "Watching for new controllers.")
+            }
+            .onFailure { LogStore.warn(TAG, "Cannot watch for controllers: ${LogStore.describe(it)}") }
+    }
+
+    fun stopWatching(context: Context) {
+        val watcher = listener ?: return
+        val manager = context.getSystemService(Context.INPUT_SERVICE) as? InputManager
+        runCatching { manager?.unregisterInputDeviceListener(watcher) }
+        listener = null
+    }
+
     /** Reads the list of input devices that the system has now. */
     fun refresh() {
         val found = mutableListOf<HidInputDeviceInfo>()
@@ -77,8 +128,12 @@ class HidInputMonitor {
             )
             found += info
         }
+        val changed = found.map { it.id to it.name } != _devices.value.map { it.id to it.name }
         _devices.value = found
         val interesting = found.filter { it.looksLikeWiiRemote }
+
+        if (!changed) return
+
         LogStore.info(
             TAG,
             "The system has ${found.size} input device(s). " +

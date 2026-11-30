@@ -260,6 +260,83 @@ connected.
 This also means the SYNC-button mode, which exists to create a lasting bond,
 is the wrong mode for an app that wants the raw protocol. Use 1+2.
 
+### 2.10 Measured on hardware: the direct route is shut on Android 16
+
+Section 2.7 said the `legacy` flavour, which targets API 27, was the one
+chance at a classic L2CAP channel. A full log from a Galaxy S26+ on Android
+16 (One UI build 80500) settles it. **It is not.** The route is closed, and
+the reason is worth recording because it is newer than the "max-target" rules.
+
+From the legacy build, which targets API 27:
+
+```
+Reflection can see 0 constructor(s) of BluetoothSocket.
+NoSuchFieldException: No field mType in class Landroid/bluetooth/BluetoothSocket;
+  (declaration of 'android.bluetooth.BluetoothSocket' appears in
+   /apex/com.android.bt/javalib/framework-bluetooth.jar)
+NoSuchMethodException: android.bluetooth.BluetoothDevice.createL2capSocket [int]
+NoSuchMethodException: android.bluetooth.BluetoothDevice.createInsecureL2capSocket [int]
+```
+
+Read the path in that message. `BluetoothSocket` no longer lives in the
+framework. It lives in the **Bluetooth APEX module**, `com.android.bt`, which
+Google updates through Play. The non-SDK rules for a module like that are
+absolute: hidden members are removed from reflection outright, and the
+"max-target" lists, which let an app of an older target reach greylisted
+members, do not apply. Targeting API 27 buys nothing at all.
+
+Reflection sees **zero** constructors, not a reduced set. The private `mType`
+field, which strategy 3 needed in order to turn a low-energy socket into a
+classic one, does not exist under that name any more either.
+
+The two public methods do run, and both fail the same way after six to ten
+seconds:
+
+```
+android.bluetooth.BluetoothSocketException: A Bluetooth Socket failure occurred
+  at android.bluetooth.BluetoothSocket.connect(BluetoothSocket.java:754)
+```
+
+That is the low-energy channel failing to reach a Bluetooth 2.0 device, as
+section 2.5 predicted.
+
+**Conclusion: on Android 16 an installed app cannot open the HID channels of
+a Wii Remote by any route, at any target API, without root or Shizuku.** The
+two build flavours are still worth keeping, because they measure this rather
+than assume it, but the legacy one is no longer a hope. It is evidence.
+
+### 2.11 Measured on hardware: this Samsung kernel HAS hid-wiimote
+
+The same log carries a genuine surprise:
+
+```
+YES: Kernel driver hid-wiimote - /sys/bus/hid/drivers/wiimote: there;
+     /sys/module/hid_wiimote: there
+```
+
+Section 2.8 said most phone kernels, Samsung kernels included, are built
+without the Wii Remote driver. On this phone that is **wrong**. The driver is
+registered with the HID bus.
+
+That changes which route is worth the effort. The app cannot open the
+channels itself, but it does not have to: Android's own HID host connects a
+paired HID device by itself, and a kernel with this driver can then make a
+real input device out of it. The buttons would arrive as ordinary controller
+events, through the public input API, with no hidden member anywhere.
+
+The app now checks whether the driver has actually **taken** the remote, not
+merely whether it exists. Each device a driver has bound appears as an entry
+inside `/sys/bus/hid/drivers/wiimote/`, named like `0005:057E:0306.0001`. An
+empty folder means the driver is loaded and waiting.
+
+The app also watches for input devices arriving, through
+`InputManager.InputDeviceListener`, so the moment the system hands the remote
+over it says so.
+
+What this route still cannot give is motion. Android passes on the buttons a
+driver reports and nothing else, so the accelerometer stays out of reach
+without the direct channel.
+
 ## 3. Notes for modern Samsung phones
 
 * One UI hides the Bluetooth address from apps in the same way as stock
@@ -328,7 +405,7 @@ is the wrong mode for an app that wants the raw protocol. Use 1+2.
 | Pair the remote | **Usually yes**, when the PIN is accepted and the remote is in pairing mode. |
 | Read the phone's own address for a SYNC pair | **No.** The user types it once, or uses the 1+2 mode. |
 | Drive the system HID host | **No.** `BLUETOOTH_PRIVILEGED` only. |
-| Open the HID L2CAP channels directly | **Probably not.** The public methods are low-energy only, the classic methods are gone, and the hidden constructor is usually blocked. The `legacy` flavour is the one chance. |
+| Open the HID L2CAP channels directly | **No, measured on Android 16.** BluetoothSocket now lives in an APEX module where hidden members are removed from reflection outright, so a lower target API does not help. See 2.10. |
 | Read buttons | **Yes, if** the kernel has `hid-wiimote` and the system HID host takes the remote. |
 | Read the accelerometer | **Only** through the direct channel. Android never passes Wii Remote motion data to an app through the input system. |
 

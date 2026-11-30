@@ -256,42 +256,47 @@ class CapabilityProbe(
      * a remote that the system pairs sends nothing an app can read.
      */
     private fun kernelWiimoteDriver(): Finding {
-        val paths = listOf(
-            "/sys/bus/hid/drivers/wiimote",
-            "/sys/module/hid_wiimote",
-            "/sys/bus/hid/drivers",
-        )
-        val notes = mutableListOf<String>()
-        var found = false
-        for (path in paths) {
-            val file = File(path)
-            when {
-                !file.exists() -> notes += "$path: not there"
-                path.endsWith("drivers") -> {
-                    val list = runCatching { file.list()?.toList() ?: emptyList() }.getOrDefault(emptyList())
-                    notes += if (list.isEmpty()) {
-                        "$path: cannot be listed"
-                    } else {
-                        "HID drivers present: ${list.joinToString(",")}"
-                    }
-                    if (list.any { it.contains("wiimote") }) found = true
-                }
+        val driverDir = File("/sys/bus/hid/drivers/wiimote")
+        val moduleDir = File("/sys/module/hid_wiimote")
+        val present = driverDir.exists() || moduleDir.exists()
 
-                else -> {
-                    notes += "$path: there"
-                    found = true
-                }
-            }
+        // Each device the driver has taken appears as a link inside the
+        // driver's own folder, named like 0005:057E:0306.0001. An empty
+        // folder means the driver is loaded and has taken nothing.
+        val bound = runCatching {
+            driverDir.list()?.filter { it.contains(":") }?.toList() ?: emptyList()
+        }.getOrDefault(emptyList())
+
+        val notes = buildString {
+            append("/sys/bus/hid/drivers/wiimote: ${if (driverDir.exists()) "there" else "not there"}; ")
+            append("/sys/module/hid_wiimote: ${if (moduleDir.exists()) "there" else "not there"}; ")
+            append(
+                when {
+                    bound.isNotEmpty() -> "the driver has taken ${bound.size} device(s): ${bound.joinToString()}"
+                    driverDir.exists() -> "the driver has taken no device yet"
+                    else -> "nothing to take a device"
+                },
+            )
         }
+
         return Finding(
             title = "Kernel driver hid-wiimote",
-            verdict = if (found) Verdict.YES else Verdict.UNKNOWN,
-            detail = notes.joinToString("; ") + ". " + if (found) {
-                "The kernel understands a Wii Remote, so the system HID host route can give " +
-                    "button events."
-            } else {
-                "No sign of the driver. Most phone kernels leave it out, and /sys is partly " +
-                    "closed to apps, so this check cannot be certain."
+            verdict = when {
+                bound.isNotEmpty() -> Verdict.YES
+                present -> Verdict.UNKNOWN
+                else -> Verdict.NO
+            },
+            detail = notes + ". " + when {
+                bound.isNotEmpty() ->
+                    "The kernel has taken the remote. Its buttons should arrive as ordinary " +
+                        "controller events, with no hidden method anywhere."
+                present ->
+                    "The driver is in this kernel, which is unusual and good news. It has not " +
+                        "taken the remote yet. Pair the remote and leave it paired: Android " +
+                        "connects a paired HID device by itself, and the driver binds then."
+                else ->
+                    "No sign of the driver. Most phone kernels leave it out, and /sys is partly " +
+                        "closed to apps, so this check cannot be certain."
             },
         )
     }
