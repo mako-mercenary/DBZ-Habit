@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A plain white remote shape with a dark d-pad and two buttons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFF4F6F8"
+        android:pathData="M44,24 L64,24 A4,4 0 0 1 68,28 L68,80 A4,4 0 0 1 64,84 L44,84 A4,4 0 0 1 40,80 L40,28 A4,4 0 0 1 44,24 Z" />
+    <path
+        android:fillColor="#FF1B2430"
+        android:pathData="M50,31 L58,31 L58,35 L62,35 L62,43 L58,43 L58,47 L50,47 L50,43 L46,43 L46,35 L50,35 Z" />
+    <path
+        android:fillColor="#FF1B2430"
+        android:pathData="M54,55 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#FF1B2430"
+        android:pathData="M54,70 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>

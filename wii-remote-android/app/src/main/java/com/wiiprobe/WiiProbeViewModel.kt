@@ -1,0 +1,287 @@
+package com.wiiprobe
+
+import android.Manifest
+import android.app.Application
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothDevice
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.wiiprobe.bt.CapabilityProbe
+import com.wiiprobe.bt.Finding
+import com.wiiprobe.bt.FoundDevice
+import com.wiiprobe.bt.HostAddressProvider
+import com.wiiprobe.bt.HostAddressResult
+import com.wiiprobe.bt.PairingAutomator
+import com.wiiprobe.bt.PairingMode
+import com.wiiprobe.bt.WiiPin
+import com.wiiprobe.bt.WiiRemoteSession
+import com.wiiprobe.bt.WiiScanner
+import com.wiiprobe.input.HidInputMonitor
+import com.wiiprobe.log.LogStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+/** Which Bluetooth permissions the app still needs. */
+data class PermissionState(
+    val missing: List<String> = emptyList(),
+    val bluetoothOn: Boolean = false,
+) {
+    val ready: Boolean get() = missing.isEmpty() && bluetoothOn
+}
+
+class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
+
+    private val context: Context get() = getApplication()
+
+    private val adapter: BluetoothAdapter? =
+        (context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
+
+    private val hostAddresses = HostAddressProvider(context)
+    private val probe = CapabilityProbe(context, adapter)
+
+    val scanner = WiiScanner(context, adapter)
+    val session = WiiRemoteSession(viewModelScope)
+    val hidInput = HidInputMonitor()
+
+    private val pairing = PairingAutomator(context) { device ->
+        viewModelScope.launch {
+            LogStore.info(TAG, "The pair finished, so the app now opens a data channel.")
+            session.connect(device)
+            hidInput.refresh()
+        }
+    }
+    val pairingState get() = pairing.state
+
+    private val _permissions = MutableStateFlow(PermissionState())
+    val permissions: StateFlow<PermissionState> = _permissions.asStateFlow()
+
+    private val _hostAddress = MutableStateFlow<HostAddressResult?>(null)
+    val hostAddress: StateFlow<HostAddressResult?> = _hostAddress.asStateFlow()
+
+    private val _mode = MutableStateFlow(PairingMode.SYNC_BUTTON)
+    val mode: StateFlow<PairingMode> = _mode.asStateFlow()
+
+    private val _selected = MutableStateFlow<String?>(null)
+    val selected: StateFlow<String?> = _selected.asStateFlow()
+
+    private val _findings = MutableStateFlow<List<Finding>>(emptyList())
+    val findings: StateFlow<List<Finding>> = _findings.asStateFlow()
+
+    private val _forgetFirst = MutableStateFlow(true)
+    val forgetFirst: StateFlow<Boolean> = _forgetFirst.asStateFlow()
+
+    private val _hidHostResult = MutableStateFlow<String?>(null)
+    val hidHostResult: StateFlow<String?> = _hidHostResult.asStateFlow()
+
+    init {
+        LogStore.info(TAG, "Wii Remote Probe started.")
+        LogStore.info(
+            TAG,
+            "Phone: ${Build.MANUFACTURER} ${Build.MODEL}. Android ${Build.VERSION.RELEASE} " +
+                "(API ${Build.VERSION.SDK_INT}). This app targets API " +
+                "${context.applicationInfo.targetSdkVersion}.",
+        )
+        if (adapter == null) LogStore.fail(TAG, "This phone reports no Bluetooth adapter.")
+        refreshPermissions()
+        refreshHostAddress()
+        runDiagnostics()
+        hidInput.refresh()
+    }
+
+    // ---- permissions -----------------------------------------------------
+
+    /**
+     * The permissions to ask the user for.
+     *
+     * Two things decide the list: the Android version of the phone, and the
+     * API level this build of the app targets.
+     *
+     *  - Phone on Android 12 or later, app targets 31 or later: the two new
+     *    Bluetooth permissions are runtime permissions, and a classic scan
+     *    needs no location permission.
+     *  - Everything else, the legacy flavour included: the system hands the
+     *    app the new Bluetooth permissions through a split-permission rule
+     *    that reads the old BLUETOOTH entries, but a classic scan still needs
+     *    a location permission from the user.
+     */
+    fun requiredPermissions(): Array<String> {
+        val target = context.applicationInfo.targetSdkVersion
+        return if (Build.VERSION.SDK_INT >= 31 && target >= 31) {
+            arrayOf(
+                Manifest.permission.BLUETOOTH_SCAN,
+                Manifest.permission.BLUETOOTH_CONNECT,
+            )
+        } else {
+            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+    }
+
+    fun refreshPermissions() {
+        val missing = requiredPermissions().filter {
+            context.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
+        }
+        val on = adapter?.isEnabled == true
+        _permissions.value = PermissionState(missing, on)
+        if (missing.isEmpty()) {
+            LogStore.good(TAG, "Every permission the app needs is granted.")
+        } else {
+            LogStore.warn(TAG, "Missing permission(s): ${missing.joinToString()}.")
+        }
+        if (!on) LogStore.warn(TAG, "Bluetooth is off.")
+    }
+
+    // ---- scanning --------------------------------------------------------
+
+    fun startScan() {
+        refreshPermissions()
+        if (!_permissions.value.ready) {
+            LogStore.fail(TAG, "The app cannot scan: permissions or Bluetooth are not ready.")
+            return
+        }
+        scanner.start()
+    }
+
+    fun stopScan() = scanner.stop()
+
+    fun select(device: FoundDevice) {
+        _selected.value = device.address
+        LogStore.info(TAG, "Chose ${device.address} \"${device.label}\".")
+        showPinFor(device.address)
+    }
+
+    // ---- pairing and connecting -----------------------------------------
+
+    fun setMode(mode: PairingMode) {
+        _mode.value = mode
+        LogStore.info(TAG, "Pairing mode: ${mode.label}.")
+        _selected.value?.let { showPinFor(it) }
+    }
+
+    fun setForgetFirst(value: Boolean) {
+        _forgetFirst.value = value
+    }
+
+    /** The PIN the app would use now, as hex, or null if it cannot work one out. */
+    fun currentPinHex(): String? {
+        val address = _selected.value?.let { WiiPin.parseAddress(it) } ?: return null
+        val pin = WiiPin.pinBytes(_mode.value, address, _hostAddress.value?.address) ?: return null
+        return WiiPin.pinAsHex(pin)
+    }
+
+    private fun showPinFor(address: String) {
+        val pin = currentPinHex()
+        if (pin == null) {
+            LogStore.warn(
+                TAG,
+                "The app cannot work out a PIN for $address in ${_mode.value.label} mode yet.",
+            )
+        } else {
+            LogStore.info(TAG, "The PIN for $address in ${_mode.value.label} mode is $pin.")
+        }
+    }
+
+    fun pairAndConnect() {
+        val device = selectedDevice() ?: return
+        pairing.start(device, _mode.value, _hostAddress.value?.address, _forgetFirst.value)
+    }
+
+    /** Skips pairing and goes straight to the data channel. */
+    fun connectOnly() {
+        val device = selectedDevice() ?: return
+        viewModelScope.launch {
+            session.connect(device)
+            hidInput.refresh()
+        }
+    }
+
+    fun forget() {
+        val device = selectedDevice() ?: return
+        pairing.removeBond(device)
+    }
+
+    fun disconnect() {
+        session.disconnect()
+        LogStore.info(TAG, "The user closed the link.")
+    }
+
+    fun tryHidHost() {
+        val device = selectedDevice() ?: return
+        viewModelScope.launch {
+            _hidHostResult.value = "Asking the system HID host ..."
+            _hidHostResult.value = probe.tryHidHostConnect(device)
+            hidInput.refresh()
+        }
+    }
+
+    private fun selectedDevice(): BluetoothDevice? {
+        val address = _selected.value
+        if (address == null) {
+            LogStore.warn(TAG, "Choose a device first.")
+            return null
+        }
+        val a = adapter
+        if (a == null) {
+            LogStore.fail(TAG, "No Bluetooth adapter.")
+            return null
+        }
+        return try {
+            a.getRemoteDevice(address)
+        } catch (t: Throwable) {
+            LogStore.fail(TAG, "getRemoteDevice(\"$address\") threw", t)
+            null
+        }
+    }
+
+    // ---- the phone's own address ----------------------------------------
+
+    fun refreshHostAddress() {
+        viewModelScope.launch(Dispatchers.IO) {
+            _hostAddress.value = hostAddresses.read(adapter)
+        }
+    }
+
+    fun saveHostAddress(text: String): Boolean {
+        val ok = hostAddresses.saveManualAddress(text)
+        if (ok) refreshHostAddress()
+        return ok
+    }
+
+
+    fun clearHostAddress() {
+        hostAddresses.clearManualAddress()
+        refreshHostAddress()
+    }
+
+    // ---- diagnostics -----------------------------------------------------
+
+    fun runDiagnostics() {
+        viewModelScope.launch(Dispatchers.IO) { _findings.value = probe.run() }
+    }
+
+    fun exportLog(): String = LogStore.export(
+        "Wii Remote Probe log\n" +
+            "Phone: ${Build.MANUFACTURER} ${Build.MODEL}\n" +
+            "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), build ${Build.DISPLAY}\n" +
+            "App target API: ${context.applicationInfo.targetSdkVersion}\n" +
+            "Phone Bluetooth address: ${_hostAddress.value?.formatted ?: "unknown"} " +
+            "(from ${_hostAddress.value?.source ?: "nothing"})",
+    )
+
+    override fun onCleared() {
+        session.disconnect()
+        scanner.release()
+        pairing.release()
+        super.onCleared()
+    }
+
+    private companion object {
+        const val TAG = "App"
+    }
+}

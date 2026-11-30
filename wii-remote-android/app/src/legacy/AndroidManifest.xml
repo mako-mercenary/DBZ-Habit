@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Legacy flavour, targetSdk 27.
+
+  Do not put maxSdkVersion on these two permissions in this flavour. An app
+  that targets API 30 or lower gets BLUETOOTH_SCAN and BLUETOOTH_CONNECT from
+  the system through a "split permission" rule that reads the old BLUETOOTH and
+  BLUETOOTH_ADMIN entries. If maxSdkVersion removes those entries on a modern
+  phone, the split does not happen and the app loses Bluetooth completely.
+
+  An app that targets API 30 or lower must also hold a location permission to
+  run a classic scan, on every Android version. So this permission is not
+  capped here either.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+</manifest>

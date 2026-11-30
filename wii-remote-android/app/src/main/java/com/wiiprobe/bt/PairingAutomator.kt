@@ -1,0 +1,383 @@
+package com.wiiprobe.bt
+
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothDevice
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import androidx.core.content.ContextCompat
+import com.wiiprobe.log.LogStore
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/** What the app knows about the pairing attempt that is running. */
+data class PairingState(
+    val running: Boolean = false,
+    val deviceAddress: String? = null,
+    val mode: PairingMode = PairingMode.SYNC_BUTTON,
+    val pinHex: String? = null,
+    val bondState: String = "none",
+    val lastVariant: String? = null,
+    val pinApplied: Boolean = false,
+    val message: String = "",
+)
+
+/**
+ * Pairs a Wii Remote without the user typing anything.
+ *
+ * How it works:
+ *  1. The app registers a receiver for the pairing-request broadcast.
+ *  2. The app calls createBond() on the remote.
+ *  3. The Bluetooth stack asks for a PIN and sends the broadcast.
+ *  4. The receiver answers with setPin(), which takes the six raw bytes.
+ *
+ * Step 4 is the only way to give a Wii Remote its PIN on Android. The
+ * Bluetooth settings screen cannot do it, because the six bytes are not
+ * characters that a keypad can produce.
+ *
+ * Two things can still stop this:
+ *  - The Android docs say setPin() needs BLUETOOTH_ADMIN, but the platform
+ *    source also marks it BLUETOOTH_PRIVILEGED, which an installed app cannot
+ *    hold. On a build that checks the second one, setPin() returns false.
+ *  - The pairing-request broadcast is not always an ordered broadcast now, so
+ *    abortBroadcast() cannot always stop the system PIN dialog. The dialog
+ *    may appear for a moment. It closes by itself if the PIN works.
+ *
+ * The app reports exactly what happened. It never reports a pair as done
+ * unless the bond state really became BONDED.
+ */
+class PairingAutomator(
+    private val context: Context,
+    private val onBonded: (BluetoothDevice) -> Unit,
+) {
+    private val _state = MutableStateFlow(PairingState())
+    val state: StateFlow<PairingState> = _state.asStateFlow()
+
+    private var receiver: BroadcastReceiver? = null
+    private var target: BluetoothDevice? = null
+    private var pin: ByteArray? = null
+
+    /**
+     * Starts a pairing attempt.
+     *
+     * @param hostAddress the phone's own address. The SYNC-button mode needs
+     *        it. The 1+2 mode does not.
+     * @return false if the app cannot even start, with the reason in the log.
+     */
+    @SuppressLint("MissingPermission")
+    fun start(
+        device: BluetoothDevice,
+        mode: PairingMode,
+        hostAddress: ByteArray?,
+        forgetFirst: Boolean,
+    ): Boolean {
+        val remoteAddress = WiiPin.parseAddress(device.address)
+        if (remoteAddress == null) {
+            LogStore.fail(TAG, "Cannot read the address of the remote: \"${device.address}\".")
+            return false
+        }
+
+        val computed = WiiPin.pinBytes(mode, remoteAddress, hostAddress)
+        if (computed == null) {
+            val why = when (mode) {
+                PairingMode.SYNC_BUTTON ->
+                    "The SYNC-button mode needs this phone's own Bluetooth address, and the app " +
+                        "does not have it. Type it in the Pairing screen, or use the 1+2 mode."
+                PairingMode.ONE_TWO ->
+                    "The address of the remote is not usable."
+            }
+            LogStore.fail(TAG, "No PIN. $why")
+            _state.value = _state.value.copy(message = why)
+            return false
+        }
+
+        pin = computed
+        target = device
+        register()
+
+        val sourceName = if (mode == PairingMode.SYNC_BUTTON) "this phone" else "the remote"
+        LogStore.info(
+            TAG,
+            "Pairing ${device.address} in ${mode.label} mode. " +
+                "The PIN is the address of $sourceName in reverse: ${WiiPin.pinAsHex(computed)}.",
+        )
+        LogStore.trace(
+            TAG,
+            "Only ${WiiPin.typeableBytes(computed)} of the 6 PIN bytes are digits, " +
+                "so a person cannot type this PIN.",
+        )
+
+        if (forgetFirst && device.bondState != BluetoothDevice.BOND_NONE) {
+            removeBond(device)
+        }
+
+        _state.value = PairingState(
+            running = true,
+            deviceAddress = device.address,
+            mode = mode,
+            pinHex = WiiPin.pinAsHex(computed),
+            bondState = bondStateName(device.bondState),
+            message = "Waiting for the stack to ask for the PIN.",
+        )
+
+        return try {
+            if (device.bondState == BluetoothDevice.BOND_BONDED) {
+                LogStore.info(TAG, "The remote is already paired. Going straight to the connection step.")
+                _state.value = _state.value.copy(running = false, message = "Already paired.")
+                onBonded(device)
+                return true
+            }
+            val started = device.createBond()
+            LogStore.info(TAG, "createBond() returned $started.")
+            if (!started) {
+                LogStore.fail(
+                    TAG,
+                    "createBond() returned false. The remote is probably no longer in pairing " +
+                        "mode. The lights stop blinking after about 20 seconds. Press SYNC, or " +
+                        "1 and 2, and try again.",
+                )
+                _state.value = _state.value.copy(
+                    running = false,
+                    message = "createBond() refused. Put the remote back in pairing mode.",
+                )
+            }
+            started
+        } catch (t: Throwable) {
+            LogStore.fail(TAG, "createBond() threw", t)
+            _state.value = _state.value.copy(running = false, message = "createBond() threw.")
+            false
+        }
+    }
+
+    fun stop() {
+        _state.value = _state.value.copy(running = false)
+        target = null
+    }
+
+    fun release() {
+        stop()
+        receiver?.let {
+            runCatching { context.unregisterReceiver(it) }
+            receiver = null
+        }
+    }
+
+    /**
+     * Removes the stored link key. A Wii Remote forgets its own key often, and
+     * then the phone and the remote disagree. The pair cannot work again until
+     * the phone forgets the remote too.
+     *
+     * removeBond() is a hidden method, so this needs reflection.
+     */
+    @SuppressLint("MissingPermission")
+    fun removeBond(device: BluetoothDevice): Boolean = try {
+        val method = device.javaClass.getMethod("removeBond")
+        val result = method.invoke(device) as? Boolean ?: false
+        LogStore.info(TAG, "removeBond() on ${device.address} returned $result.")
+        result
+    } catch (t: Throwable) {
+        LogStore.fail(TAG, "removeBond() failed. The user must forget the remote in the Bluetooth settings", t)
+        false
+    }
+
+    private fun register() {
+        if (receiver != null) return
+        val r = object : BroadcastReceiver() {
+            override fun onReceive(c: Context?, intent: Intent?) {
+                when (intent?.action) {
+                    BluetoothDevice.ACTION_PAIRING_REQUEST -> onPairingRequest(intent)
+                    BluetoothDevice.ACTION_BOND_STATE_CHANGED -> onBondStateChanged(intent)
+                }
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(BluetoothDevice.ACTION_PAIRING_REQUEST)
+            addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED)
+            // A high priority asks the system to call this receiver before the
+            // Settings app, if the broadcast is an ordered broadcast.
+            priority = IntentFilter.SYSTEM_HIGH_PRIORITY
+        }
+        ContextCompat.registerReceiver(context, r, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        receiver = r
+        LogStore.trace(TAG, "Registered the pairing receiver at high priority.")
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun BroadcastReceiver.onPairingRequest(intent: Intent) {
+        @Suppress("DEPRECATION")
+        val device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE) as? BluetoothDevice
+        val variant = intent.getIntExtra(BluetoothDevice.EXTRA_PAIRING_VARIANT, -1)
+        val variantName = variantName(variant)
+        LogStore.info(TAG, "The stack asks to pair ${device?.address}. Variant: $variantName.")
+        _state.value = _state.value.copy(lastVariant = variantName)
+
+        val wanted = target
+        if (device == null || wanted == null || !device.address.equals(wanted.address, ignoreCase = true)) {
+            LogStore.trace(TAG, "The request is for another device. The app does not answer it.")
+            return
+        }
+        val pinBytes = pin
+        if (pinBytes == null) {
+            LogStore.fail(TAG, "The stack asked for a PIN but the app has none.")
+            return
+        }
+
+        when (variant) {
+            VARIANT_PIN, VARIANT_PIN_16_DIGITS -> applyPin(device, pinBytes)
+            VARIANT_PASSKEY_CONFIRMATION, VARIANT_CONSENT -> confirm(device)
+            else -> {
+                LogStore.warn(
+                    TAG,
+                    "The stack asked for $variantName, not a PIN. A Wii Remote uses old " +
+                        "Bluetooth 2.0 pairing and must ask for a PIN. The app tries the PIN anyway.",
+                )
+                applyPin(device, pinBytes)
+            }
+        }
+
+        // Stop the system PIN dialog, if this broadcast allows it.
+        try {
+            if (isOrderedBroadcast) {
+                abortBroadcast()
+                LogStore.trace(TAG, "Stopped the broadcast, so the system PIN dialog does not open.")
+            } else {
+                LogStore.trace(
+                    TAG,
+                    "This is not an ordered broadcast, so the app cannot stop the system PIN " +
+                        "dialog. Ignore the dialog; it closes by itself if the PIN works.",
+                )
+            }
+        } catch (t: Throwable) {
+            LogStore.warn(TAG, "abortBroadcast() threw: ${LogStore.describe(t)}")
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun applyPin(device: BluetoothDevice, pinBytes: ByteArray) {
+        // First try: the documented public method. It takes raw bytes, which is
+        // what a Wii Remote needs.
+        val okBytes = try {
+            val result = device.setPin(pinBytes)
+            LogStore.info(TAG, "setPin(byte[6]) with ${WiiPin.pinAsHex(pinBytes)} returned $result.")
+            result
+        } catch (t: Throwable) {
+            LogStore.fail(TAG, "setPin(byte[]) threw", t)
+            false
+        }
+
+        if (okBytes) {
+            _state.value = _state.value.copy(pinApplied = true, message = "PIN accepted by the stack.")
+            return
+        }
+
+        LogStore.warn(
+            TAG,
+            "setPin(byte[]) returned false. The platform marks this method " +
+                "BLUETOOTH_PRIVILEGED, which an installed app cannot hold. Trying the hidden " +
+                "String form next.",
+        )
+
+        // Second try: the hidden String form. Latin-1 keeps one byte per
+        // character, so the six bytes survive the conversion.
+        val okString = try {
+            val method = device.javaClass.getMethod("setPin", String::class.java)
+            val result = method.invoke(device, WiiPin.pinAsLatin1(pinBytes)) as? Boolean ?: false
+            LogStore.info(TAG, "setPin(String) returned $result.")
+            result
+        } catch (t: Throwable) {
+            LogStore.fail(TAG, "setPin(String) failed", t)
+            false
+        }
+
+        _state.value = _state.value.copy(
+            pinApplied = okString,
+            message = if (okString) {
+                "PIN accepted through the hidden method."
+            } else {
+                "Both forms of setPin() failed. The system cannot pair this remote without a privileged app."
+            },
+        )
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun confirm(device: BluetoothDevice) {
+        val result = try {
+            device.setPairingConfirmation(true)
+        } catch (t: Throwable) {
+            LogStore.fail(TAG, "setPairingConfirmation() threw. It needs BLUETOOTH_PRIVILEGED", t)
+            false
+        }
+        LogStore.info(TAG, "setPairingConfirmation(true) returned $result.")
+    }
+
+    private fun onBondStateChanged(intent: Intent) {
+        @Suppress("DEPRECATION")
+        val device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE) as? BluetoothDevice ?: return
+        val now = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1)
+        val before = intent.getIntExtra(BluetoothDevice.EXTRA_PREVIOUS_BOND_STATE, -1)
+        val reason = intent.getIntExtra("android.bluetooth.device.extra.REASON", -1)
+        LogStore.info(
+            TAG,
+            "Bond state of ${device.address}: ${bondStateName(before)} -> ${bondStateName(now)}" +
+                if (reason >= 0) " (reason code $reason)" else "",
+        )
+
+        if (!device.address.equals(target?.address, ignoreCase = true)) return
+        _state.value = _state.value.copy(bondState = bondStateName(now))
+
+        when (now) {
+            BluetoothDevice.BOND_BONDED -> {
+                LogStore.good(TAG, "Paired with ${device.address}.")
+                _state.value = _state.value.copy(running = false, message = "Paired.")
+                onBonded(device)
+            }
+
+            BluetoothDevice.BOND_NONE -> if (before == BluetoothDevice.BOND_BONDING) {
+                LogStore.fail(
+                    TAG,
+                    "Pairing failed. The stack went from BONDING back to NONE." +
+                        if (reason >= 0) " Reason code $reason." else "",
+                )
+                _state.value = _state.value.copy(
+                    running = false,
+                    message = "Pairing failed. Check whether the PIN mode matches the button you pressed.",
+                )
+            }
+        }
+    }
+
+    companion object {
+        private const val TAG = "Pair"
+
+        // Pairing variants. Only PIN and PASSKEY_CONFIRMATION are in the SDK.
+        const val VARIANT_PIN = 0
+        const val VARIANT_PASSKEY = 1
+        const val VARIANT_PASSKEY_CONFIRMATION = 2
+        const val VARIANT_CONSENT = 3
+        const val VARIANT_DISPLAY_PASSKEY = 4
+        const val VARIANT_DISPLAY_PIN = 5
+        const val VARIANT_OOB_CONSENT = 6
+        const val VARIANT_PIN_16_DIGITS = 7
+
+        fun variantName(variant: Int): String = when (variant) {
+            VARIANT_PIN -> "PIN (0)"
+            VARIANT_PASSKEY -> "PASSKEY (1)"
+            VARIANT_PASSKEY_CONFIRMATION -> "PASSKEY_CONFIRMATION (2)"
+            VARIANT_CONSENT -> "CONSENT (3)"
+            VARIANT_DISPLAY_PASSKEY -> "DISPLAY_PASSKEY (4)"
+            VARIANT_DISPLAY_PIN -> "DISPLAY_PIN (5)"
+            VARIANT_OOB_CONSENT -> "OOB_CONSENT (6)"
+            VARIANT_PIN_16_DIGITS -> "PIN_16_DIGITS (7)"
+            else -> "unknown ($variant)"
+        }
+
+        fun bondStateName(state: Int): String = when (state) {
+            BluetoothDevice.BOND_NONE -> "NONE"
+            BluetoothDevice.BOND_BONDING -> "BONDING"
+            BluetoothDevice.BOND_BONDED -> "BONDED"
+            else -> "unknown ($state)"
+        }
+    }
+}
