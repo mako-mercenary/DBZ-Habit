@@ -143,6 +143,22 @@ Use the pairing buttons when you want to test the PIN arithmetic itself, or
 when you want the system HID host to try the remote on a phone whose kernel
 has the `hid-wiimote` driver.
 
+### Motion and pointing are two different things
+
+A common mix-up, worth stating plainly:
+
+| What you want | Where it comes from | Needs a sensor bar? |
+|---|---|---|
+| Tilt, shake, swing (**motion**) | the accelerometer inside the remote | **No** |
+| Aiming a cursor at a screen (**pointing**) | the infrared camera in the nose of the remote | Yes |
+
+The sensor bar is not a sensor. It is two groups of infrared lights. The
+camera inside the remote looks at them and works out where the remote is
+aimed. Famously, two candles do the same job.
+
+This app reads the accelerometer, so the Motion screen works with no bar
+anywhere near it. It does not read the camera, so it cannot do pointing.
+
 ### What to expect
 
 * **The pair itself** usually works. The app supplies the PIN that no keypad

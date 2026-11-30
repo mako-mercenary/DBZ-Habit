@@ -688,6 +688,27 @@ private fun MotionScreen(vm: WiiProbeViewModel) {
     val link by vm.session.state.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        Section("The sensor bar has nothing to do with this screen") {
+            Note(
+                "The Wii Remote holds a three-axis accelerometer inside it. Tilt, shake and " +
+                    "swing all come from that chip, and it needs nothing outside the remote. " +
+                    "This screen reads it directly, through report 0x31.",
+            )
+            Note(
+                "The sensor bar is not a sensor. It is two small groups of infrared lights and " +
+                    "nothing else. The camera in the NOSE of the remote looks at those lights " +
+                    "and works out where the remote is aimed. So the bar gives POINTING, the " +
+                    "cursor on the screen. It gives no motion at all. Two candles do the same " +
+                    "job, which is a well-known party trick.",
+            )
+            Note(
+                "So: tilt the remote now, with no bar anywhere near it, and the numbers below " +
+                    "must change. If they do not, the fault is in the link or the report mode, " +
+                    "not in missing hardware. This app does not read the camera yet, so it " +
+                    "cannot do pointing.",
+            )
+        }
+
         Section("Accelerometer") {
             if (link.stage != LinkStage.OPEN) {
                 Note(
