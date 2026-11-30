@@ -95,7 +95,14 @@ private fun Header(vm: WiiProbeViewModel) {
         Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Wii Remote Probe", style = MaterialTheme.typography.titleLarge)
+        Column {
+            Text("Wii Remote Probe", style = MaterialTheme.typography.titleLarge)
+            Text(
+                vm.appVersion(),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Spacer(Modifier.weight(1f))
         Text(
             text = link.stage.name,
@@ -200,7 +207,20 @@ private fun DevicesScreen(vm: WiiProbeViewModel) {
                 Spacer(Modifier.padding(horizontal = 4.dp))
                 OutlinedButton(onClick = { vm.scanner.loadBonded() }) { Text("Show paired") }
             }
-            if (scanning) Note("Scanning ...")
+            // The whole diagnosis in one line, directly under the button.
+            Spacer(Modifier.height(10.dp))
+            val summary = com.wiiprobe.bt.WiiScanner.summaryOf(scan, devices)
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = when {
+                    scan.running -> StatusColors.warn
+                    scan.passes == 0 -> StatusColors.trace
+                    scan.foundBroadcasts == 0 -> StatusColors.fail
+                    devices.any { it.likelyWiiRemote && it.fromScan } -> StatusColors.good
+                    else -> StatusColors.warn
+                },
+            )
         }
 
         // A scan that finds nothing looks the same as a scan Android never

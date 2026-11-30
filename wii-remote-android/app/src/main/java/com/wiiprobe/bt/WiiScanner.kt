@@ -12,6 +12,8 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import androidx.core.content.ContextCompat
 import com.wiiprobe.log.LogStore
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -116,11 +118,25 @@ class WiiScanner(
     }
 
     @SuppressLint("MissingPermission")
-    private fun beginPass(a: BluetoothAdapter, first: Boolean): Boolean = try {
+    private fun beginPass(a: BluetoothAdapter, first: Boolean): Boolean {
         if (a.isDiscovering) {
             a.cancelDiscovery()
-            LogStore.trace(TAG, "Stopped a scan that was already running.")
+            LogStore.trace(
+                TAG,
+                "A scan was already running. The app stopped it and waits " +
+                    "${CANCEL_SETTLE_MS} ms, because cancelDiscovery() does not finish at once " +
+                    "and a new scan started too early is cancelled with the old one.",
+            )
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (wantScan) startPass(a, first)
+            }, CANCEL_SETTLE_MS)
+            return true
         }
+        return startPass(a, first)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun startPass(a: BluetoothAdapter, first: Boolean): Boolean = try {
         val started = a.startDiscovery()
         val pass = _report.value.passes + 1
         _report.value = _report.value.copy(
@@ -252,6 +268,9 @@ class WiiScanner(
         true
     }
 
+    /** The result of the last scan, in one line a person can read. */
+    fun summary(): String = summaryOf(_report.value, _devices.value)
+
     private fun reportConditions() {
         val r = _report.value
         LogStore.info(
@@ -301,7 +320,16 @@ class WiiScanner(
             addAction(BluetoothAdapter.ACTION_DISCOVERY_STARTED)
             addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)
         }
-        ContextCompat.registerReceiver(context, r, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        // RECEIVER_EXPORTED, not RECEIVER_NOT_EXPORTED, on purpose.
+        //
+        // Every action in this filter is a protected system broadcast, which
+        // only the system is allowed to send, so an exported receiver cannot
+        // be reached by another app anyway. RECEIVER_NOT_EXPORTED is the
+        // tighter choice on paper, but under the hood it adds a permission of
+        // the app's own on Android 13 and earlier, and that is one more thing
+        // that can stop a system broadcast from arriving. There is nothing to
+        // gain here and something to lose.
+        ContextCompat.registerReceiver(context, r, filter, ContextCompat.RECEIVER_EXPORTED)
         receiver = r
         LogStore.trace(TAG, "Registered the scan receiver.")
     }
@@ -421,6 +449,29 @@ class WiiScanner(
 
         /** How many times in a row the app runs the scan before it gives up. */
         const val MAX_PASSES = 3
+
+        /** How long to wait after cancelDiscovery() before starting a scan. */
+        const val CANCEL_SETTLE_MS = 600L
+
+        /**
+         * The result of a scan in one line. This is the first thing to read
+         * when a remote does not appear, because it separates "the scan found
+         * nothing" from "the scan was never allowed to run".
+         */
+        fun summaryOf(r: ScanReport, devices: List<FoundDevice>): String {
+            val wii = devices.count { it.likelyWiiRemote && it.fromScan }
+            return when {
+                r.running -> "Scanning now. Pass ${r.passes} of $MAX_PASSES."
+                r.passes == 0 -> "No scan has run yet."
+                r.foundBroadcasts == 0 ->
+                    "NOTHING answered the scan, not one device. The scan itself is blocked, " +
+                        "so the remote is not the cause."
+                wii > 0 -> "$wii Wii Remote(s) answered, out of ${r.newAddresses} device(s)."
+                else ->
+                    "${r.newAddresses} device(s) answered, and none is a Wii Remote. The scan " +
+                        "works, so the remote did not answer it."
+            }
+        }
 
         /** PackageInfo.REQUESTED_PERMISSION_NEVER_FOR_LOCATION, added in API 31. */
         private const val FLAG_NEVER_FOR_LOCATION = 0x00010000

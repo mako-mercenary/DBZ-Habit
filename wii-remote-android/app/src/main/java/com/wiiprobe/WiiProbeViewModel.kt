@@ -132,6 +132,17 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun fallbackPermissions(): Array<String> = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
 
+    /**
+     * The version of this build, shown in the title bar. It is the only sure
+     * way to tell which APK is on the phone.
+     */
+    fun appVersion(): String = try {
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
+        "v${info.versionName}"
+    } catch (t: Throwable) {
+        "version unknown"
+    }
+
     /** Opens the system Location screen, so the user can switch Location on. */
     fun openLocationSettings() {
         try {

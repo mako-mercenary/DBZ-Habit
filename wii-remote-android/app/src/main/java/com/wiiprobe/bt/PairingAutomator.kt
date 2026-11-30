@@ -199,7 +199,16 @@ class PairingAutomator(
             // Settings app, if the broadcast is an ordered broadcast.
             priority = IntentFilter.SYSTEM_HIGH_PRIORITY
         }
-        ContextCompat.registerReceiver(context, r, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        // RECEIVER_EXPORTED, not RECEIVER_NOT_EXPORTED, on purpose.
+        //
+        // Every action in this filter is a protected system broadcast, which
+        // only the system is allowed to send, so an exported receiver cannot
+        // be reached by another app anyway. RECEIVER_NOT_EXPORTED is the
+        // tighter choice on paper, but under the hood it adds a permission of
+        // the app's own on Android 13 and earlier, and that is one more thing
+        // that can stop a system broadcast from arriving. There is nothing to
+        // gain here and something to lose.
+        ContextCompat.registerReceiver(context, r, filter, ContextCompat.RECEIVER_EXPORTED)
         receiver = r
         LogStore.trace(TAG, "Registered the pairing receiver at high priority.")
     }
