@@ -48,7 +48,10 @@ PIN `66 55 44 33 22 11`.
 
 Almost none of these six bytes is a keypad character, so the Android
 Bluetooth settings screen cannot pair a Wii Remote. Only an app that calls
-`setPin(byte[])` can.
+`setPin(byte[])` can. API 37 deprecated that method and names
+`setPin(String)` as the replacement, but no `setPin(String)` exists in the
+public SDK, so the deprecated call is still the only public route. The app
+uses it on purpose.
 
 The SYNC-button mode needs the phone's own address, and Android hides that
 value from apps. Type it once in the Pair screen. On a Samsung phone, read it

@@ -43,6 +43,7 @@ class CapabilityProbe(
         findings += appTarget()
         findings += permissions()
         findings += publicL2capApi()
+        findings += setPinStatus()
         findings += hiddenApiVisibility()
         findings += socketTypeField()
         findings += hiddenDeviceMethods()
@@ -123,10 +124,35 @@ class CapabilityProbe(
             detail = if (hasChannel) {
                 "createL2capChannel and createInsecureL2capChannel are here. They were made for " +
                     "Bluetooth Low Energy channels, so they normally cannot reach a Wii Remote, " +
-                    "which has no low-energy radio. The app still tries them first."
+                    "which has no low-energy radio. The app still tries them first, and from " +
+                    "API 37 it can read the socket back with getConnectionType() and report " +
+                    "which kind of channel the stack really built."
             } else {
                 "The public L2CAP methods are missing. They need Android 10 or later."
             },
+        )
+    }
+
+    /**
+     * API 37 marks setPin(byte[]) deprecated and names setPin(String) as the
+     * replacement. There is no setPin(String) in the public SDK, so the
+     * deprecated method is still the only public way to answer a PIN request.
+     */
+    private fun setPinStatus(): Finding {
+        val bytesForm = runCatching {
+            BluetoothDevice::class.java.getMethod("setPin", ByteArray::class.java)
+        }.isSuccess
+        val stringForm = runCatching {
+            BluetoothDevice::class.java.getMethod("setPin", String::class.java)
+        }.isSuccess
+        return Finding(
+            title = "setPin on this build",
+            verdict = if (bytesForm || stringForm) Verdict.YES else Verdict.NO,
+            detail = "setPin(byte[])=${if (bytesForm) "there" else "missing"}, " +
+                "setPin(String)=${if (stringForm) "there" else "missing"}. " +
+                "API 37 deprecated the byte[] form and points at a String form that is not in " +
+                "the public SDK, so the app uses the byte[] form, which is also the only one " +
+                "that can carry a byte above 0x7F without a character-set conversion.",
         )
     }
 
@@ -152,14 +178,20 @@ class CapabilityProbe(
             field.isAccessible = true
             field.name
         }
+        // The value itself is no longer a secret: BluetoothSocket.TYPE_L2CAP
+        // became public in API 37, and it is 3. Only the private field that
+        // holds a socket's own type still needs reflection.
+        val known = "The classic L2CAP type is ${BluetoothSocket.TYPE_L2CAP} and the low-energy " +
+            "type is ${BluetoothSocket.TYPE_LE}; both constants are public from API 37."
         return Finding(
             title = "Socket type field mType",
             verdict = if (result.isSuccess) Verdict.YES else Verdict.NO,
             detail = if (result.isSuccess) {
                 "The field is reachable, so the app can change a low-energy socket into a " +
-                    "classic one before it connects."
+                    "classic one before it connects. $known"
             } else {
-                "The field is blocked: ${result.exceptionOrNull()?.let { LogStore.describe(it) }}"
+                "The field is blocked: " +
+                    "${result.exceptionOrNull()?.let { LogStore.describe(it) }}. $known"
             },
         )
     }

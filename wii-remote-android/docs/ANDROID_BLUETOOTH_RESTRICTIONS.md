@@ -53,9 +53,22 @@ needs `BLUETOOTH_ADMIN`, which any app may hold. The platform source also
 marks the method `BLUETOOTH_PRIVILEGED`, which the system gives only to apps
 that are part of the firmware. Which check runs depends on the build.
 
-So `setPin()` is the correct call, and it may still return `false`. The app
-tries the public `setPin(byte[])` first, then the hidden `setPin(String)`
-with Latin-1 bytes, and it writes both results in the log.
+API 37 then **deprecated** `setPin(byte[])`. The deprecation note says to use
+`setPin(String)` instead, and adds that only privileged apps should set a PIN
+at all. Two facts about that advice, both checked against the SDK 37
+`android.jar` with `javap`:
+
+* There is **no** `setPin(String)` in the public SDK 37. The only `setPin` an
+  app can call is the deprecated `setPin(byte[])`.
+* A String form would be worse here even if it existed. About half of the
+  six PIN bytes are above `0x7F` on a normal address, and a String has to be
+  turned back into bytes with some character set. The wrong character set
+  changes those bytes, or makes the PIN the wrong length. Raw bytes cannot go
+  wrong.
+
+So the app calls the deprecated method on purpose, and says so in a comment
+next to the call. It then tries a hidden `setPin(String)` through reflection
+only as a last resort, and writes both results in the log.
 
 ### 2.2 The pairing-request broadcast
 
@@ -129,7 +142,34 @@ reports what it finds, so you do not have to trust this sentence.
 What is left is the hidden `BluetoothSocket` constructor with the socket type
 set to classic L2CAP, which brings us to the next restriction.
 
-### 2.6 Non-SDK interface restrictions
+### 2.6 What API 37 changed
+
+API 37 (Android 17) is the newest platform at the time of writing, and it
+moved three things that matter here. All three were read from the SDK 37
+`android.jar`, not from a document:
+
+1. **`setPin(byte[])` is deprecated**, as described in 2.1, with no public
+   replacement.
+
+2. **The socket type constants became public.**
+   `BluetoothSocket.TYPE_L2CAP` is 3 and `BluetoothSocket.TYPE_LE` is 4, and
+   both are now in the SDK. `getConnectionType()` is public too. This is
+   useful: the app can now connect a socket and then **ask it** what kind of
+   channel it holds, instead of guessing. The app logs that answer for every
+   route it tries, so "the public method gave me a low-energy channel" stops
+   being a claim and becomes a reading. The app no longer needs reflection to
+   learn the value 3; only the private `mType` field still needs it.
+
+3. **Pairing diagnostics became public.** The pairing-request broadcast now
+   carries `EXTRA_PAIRING_ALGORITHM` and `EXTRA_PAIRING_CONTEXT`, and the
+   bond-state broadcast carries `EXTRA_BOND_LOSS_REASON`. The app reads all
+   three. `PAIRING_ALGORITHM_BREDR_LEGACY` is the value a Wii Remote should
+   produce, and `BOND_LOSS_REASON_BREDR_AUTH_FAILURE` means the remote
+   refused the PIN, which almost always means the pairing mode did not match
+   the button that was pressed. On an older phone these extras are absent and
+   the app says so rather than inventing a reason.
+
+### 2.7 Non-SDK interface restrictions
 
 Since Android 9 the runtime sorts every hidden member of the framework into
 lists. A blocked member is not only refused: `getDeclaredMethods()` and
@@ -158,7 +198,7 @@ reserved PSM such as `0x13`, a lower `targetSdk` does not help. Also, an app
 that targets a very old API cannot be installed at all on the newest Android
 versions; API 27 is still above that bar.
 
-### 2.7 The kernel may not understand the remote
+### 2.8 The kernel may not understand the remote
 
 Suppose the pair works and the system HID host connects the remote. The
 remote then sends HID reports that do not follow the standard layout. A

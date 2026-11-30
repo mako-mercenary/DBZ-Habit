@@ -142,9 +142,9 @@ class L2capTransport(private val device: BluetoothDevice) {
             LogStore.trace(TAG, "Trying $label ...")
             socket = strategy.create(device, psm)
             socket.connect()
-            val mtu = runCatching { socket.maxReceivePacketSize }.getOrNull()
-            record(strategy.name, psm, true, "Connected." + (mtu?.let { " Receive packet size $it." } ?: ""))
-            LogStore.good(TAG, "$label connected.")
+            val facts = describeSocket(socket)
+            record(strategy.name, psm, true, "Connected. $facts")
+            LogStore.good(TAG, "$label connected. $facts")
             socket
         } catch (t: Throwable) {
             runCatching { socket?.close() }
@@ -152,6 +152,25 @@ class L2capTransport(private val device: BluetoothDevice) {
             LogStore.fail(TAG, "$label failed", t)
             null
         }
+    }
+
+    /**
+     * Reads back what the stack actually built. A Wii Remote needs a classic
+     * channel; a low-energy channel can never reach it, whatever the method
+     * that made the socket was called.
+     */
+    private fun describeSocket(socket: BluetoothSocket): String {
+        val parts = mutableListOf<String>()
+        if (Build.VERSION.SDK_INT >= API_WITH_CONNECTION_TYPE) {
+            runCatching { socketTypeName(socket.connectionType) }
+                .onSuccess { parts += "Channel kind: $it." }
+                .onFailure { parts += "getConnectionType() failed: ${LogStore.describe(it)}" }
+        } else {
+            parts += "This Android version cannot name the channel kind."
+        }
+        runCatching { socket.maxReceivePacketSize }.onSuccess { parts += "Receive packet size $it." }
+        runCatching { socket.maxTransmitPacketSize }.onSuccess { parts += "Send packet size $it." }
+        return parts.joinToString(" ")
     }
 
     private fun record(strategy: String, psm: Int, opened: Boolean, detail: String) {
@@ -319,6 +338,21 @@ class L2capTransport(private val device: BluetoothDevice) {
     private companion object {
         const val TAG = "L2CAP"
 
+        /**
+         * API 37 added getConnectionType(), which names the kind of channel a
+         * socket really holds. It is the only honest way to find out whether
+         * the public methods gave a classic channel or a low-energy one.
+         */
+        const val API_WITH_CONNECTION_TYPE = 37
+
+        fun socketTypeName(type: Int): String = when (type) {
+            BluetoothSocket.TYPE_RFCOMM -> "RFCOMM ($type)"
+            BluetoothSocket.TYPE_SCO -> "SCO ($type)"
+            BluetoothSocket.TYPE_L2CAP -> "classic L2CAP ($type)"
+            BluetoothSocket.TYPE_LE -> "low energy L2CAP CoC ($type)"
+            else -> "unknown ($type)"
+        }
+
         /** The public L2CAP methods arrived in Android 10 (API 29). */
         fun requireAndroid10() {
             if (Build.VERSION.SDK_INT < 29) {
@@ -329,21 +363,14 @@ class L2capTransport(private val device: BluetoothDevice) {
             }
         }
 
-        /** The value of BluetoothSocket.TYPE_L2CAP, which is not in the SDK. */
-        const val TYPE_L2CAP_FALLBACK = 3
-
-        fun classicL2capType(): Int = try {
-            val field = BluetoothSocket::class.java.getDeclaredField("TYPE_L2CAP")
-            field.isAccessible = true
-            field.getInt(null)
-        } catch (t: Throwable) {
-            LogStore.trace(
-                TAG,
-                "Cannot read BluetoothSocket.TYPE_L2CAP, so the app uses the known value " +
-                    "$TYPE_L2CAP_FALLBACK. (${LogStore.describe(t)})",
-            )
-            TYPE_L2CAP_FALLBACK
-        }
+        /**
+         * The socket type for a classic L2CAP channel, which is 3.
+         *
+         * BluetoothSocket.TYPE_L2CAP became public in API 37. A public static
+         * final int is written into the app at compile time, so this value is
+         * right on every Android version the app runs on, with no reflection.
+         */
+        fun classicL2capType(): Int = BluetoothSocket.TYPE_L2CAP
 
         /**
          * Changes the private type field of a socket from low energy to

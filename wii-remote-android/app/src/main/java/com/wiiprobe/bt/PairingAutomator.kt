@@ -210,7 +210,22 @@ class PairingAutomator(
         val device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE) as? BluetoothDevice
         val variant = intent.getIntExtra(BluetoothDevice.EXTRA_PAIRING_VARIANT, -1)
         val variantName = variantName(variant)
-        LogStore.info(TAG, "The stack asks to pair ${device?.address}. Variant: $variantName.")
+        // These two extras are new in API 37. An older phone does not send
+        // them, and then getIntExtra returns the -1 default.
+        val algorithm = intent.getIntExtra(BluetoothDevice.EXTRA_PAIRING_ALGORITHM, -1)
+        val pairingContext = intent.getIntExtra(BluetoothDevice.EXTRA_PAIRING_CONTEXT, -1)
+        LogStore.info(
+            TAG,
+            "The stack asks to pair ${device?.address}. Variant: $variantName. " +
+                "Algorithm: ${algorithmName(algorithm)}. Context: ${contextName(pairingContext)}.",
+        )
+        if (algorithm == BluetoothDevice.PAIRING_ALGORITHM_BREDR_SSP) {
+            LogStore.warn(
+                TAG,
+                "The stack chose Secure Simple Pairing. A Wii Remote is Bluetooth 2.0 and " +
+                    "knows only the old BR/EDR legacy pairing, so a PIN may not reach it.",
+            )
+        }
         _state.value = _state.value.copy(lastVariant = variantName)
 
         val wanted = target
@@ -256,8 +271,18 @@ class PairingAutomator(
 
     @SuppressLint("MissingPermission")
     private fun applyPin(device: BluetoothDevice, pinBytes: ByteArray) {
-        // First try: the documented public method. It takes raw bytes, which is
-        // what a Wii Remote needs.
+        // First try: the public method. It takes raw bytes, which is what a
+        // Wii Remote needs.
+        //
+        // API 37 marks this method deprecated and tells the reader to use
+        // setPin(String) instead. There is no setPin(String) in the public
+        // SDK 37: that overload is for system apps. So the deprecated method
+        // below is still the only public way to give the stack a PIN, and the
+        // app keeps using it on purpose. A String form would be worse in any
+        // case: about half of the six PIN bytes are above 0x7F on a normal
+        // address, and a String has to be turned back into bytes with some
+        // character set, which can change them. Raw bytes cannot go wrong.
+        @Suppress("DEPRECATION")
         val okBytes = try {
             val result = device.setPin(pinBytes)
             LogStore.info(TAG, "setPin(byte[6]) with ${WiiPin.pinAsHex(pinBytes)} returned $result.")
@@ -317,12 +342,24 @@ class PairingAutomator(
         val device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE) as? BluetoothDevice ?: return
         val now = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1)
         val before = intent.getIntExtra(BluetoothDevice.EXTRA_PREVIOUS_BOND_STATE, -1)
+        // The REASON extra has never been in the SDK, but the stack has always
+        // sent it. EXTRA_BOND_LOSS_REASON is the documented one, new in API 37.
         val reason = intent.getIntExtra("android.bluetooth.device.extra.REASON", -1)
+        val lossReason = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_LOSS_REASON, -1)
         LogStore.info(
             TAG,
             "Bond state of ${device.address}: ${bondStateName(before)} -> ${bondStateName(now)}" +
-                if (reason >= 0) " (reason code $reason)" else "",
+                (if (reason >= 0) " (reason code $reason)" else "") +
+                (if (lossReason >= 0) " (loss: ${lossReasonName(lossReason)})" else ""),
         )
+        if (lossReason == BluetoothDevice.BOND_LOSS_REASON_BREDR_AUTH_FAILURE) {
+            LogStore.fail(
+                TAG,
+                "The remote refused the PIN. Check that the pairing mode matches the button " +
+                    "you pressed: the SYNC button needs this phone's address, and buttons " +
+                    "1 + 2 need the remote's own address.",
+            )
+        }
 
         if (!device.address.equals(target?.address, ignoreCase = true)) return
         _state.value = _state.value.copy(bondState = bondStateName(now))
@@ -371,6 +408,33 @@ class PairingAutomator(
             VARIANT_OOB_CONSENT -> "OOB_CONSENT (6)"
             VARIANT_PIN_16_DIGITS -> "PIN_16_DIGITS (7)"
             else -> "unknown ($variant)"
+        }
+
+        /** Names the pairing algorithm the stack chose. New in API 37. */
+        fun algorithmName(value: Int): String = when (value) {
+            BluetoothDevice.PAIRING_ALGORITHM_LE_LEGACY -> "LE legacy (0)"
+            BluetoothDevice.PAIRING_ALGORITHM_BREDR_LEGACY -> "BR/EDR legacy (1), what a Wii Remote uses"
+            BluetoothDevice.PAIRING_ALGORITHM_BREDR_SSP -> "BR/EDR Secure Simple Pairing (2)"
+            BluetoothDevice.PAIRING_ALGORITHM_SC -> "Secure Connections (3)"
+            else -> "not reported by this Android version"
+        }
+
+        /** Names why the stack started this pairing. New in API 37. */
+        fun contextName(value: Int): String = when (value) {
+            BluetoothDevice.PAIRING_CONTEXT_USER_PARTICIPATION_REQUESTED -> "the user must take part (0)"
+            BluetoothDevice.PAIRING_CONTEXT_USER_APPROVAL_REQUESTED -> "the user must approve (1)"
+            BluetoothDevice.PAIRING_CONTEXT_REPAIRING -> "pairing again (2)"
+            else -> "not reported by this Android version"
+        }
+
+        /** Names why a bond was lost. New in API 37. */
+        fun lossReasonName(value: Int): String = when (value) {
+            BluetoothDevice.BOND_LOSS_REASON_UNKNOWN -> "unknown (0)"
+            BluetoothDevice.BOND_LOSS_REASON_BREDR_AUTH_FAILURE -> "BR/EDR authentication failed (1)"
+            BluetoothDevice.BOND_LOSS_REASON_BREDR_INCOMING_PAIRING -> "an incoming BR/EDR pair replaced it (2)"
+            BluetoothDevice.BOND_LOSS_REASON_LE_ENCRYPT_FAILURE -> "LE encryption failed (3)"
+            BluetoothDevice.BOND_LOSS_REASON_LE_INCOMING_PAIRING -> "an incoming LE pair replaced it (4)"
+            else -> "not reported ($value)"
         }
 
         fun bondStateName(state: Int): String = when (state) {
