@@ -24,6 +24,7 @@ import com.wiiprobe.bt.WiiPin
 import com.wiiprobe.bt.WiiRemoteSession
 import com.wiiprobe.bt.WiiScanner
 import com.wiiprobe.input.HidInputMonitor
+import com.wiiprobe.log.CrashLog
 import com.wiiprobe.log.LogStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -84,6 +85,14 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
     private val _hidHostResult = MutableStateFlow<String?>(null)
     val hidHostResult: StateFlow<String?> = _hidHostResult.asStateFlow()
 
+    private val _lastCrash = MutableStateFlow<String?>(null)
+    val lastCrash: StateFlow<String?> = _lastCrash.asStateFlow()
+
+    fun clearCrash() {
+        CrashLog.clear(context)
+        _lastCrash.value = null
+    }
+
     init {
         LogStore.info(TAG, "Wii Remote Probe started.")
         LogStore.info(
@@ -92,6 +101,7 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
                 "(API ${Build.VERSION.SDK_INT}). This app targets API " +
                 "${context.applicationInfo.targetSdkVersion}.",
         )
+        _lastCrash.value = CrashLog.reportIfAny(context)
         if (adapter == null) LogStore.fail(TAG, "This phone reports no Bluetooth adapter.")
         refreshPermissions()
         refreshHostAddress()
@@ -257,6 +267,9 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
                 "Press 1 and 2 on the remote now if the lights are not blinking. An unbonded " +
                     "remote answers a channel only while it is in pairing mode.",
             )
+            // Opening a channel can make the stack ask for a PIN by itself.
+            // Have the answer ready, or Android shows its own PIN box.
+            pairing.arm(device, _mode.value, _hostAddress.value?.address)
             session.connect(device)
             hidInput.refresh()
         }
@@ -266,6 +279,7 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
     fun connectOnly() {
         val device = selectedDevice() ?: return
         viewModelScope.launch {
+            pairing.arm(device, _mode.value, _hostAddress.value?.address)
             session.connect(device)
             hidInput.refresh()
         }

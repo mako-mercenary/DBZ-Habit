@@ -152,6 +152,8 @@ private fun TabBar(current: Screen, onPick: (Screen) -> Unit) {
 
 @Composable
 private fun DevicesScreen(vm: WiiProbeViewModel) {
+    val context = LocalContext.current
+    val crash by vm.lastCrash.collectAsStateWithLifecycle()
     val permissions by vm.permissions.collectAsStateWithLifecycle()
     val devices by vm.scanner.devices.collectAsStateWithLifecycle()
     val scanning by vm.scanner.scanning.collectAsStateWithLifecycle()
@@ -171,6 +173,22 @@ private fun DevicesScreen(vm: WiiProbeViewModel) {
     ) { vm.refreshPermissions() }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        // A diagnostic app that dies without a word is worse than useless.
+        crash?.let { text ->
+            Section("The app crashed the last time it ran") {
+                Note(
+                    "The stack trace is below. Send it, and the fault can be found instead of " +
+                        "guessed at.",
+                )
+                Mono(text.take(1600), StatusColors.fail)
+                Row(Modifier.padding(top = 6.dp)) {
+                    Button(onClick = { LogExport.share(context, text) }) { Text("Send the crash") }
+                    Spacer(Modifier.padding(horizontal = 4.dp))
+                    OutlinedButton(onClick = { vm.clearCrash() }) { Text("Clear") }
+                }
+            }
+        }
+
         if (!permissions.ready) {
             Section("Before you start") {
                 if (permissions.missing.isNotEmpty()) {

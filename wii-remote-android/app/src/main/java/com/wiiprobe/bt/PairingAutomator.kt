@@ -60,6 +60,66 @@ class PairingAutomator(
     private var pin: ByteArray? = null
 
     /**
+     * Gets ready to answer a PIN request, without starting a pair.
+     *
+     * Opening an L2CAP channel can make the Bluetooth stack authenticate the
+     * remote by itself, and the stack then asks for a PIN exactly as it does
+     * during a pair. If nothing is listening, Android puts its own PIN box on
+     * the screen, which asks for "0000 or 1234" and can never be right for a
+     * Wii Remote.
+     *
+     * So every connection attempt arms this first. Then the answer is already
+     * in hand if the stack asks.
+     *
+     * @return false if the app cannot work out a PIN at all.
+     */
+    fun arm(device: BluetoothDevice, mode: PairingMode, hostAddress: ByteArray?): Boolean {
+        val remoteAddress = WiiPin.parseAddress(device.address)
+        if (remoteAddress == null) {
+            LogStore.fail(TAG, "Cannot read the address of the remote: \"${device.address}\".")
+            return false
+        }
+
+        var chosen = mode
+        var computed = WiiPin.pinBytes(mode, remoteAddress, hostAddress)
+
+        // A direct channel runs against an unpaired remote in 1+2 mode, and
+        // that mode's PIN is the remote's own address, which the app always
+        // has. So fall back to it rather than hold no answer at all.
+        if (computed == null) {
+            chosen = PairingMode.ONE_TWO
+            computed = WiiPin.pinBytes(chosen, remoteAddress, hostAddress)
+            LogStore.warn(
+                TAG,
+                "No PIN for ${mode.label}, so the app will answer with the ${chosen.label} " +
+                    "PIN instead, which is the remote's own address. Press 1 and 2 on the " +
+                    "remote, not the SYNC button.",
+            )
+        }
+
+        if (computed == null) {
+            LogStore.fail(TAG, "The app cannot work out any PIN for ${device.address}.")
+            return false
+        }
+
+        pin = computed
+        target = device
+        register()
+        _state.value = _state.value.copy(
+            deviceAddress = device.address,
+            mode = chosen,
+            pinHex = WiiPin.pinAsHex(computed),
+            message = "Ready to answer a PIN request with ${WiiPin.pinAsHex(computed)}.",
+        )
+        LogStore.info(
+            TAG,
+            "Armed to answer a PIN request for ${device.address} with " +
+                "${WiiPin.pinAsHex(computed)} (${chosen.label}).",
+        )
+        return true
+    }
+
+    /**
      * Starts a pairing attempt.
      *
      * @param hostAddress the phone's own address. The SYNC-button mode needs
