@@ -357,19 +357,53 @@ class CapabilityProbe(
             LogStore.fail(TAG, message)
             return message
         }
-        LogStore.info(TAG, "Got an HID host proxy: ${proxy.javaClass.name}. Calling connect() now.")
-        return try {
-            val method = proxy.javaClass.getMethod("connect", BluetoothDevice::class.java)
-            method.isAccessible = true
-            val result = method.invoke(proxy, device)
-            val message = "BluetoothHidHost.connect() returned $result."
-            LogStore.info(TAG, message)
-            message
-        } catch (t: Throwable) {
-            val message = "BluetoothHidHost.connect() failed: ${LogStore.describe(t)}"
-            LogStore.fail(TAG, "BluetoothHidHost.connect() failed", t)
-            message
+        LogStore.info(TAG, "Got an HID host proxy: ${proxy.javaClass.name}. Looking for connect().")
+
+        // Which methods the runtime is willing to show at all. A short list
+        // means the non-SDK rules are hiding the rest, and that is the answer.
+        val visible = runCatching {
+            proxy.javaClass.declaredMethods.map { it.name }.distinct().sorted()
+        }.getOrDefault(emptyList())
+        LogStore.info(
+            TAG,
+            "Reflection can see ${visible.size} method(s) on ${proxy.javaClass.simpleName}: " +
+                visible.joinToString(", ").take(400),
+        )
+
+        // getMethod only returns public methods the runtime does not hide.
+        // getDeclaredMethod can reach more on a build with looser rules.
+        val finders = listOf<Pair<String, () -> java.lang.reflect.Method>>(
+            "getMethod" to { proxy.javaClass.getMethod("connect", BluetoothDevice::class.java) },
+            "getDeclaredMethod" to {
+                proxy.javaClass.getDeclaredMethod("connect", BluetoothDevice::class.java)
+            },
+            "scan of declaredMethods" to {
+                proxy.javaClass.declaredMethods.first {
+                    it.name == "connect" && it.parameterTypes.size == 1 &&
+                        it.parameterTypes[0] == BluetoothDevice::class.java
+                }
+            },
+        )
+
+        val problems = mutableListOf<String>()
+        for ((how, find) in finders) {
+            try {
+                val method = find()
+                method.isAccessible = true
+                val result = method.invoke(proxy, device)
+                val message = "BluetoothHidHost.connect() found by $how returned $result."
+                LogStore.good(TAG, message)
+                return message
+            } catch (t: Throwable) {
+                problems += "$how -> ${LogStore.describe(t)}"
+                LogStore.trace(TAG, "connect() by $how failed: ${LogStore.describe(t)}")
+            }
         }
+
+        val message = "No way of calling BluetoothHidHost.connect() worked. " +
+            problems.joinToString(" | ")
+        LogStore.fail(TAG, message)
+        return message
     }
 
     private fun systemProperty(key: String): String? = runCatching {

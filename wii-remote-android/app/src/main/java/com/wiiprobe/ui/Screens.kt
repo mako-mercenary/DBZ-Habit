@@ -482,6 +482,33 @@ private fun PairScreen(vm: WiiProbeViewModel) {
             if (pairing.message.isNotEmpty()) Note(pairing.message)
             KeyValue("Data link", link.stage.name)
             link.failureReason?.let { Note(it) }
+
+            if (pairing.bondState == "BONDED" && link.stage == LinkStage.FAILED) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "The pair worked. This is the known wall.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = StatusColors.good,
+                )
+                Note(
+                    "The phone computed the six PIN bytes and the remote accepted them. What " +
+                        "Android refused is the second step: a classic L2CAP channel to the " +
+                        "remote, which is the only way to reach the motion data. You did " +
+                        "nothing wrong. Two things are worth trying now:",
+                )
+                Note(
+                    "1. Install the legacy APK. It holds the same code but targets API 27, and " +
+                        "the Android runtime lets an app of that age reach hidden parts of the " +
+                        "Bluetooth classes that this build cannot. It installs beside this one.",
+                )
+                Note(
+                    "2. Open the Buttons screen and look at the bottom section. The remote is " +
+                        "paired now, so Android's own HID host may take it. Press a button on " +
+                        "the remote and watch for an event. That route gives buttons but never " +
+                        "motion, and it works only if this phone's kernel knows a Wii Remote.",
+                )
+                Note("The Checks screen lists each channel attempt with the exact refusal.")
+            }
         }
 
         Section("The privileged route, for the record") {
