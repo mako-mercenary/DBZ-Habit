@@ -169,7 +169,7 @@ class PairingAutomator(
                 "so a person cannot type this PIN.",
         )
 
-        if (forgetFirst && device.bondState != BluetoothDevice.BOND_NONE) {
+        if (forgetFirst && safeBondState(device) != BluetoothDevice.BOND_NONE) {
             removeBond(device)
         }
 
@@ -178,12 +178,12 @@ class PairingAutomator(
             deviceAddress = device.address,
             mode = mode,
             pinHex = WiiPin.pinAsHex(computed),
-            bondState = bondStateName(device.bondState),
+            bondState = bondStateName(safeBondState(device)),
             message = "Waiting for the stack to ask for the PIN.",
         )
 
         return try {
-            if (device.bondState == BluetoothDevice.BOND_BONDED) {
+            if (safeBondState(device) == BluetoothDevice.BOND_BONDED) {
                 LogStore.info(TAG, "The remote is already paired. Going straight to the connection step.")
                 _state.value = _state.value.copy(running = false, message = "Already paired.")
                 onBonded(device)
@@ -209,6 +209,19 @@ class PairingAutomator(
             _state.value = _state.value.copy(running = false, message = "createBond() threw.")
             false
         }
+    }
+
+    /**
+     * Reads the bond state without ever throwing. getBondState() reaches the
+     * Bluetooth service, and it refuses an app that does not hold
+     * BLUETOOTH_CONNECT.
+     */
+    @SuppressLint("MissingPermission")
+    private fun safeBondState(device: BluetoothDevice): Int = try {
+        device.bondState
+    } catch (t: Throwable) {
+        LogStore.warn(TAG, "getBondState() was refused: ${LogStore.describe(t)}")
+        -1
     }
 
     fun stop() {

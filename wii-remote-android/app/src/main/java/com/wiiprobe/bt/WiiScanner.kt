@@ -104,8 +104,14 @@ class WiiScanner(
             LogStore.fail(TAG, "This phone reports no Bluetooth adapter.")
             return false
         }
-        if (!a.isEnabled) {
-            LogStore.fail(TAG, "Bluetooth is off. Turn it on and scan again.")
+        val enabled = try {
+            a.isEnabled
+        } catch (t: Throwable) {
+            LogStore.fail(TAG, "isEnabled() was refused", t)
+            false
+        }
+        if (!enabled) {
+            LogStore.fail(TAG, "Bluetooth is off, or the app may not ask. Turn it on and scan again.")
             return false
         }
 
@@ -119,8 +125,29 @@ class WiiScanner(
 
     @SuppressLint("MissingPermission")
     private fun beginPass(a: BluetoothAdapter, first: Boolean): Boolean {
-        if (a.isDiscovering) {
-            a.cancelDiscovery()
+        // Every call below reaches the Bluetooth service over Binder, and each
+        // one throws SecurityException when a permission is missing. None of
+        // them may be left outside a try block: a missing permission is a
+        // thing to report, never a reason to kill the app.
+        val busy = try {
+            a.isDiscovering
+        } catch (t: Throwable) {
+            _report.value = _report.value.copy(
+                startResult = "isDiscovering() refused: ${LogStore.describe(t)}",
+            )
+            LogStore.fail(
+                TAG,
+                "isDiscovering() was refused. The app does not hold the Nearby devices " +
+                    "permission. Grant it on the Devices screen",
+                t,
+            )
+            wantScan = false
+            _scanning.value = false
+            return false
+        }
+
+        if (busy) {
+            runCatching { a.cancelDiscovery() }
             LogStore.trace(
                 TAG,
                 "A scan was already running. The app stopped it and waits " +

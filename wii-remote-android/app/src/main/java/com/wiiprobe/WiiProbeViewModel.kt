@@ -117,24 +117,34 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
      * Two things decide the list: the Android version of the phone, and the
      * API level this build of the app targets.
      *
-     *  - Phone on Android 12 or later, app targets 31 or later: the two new
-     *    Bluetooth permissions are runtime permissions, and a classic scan
-     *    needs no location permission.
-     *  - Everything else, the legacy flavour included: the system hands the
-     *    app the new Bluetooth permissions through a split-permission rule
-     *    that reads the old BLUETOOTH entries, but a classic scan still needs
-     *    a location permission from the user.
+     *  - Android 12 or later: BLUETOOTH_SCAN and BLUETOOTH_CONNECT are
+     *    runtime permissions and the app must ask for both, whatever API it
+     *    targets. An app that targets API 30 or lower gets them written into
+     *    its manifest by a split-permission rule, which is not the same as
+     *    being granted them.
+     *  - Android 11 or earlier, or any phone where the app targets API 30 or
+     *    lower: a classic scan also needs a location permission.
      */
     fun requiredPermissions(): Array<String> {
         val target = context.applicationInfo.targetSdkVersion
-        return if (Build.VERSION.SDK_INT >= 31 && target >= 31) {
-            arrayOf(
-                Manifest.permission.BLUETOOTH_SCAN,
-                Manifest.permission.BLUETOOTH_CONNECT,
-            )
-        } else {
-            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        val wanted = mutableListOf<String>()
+
+        if (Build.VERSION.SDK_INT >= 31) {
+            // These two exist on this phone, so the app must ask for them,
+            // whatever API it targets. A split-permission rule puts them in
+            // the manifest of an app that targets API 30 or lower, but it
+            // does not grant them.
+            wanted += Manifest.permission.BLUETOOTH_SCAN
+            wanted += Manifest.permission.BLUETOOTH_CONNECT
         }
+
+        if (Build.VERSION.SDK_INT <= 30 || target < 31) {
+            // A classic scan needs a location permission on Android 11 and
+            // earlier, and on any phone when the app targets API 30 or lower.
+            wanted += Manifest.permission.ACCESS_FINE_LOCATION
+        }
+
+        return wanted.toTypedArray()
     }
 
     /**
@@ -171,7 +181,12 @@ class WiiProbeViewModel(app: Application) : AndroidViewModel(app) {
         val missing = requiredPermissions().filter {
             context.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
         }
-        val on = adapter?.isEnabled == true
+        val on = try {
+            adapter?.isEnabled == true
+        } catch (t: Throwable) {
+            LogStore.warn(TAG, "isEnabled() was refused: ${LogStore.describe(t)}")
+            false
+        }
         _permissions.value = PermissionState(missing, on)
         if (missing.isEmpty()) {
             LogStore.good(TAG, "Every permission the app needs is granted.")
