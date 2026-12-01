@@ -111,9 +111,8 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 - **Shop art:** brief in `docs/SHOP_ART_BRIEF.md` (shop interior, two Bulma
   poses, two pack wrappers, mystery disc, Zeni coin, pack-opening burst,
   optional song thumbnails).
-- **Pack prices (suggested, not yet agreed; used for now):** Standard 500
-  Zeni, Epic 1,500 Zeni.
-- **Epic pack contents (Claude's reading of 24):** five cards, one of them
+- **Pack prices (agreed):** Standard 500 Zeni, Epic 1,500 Zeni.
+- **Epic pack contents (agreed):** five cards, one of them
   the guaranteed unowned epic (or the two unowned lower cards); the rest at
   the daily pack's odds.
 
@@ -136,7 +135,7 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- Pack prices to confirm. (Rhythm and shop art received and in use.)
+- Nothing blocking. (Rhythm and shop art received and in use; pack prices and contents agreed.)
 
 
 ## Agreed details (first suggested by Claude)
