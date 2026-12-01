@@ -40,6 +40,17 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 18. **Bulma becomes the projects, creativity and kids expert**, helping with
     the owner's two sons (1 and 3 years old).
 
+19. **Background music.** In Settings, choose the music for the main menu
+    (the app outside games) and, separately, for the shop, from the songs
+    you own. Either one song on repeat, or several songs in turn.
+20. **Songs in the shop are bought blind:** buying a song unlocks a random
+    one you don't have yet.
+21. **The shop sells random card packs, not chosen cards.** No buying a
+    specific card or rarity tier. (Replaces "six cards on sale each day" and
+    "card of the week" below.)
+22. **Do first, before the rest of this list:** polish the look of Vegeta's
+    rhythm game, and design a polished look for the shop.
+
 ## Decided
 
 - **Goku:** his Bonds page has no game for now. Leave it empty.
@@ -61,7 +72,14 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- Nothing: everything is agreed. Waiting for the go-ahead.
+- **21 (Packs):** one pack type (5 cards, the daily-pack odds) at one price,
+  or two (a standard pack, and a premium pack with better odds for more)?
+  Suggested: standard 500 Zeni, premium 1,500 with at least one epic.
+- **19 (Music):** does the main-menu music play over the whole app outside
+  the games, or only on the home screen? Off by default, with a volume
+  slider? Suggested: whole app outside games, off by default, own volume.
+- **22 (Look):** reference pictures or mock-ups for the rhythm game and the
+  shop, like the card battle mock-up? If not, Claude proposes a design first.
 
 ## Agreed details (first suggested by Claude)
 
@@ -72,13 +90,11 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
     a friendly rematch win: 10. Losing: nothing.
   - Tournament: 100 per round won, +500 for winning it.
 - **Shop prices:**
-  - Cards by rarity: common 150, rare 400, epic 1,200, legendary 4,000.
-    Signature and bond cards are never for sale (beat the challenger / reach
-    the bond).
-  - Vegeta tracks: 800 each.
-- **Shop stock:** six cards on sale each day, rotating at midnight, so there's
-  a reason to check in daily; one "card of the week" at a discount. Tracks
-  are always on sale until bought.
+  - ~~Cards by rarity~~ (replaced by 21). Signature and bond cards are never
+    sold, in packs or otherwise.
+  - Vegeta tracks: 800 each, random unlock (20).
+- ~~Shop stock: six cards on sale each day~~ (replaced by 21: random packs
+  only). Songs are sold blind (20) until all are owned.
 - **Owned marker:** a small badge on every card outside your collection
   screen: "NEW" if you don't have it, "×2" etc. if you do.
 - **Tournament format:** 8 entrants, you plus 7 random character cards as
