@@ -44,6 +44,15 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 ## Decided
 
 - **Goku:** his Bonds page has no game for now. Leave it empty.
+- **Meditation (6):** both: a home-screen card from 4:00 AM, and a
+  notification at 4:00 AM, from Piccolo.
+- **Tournament bracket (10):** 8 players, three matches (quarter-final,
+  semi-final, final). Confirmed.
+- **To-do list (17):** each to-do can have an optional due date and optional
+  step-by-step instructions (a checklist of how to do it).
+- **Bulma (18):** build all six ideas: play ideas of the day by age,
+  rainy-day rescue, family projects board, kid moments journal, dad-win
+  habits, and parenting calls.
 
 ## Questions to settle before building
 
@@ -54,14 +63,10 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
   c. should meditating count for anything (a check-off, bond XP with Piccolo,
      Zeni)? The breathing timer itself would stay, opened from his suggestion.
 - **7 (Tracks):** the owner will upload MP3s; number not decided yet.
-- **"Face off against 3 different":** an 8-player bracket (quarter-final,
-  semi-final, final: three matches) is what's written below. Confirm.
-- **6 (Meditation):** home card from 4:00 AM, and a notification or not
-  (and at what time)?
 - **16 (Duplicates):** trade value per rarity (suggested below).
-- **17 (To-do list):** one-off tasks with optional due dates? Earn Zeni per
-  task? Can a to-do be assigned to a mentor (e.g. Bulma for a project)?
-- **18 (Bulma):** which of the ideas below to build.
+- **17 (To-do list):** earn Zeni per task (suggested 5)? Can a to-do be
+  tagged to a mentor (e.g. Bulma for a project)?
+
 
 ## Suggested (Claude)
 
