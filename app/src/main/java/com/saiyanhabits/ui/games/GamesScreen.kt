@@ -53,7 +53,7 @@ fun GamesScreen(bests: Map<MiniGame, Long>, onPlay: (MiniGame) -> Unit, onBack: 
             style = MaterialTheme.typography.bodyMedium,
             color = SaiyanColors.TextDim,
         )
-        MiniGame.entries.forEach { game ->
+        MiniGame.entries.filter { it.listed }.forEach { game ->
             DbzPanel(
                 onClick = { onPlay(game) },
                 watermark = { MentorWatermark(game.mentor) },

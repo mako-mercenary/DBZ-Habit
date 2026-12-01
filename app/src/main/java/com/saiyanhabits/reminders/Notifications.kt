@@ -45,7 +45,7 @@ object Notifications {
         )
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_STREAK, "Streak", NotificationManager.IMPORTANCE_DEFAULT)
-                .apply { description = "The morning offer to save your streak with a healing bean." },
+                .apply { description = "The morning offer to save your streak with a Senzu Bean." },
         )
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_CALLS, "Mentor calls", NotificationManager.IMPORTANCE_DEFAULT)
@@ -90,7 +90,7 @@ object Notifications {
 
     fun showBeanOffer(context: Context, offer: BeanOffer) {
         val missed = if (offer.cost == 1) "a day" else "${offer.cost} days"
-        val beans = if (offer.cost == 1) "A healing bean" else "${offer.cost} healing beans"
+        val beans = if (offer.cost == 1) "A Senzu Bean" else "${offer.cost} Senzu Beans"
         show(
             context,
             BEAN_OFFER_ID,

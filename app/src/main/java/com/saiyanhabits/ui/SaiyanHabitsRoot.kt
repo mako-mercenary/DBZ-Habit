@@ -254,11 +254,11 @@ fun SaiyanHabitsRoot() {
                 // Snackbars wait for the one before, so they get their own coroutine and
                 // never hold up the events behind them.
                 is GameEvent.BeanEarned -> launch {
-                    snackbars.showSnackbar("Healing bean earned. You hold ${event.beans} of ${event.capacity}.")
+                    snackbars.showSnackbar("Senzu Bean earned. You hold ${event.beans} of ${event.capacity}.")
                 }
                 is GameEvent.OrbEarned -> launch {
                     snackbars.showSnackbar(
-                        "A perfect week! Wish orb earned: ${event.orbs} of ${GameConfig.WISH_ORBS_NEEDED}.",
+                        "A perfect week! Dragon Ball earned: ${event.orbs} of ${GameConfig.WISH_ORBS_NEEDED}.",
                     )
                 }
                 is GameEvent.BondLevelUp -> bondLevelUp = BondLevelUpNotice(
@@ -547,7 +547,7 @@ fun SaiyanHabitsRoot() {
                         MentorScreen(
                             mentor = mentor,
                             state = it,
-                            onTrain = { navController.navigate(Routes.game(com.saiyanhabits.domain.MiniGame.of(mentor))) },
+                            onTrain = { com.saiyanhabits.domain.MiniGame.of(mentor)?.let { navController.navigate(Routes.game(it)) } },
                             onOpenScene = { level -> navController.navigate(Routes.scene(mentor, level)) },
                             onUseKaioken = bondsViewModel::useKaioken,
                             onUseDayOff = bondsViewModel::useDayOff,

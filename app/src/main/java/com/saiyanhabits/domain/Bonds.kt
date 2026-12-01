@@ -47,7 +47,7 @@ enum class Technique(
             SAIYAN_PRIDE ->
                 "+${GameConfig.TECHNIQUE_HARDEST_BOOST_PERCENT}% points on your hardest habit."
             SENZU_POUCH ->
-                "Hold ${GameConfig.MAX_HEALING_BEANS + GameConfig.TECHNIQUE_EXTRA_BEAN_SLOTS} healing beans " +
+                "Hold ${GameConfig.MAX_HEALING_BEANS + GameConfig.TECHNIQUE_EXTRA_BEAN_SLOTS} Senzu Beans " +
                     "instead of ${GameConfig.MAX_HEALING_BEANS}."
             DAY_OFF ->
                 "Excuse one of today's habits. It stops counting for today, so your streaks are safe. " +
@@ -61,7 +61,7 @@ enum class Technique(
                 "Time chamber sessions pay ${GameConfig.TECHNIQUE_FOCUS_POINT_MULTIPLIER}x points " +
                     "instead of ${GameConfig.FOCUS_POINT_MULTIPLIER}x."
             REGENERATION ->
-                "Earn a healing bean every ${GameConfig.TECHNIQUE_BEAN_STREAK_INTERVAL} streak days " +
+                "Earn a Senzu Bean every ${GameConfig.TECHNIQUE_BEAN_STREAK_INTERVAL} streak days " +
                     "instead of every ${GameConfig.BEAN_STREAK_INTERVAL}."
             CAPSULE_TECH ->
                 "+${GameConfig.TECHNIQUE_MILESTONE_BOOST_PERCENT}% points on every saga milestone."

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Habit reminders and the morning healing-bean offer. Asked for when a reminder is first set. -->
+    <!-- Habit reminders and the morning Senzu Bean offer. Asked for when a reminder is first set. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- The time chamber: a foreground service that keeps the countdown going with the screen off. -->

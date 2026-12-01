@@ -8,10 +8,10 @@ Fully offline: no accounts, no backend, no ads, no analytics.
 | Milestone | What | State |
 |---|---|---|
 | 1 | Project setup, Room schema, habits CRUD, daily check-off, power level | Done |
-| 2 | Streaks, transformations, healing beans, reminders | Done |
+| 2 | Streaks, transformations, Senzu Beans, reminders | Done |
 | 3 | Sagas, spirit bombs, time chamber | Done |
 | 4 | Mentors, bonds, reactions, techniques | Done |
-| 5 | Story chapters, wish orbs, rival | Done |
+| 5 | Story chapters, Dragon Balls, rival | Done |
 | 6 | Art manifest, gallery swap, `ART_LIST.md`, polish and animations | Done |
 | 7 | Data export/import, final debug APK | Done |
 | 8 | History screen, weekly recap | Done |
@@ -56,7 +56,7 @@ With a USB cable and developer mode on: `adb install -r app/build/outputs/apk/de
   day it was missed.
 - Forms unlock when the overall streak reaches 7, 30 and 100 days, and stay
   unlocked if the streak later ends.
-- A healing bean is earned at every 7th day of a streak (3 at most). After a
+- A Senzu Bean is earned at every 7th day of a streak (3 at most). After a
   missed day the app offers to spend one, in the app and in a notification at
   8 in the morning. A covered day keeps the streak going but doesn't add to it.
 
@@ -69,7 +69,7 @@ In the habit editor:
   has exactly enough days left for it: 3 times a week with 1 done by Saturday
   is due on Saturday. Any other day it can still be done, and a day it is done
   counts like any check-off. A goal that slips counts as one missed day (a
-  bean can save it, as usual), and after that it stops being due that week.
+  Senzu Bean can save it, as usual), and after that it stops being due that week.
   In the week a weekly habit is made, its target is cut to the days left.
 - **Each time:** once, or **a count** (2 to 50) with a name for what you count,
   such as 8 glasses. On the home screen each tap adds one; the last tap is the
@@ -109,9 +109,9 @@ flagged as hardest.
 
   | Mentor | Level 3 | Level 6 | Level 9 |
   |---|---|---|---|
-  | Roshi | +20% points on his habits | 4th healing bean slot | Master's Day Off: excuse one of today's habits (every 14 days) |
+  | Roshi | +20% points on his habits | 4th Senzu Bean slot | Master's Day Off: excuse one of today's habits (every 14 days) |
   | Goku | +20% points on his habits | Kaio-ken: double check-off points for the rest of the day (every 7 days) | Double spirit bomb throw bonus |
-  | Piccolo | +20% points on his habits | Time chamber pays 2x instead of 1.5x | A healing bean every 5 streak days instead of 7 |
+  | Piccolo | +20% points on his habits | Time chamber pays 2x instead of 1.5x | A Senzu Bean every 5 streak days instead of 7 |
   | Bulma | +20% points on her habits | +25% points on saga milestones | +50% victory bonus |
   | Vegeta | +30% points on the hardest habit | 100x gravity pays 4x instead of 3x | Every assist deals double damage |
 
@@ -153,19 +153,19 @@ per trigger and 8 evening lines, a full scene with a reply to pick for every
 level, 30 calls per mentor with every path at least 6 lines long, known
 speakers and placeholders. A mistake is reported with its line number.
 
-## Story, wish orbs and the rival
+## Story, Dragon Balls and the rival
 
 - **Story.** Eight chapters, reached from the book icon on the home screen.
   Chapter 1 is open from the start; chapters 2 to 7 unlock at power levels
   100, 300, 700, 1,500, 3,000 and 6,000; chapter 8 unlocks at form 3. A newly
   unlocked chapter is announced on the home screen. Opening a chapter counts
   as reading it.
-- **Wish orbs.** Write real-life rewards as wishes under Settings. Each
+- **Dragon Balls.** Write real-life rewards as wishes under Settings. Each
   perfect week (Monday to Sunday, every scheduled habit done on every day, at
-  least one day with something scheduled; a day saved by a bean does not count)
-  earns an orb, up to seven. Weeks are judged once they have finished. With
-  seven orbs, summon the dragon from the home screen and claim one wish; the
-  orbs reset.
+  least one day with something scheduled; a day saved by a Senzu Bean does not count)
+  earns a Dragon Ball, up to seven. Weeks are judged once they have finished. With
+  seven Dragon Balls, summon the dragon from the home screen and claim one wish; the
+  Dragon Balls reset.
 - **Rival.** The home screen shows last week's power gain as a rival figure.
   Mid-week it compares this week so far with where last week stood by the same
   weekday; once this week passes last week's whole total, the rival is beaten.
@@ -179,12 +179,12 @@ per unlock, 120 to 400 words each, known speakers).
 - **History** (the calendar icon on the home screen) shows your best and
   current streak, perfect days, and the share of scheduled habits you've done.
   Below that is a calendar: gold for a perfect day, green for a day saved by a
-  bean, red for a missed day, faint for a rest day. Tap a day to see what you
+  Senzu Bean, red for a missed day, faint for a rest day. Tap a day to see what you
   checked off and the power it earned. Then a chart of your power level over
   the last 30 or 90 days, or since you started.
 - **Weekly recap.** The first time you open the app in a new week, last week's
   recap opens by itself: each day's colour, power gained against your rival
-  (the week before), whether you earned a wish orb, your most-trained habit,
+  (the week before), whether you earned a Dragon Ball, your most-trained habit,
   the mentor who trained you most, and any saga milestones, bosses and spirit
   bombs. It only appears if something happened that week, and only once. You
   can open it again from History.
@@ -327,8 +327,6 @@ without replacing check-offs.
 - **Piccolo: meditation.** Guided breathing (calm 4-6, box, 4-7-8) for 1 to 10
   minutes, with an aura that swells and settles with each breath and a soft
   vibration at each change. Afterwards you can tick off one of today's habits.
-- **Goku: fishing.** Charge a cast, strike when the bobber dips, then reel
-  while keeping the line between slack and snapping. Seven fish, a fish log.
 - **Vegeta: gravity-room rhythm.** Tap four lanes in time with a song. Notes
   are made from the music itself (beat detection), more of them on harder
   levels; combos raise the gravity up to 100x. Songs are listed in
@@ -342,8 +340,10 @@ without replacing check-offs.
   Zeni and bond with Vegeta, plus an accuracy bonus at 50%, 75% and 100%;
   after that, free play is just for fun. The room and Vegeta's poses are in
   `app/src/main/assets/games/rhythm/`.
-- **Bulma: hover-bike run.** Tilt the phone (or hold a side) to weave through
-  West City traffic, grabbing capsules and boosts.
+- **Bulma: hover-bike run** (set aside). The code and art are kept for a
+  rework, but there is no way to open it for now (`listed = false` in
+  `MiniGame`). Goku has no game at the moment; his fishing game was removed
+  (past plays stay in the history).
 
 The mentors' lines during their games are in the dialogue files under `game`,
 `game_done` and `game_lost`.
@@ -402,7 +402,7 @@ where it is used and the size to make it.
 Settings > Your data:
 
 - **Export data** saves everything (habits, check-offs, day records, streaks,
-  beans, sagas, spirit bombs, bonds, techniques, story progress, wish orbs,
+  Senzu Beans, sagas, spirit bombs, bonds, techniques, story progress, Dragon Balls,
   wishes, counts and day notes) to one JSON file, wherever you choose: the phone, a cloud drive, an
   email to yourself.
 - **Import data** replaces everything in the app with an export, after a
@@ -426,7 +426,7 @@ battery.
 
 ## Tuning
 
-All points, multipliers, streak thresholds, bean limits, saga and spirit bomb payouts, timer lengths, bond levels, technique strengths, story unlock levels, the orb count and animation timings are in
+All points, multipliers, streak thresholds, Senzu Bean limits, saga and spirit bomb payouts, timer lengths, bond levels, technique strengths, story unlock levels, the Dragon Ball count and animation timings are in
 [`app/src/main/java/com/saiyanhabits/GameConfig.kt`](app/src/main/java/com/saiyanhabits/GameConfig.kt).
 Points are stored with each check-off, so a change only affects check-offs made afterwards.
 
@@ -435,9 +435,9 @@ Points are stored with each check-off, so a change only affects check-offs made 
 ```
 app/src/main/java/com/saiyanhabits/
   GameConfig.kt      tuning numbers
-  domain/            rules with no Android code: points, schedules, streaks, beans, forms,
+  domain/            rules with no Android code: points, schedules, streaks, Senzu Beans, forms,
                      boss fights, spirit bombs, bonds, techniques, mentor reactions,
-                     story unlocks, wish orbs, the rival
+                     story unlocks, Dragon Balls, the rival
   data/              Room entities, DAOs, database, migrations, repositories
   reminders/         notifications and the WorkManager jobs behind them
   chamber/           the time chamber: session state and its foreground service

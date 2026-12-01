@@ -12,16 +12,19 @@ enum class MiniGame(
     /** Unit shown after a score. */
     val scoreUnit: String,
     val higherIsBetter: Boolean = true,
+    /** False for games you can't open any more (retired or set aside); their past plays stay in the history. */
+    val listed: Boolean = true,
 ) {
-    HOVER_BIKE(Mentor.BULMA, "Hover-bike run", "Tilt to weave through West City traffic and grab capsules.", "Best distance", "m"),
+    HOVER_BIKE(Mentor.BULMA, "Hover-bike run", "Tilt to weave through West City traffic and grab capsules.", "Best distance", "m", listed = false),
     MEDITATION(Mentor.PICCOLO, "Meditation", "Guided breathing with Piccolo. Eyes closed is fine.", "Longest session", "min"),
-    FISHING(Mentor.GOKU, "Fishing", "Cast, wait for the bite, reel it in. Goku is very excited.", "Biggest catch", "kg"),
+    FISHING(Mentor.GOKU, "Fishing", "Cast, wait for the bite, reel it in. Goku is very excited.", "Biggest catch", "kg", listed = false),
     CHESS(Mentor.ROSHI, "Chess", "A game against Roshi, from napping to serious.", "Wins", ""),
     RHYTHM(Mentor.VEGETA, "Gravity-room sparring", "Hit the beats as the gravity climbs.", "Best score", ""),
     ;
 
     companion object {
-        fun of(mentor: Mentor): MiniGame = entries.first { it.mentor == mentor }
+        /** The game you can play with [mentor], if they have one. */
+        fun of(mentor: Mentor): MiniGame? = entries.firstOrNull { it.mentor == mentor && it.listed }
     }
 }
 

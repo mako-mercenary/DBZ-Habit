@@ -16,9 +16,11 @@ class MiniGameRulesTest {
     }
 
     @Test
-    fun `every mentor has exactly one game`() {
-        assertEquals(Mentor.entries.toSet(), MiniGame.entries.map { it.mentor }.toSet())
-        assertEquals(Mentor.entries.size, MiniGame.entries.size)
-        for (mentor in Mentor.entries) assertEquals(mentor, MiniGame.of(mentor).mentor)
+    fun `retired and set-aside games can't be opened`() {
+        assertEquals(null, MiniGame.of(Mentor.GOKU))
+        assertEquals(null, MiniGame.of(Mentor.BULMA))
+        assertEquals(MiniGame.CHESS, MiniGame.of(Mentor.ROSHI))
+        assertEquals(MiniGame.RHYTHM, MiniGame.of(Mentor.VEGETA))
+        for (mentor in Mentor.entries) MiniGame.of(mentor)?.let { assertEquals(mentor, it.mentor) }
     }
 }

@@ -106,7 +106,7 @@ fun SettingsScreen(
     SubScreen(title = "Settings", onBack = onBack) {
         SectionLabel("Wishes")
         Text(
-            "Write down real-life rewards you'd like. Collect ${GameConfig.WISH_ORBS_NEEDED} wish orbs, one per " +
+            "Write down real-life rewards you'd like. Collect ${GameConfig.WISH_ORBS_NEEDED} Dragon Balls, one per " +
                 "perfect week, then summon the dragon from the home screen and claim one.",
             style = MaterialTheme.typography.bodyMedium,
             color = SaiyanColors.TextDim,

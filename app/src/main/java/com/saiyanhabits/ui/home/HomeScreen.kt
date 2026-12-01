@@ -393,13 +393,13 @@ private fun StreakCard(state: HomeUiState, modifier: Modifier = Modifier) {
 @Composable
 private fun BeansCard(state: HomeUiState, modifier: Modifier = Modifier) {
     val capacity = state.beanCapacity
-    StatCard("Healing beans", modifier, watermark = { ArtWatermark(ArtKey.EMBLEM_CAPSULE, cornerStamp = true) }) {
+    StatCard("Senzu Beans", modifier, watermark = { ArtWatermark(ArtKey.EMBLEM_CAPSULE, cornerStamp = true) }) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .height(36.dp)
-                .semantics { contentDescription = "${state.beans} of $capacity healing beans" },
+                .semantics { contentDescription = "${state.beans} of $capacity Senzu Beans" },
         ) {
             repeat(capacity) { index -> Bean(held = index < state.beans) }
         }
@@ -407,8 +407,8 @@ private fun BeansCard(state: HomeUiState, modifier: Modifier = Modifier) {
         Text(
             when {
                 state.beans >= capacity -> "Pouch is full"
-                state.daysUntilNextBean == 1 -> "Next bean in 1 perfect day"
-                else -> "Next bean in ${state.daysUntilNextBean} perfect days"
+                state.daysUntilNextBean == 1 -> "Next Senzu Bean in 1 perfect day"
+                else -> "Next Senzu Bean in ${state.daysUntilNextBean} perfect days"
             },
             style = MaterialTheme.typography.bodySmall,
             color = SaiyanColors.TextDim,
@@ -425,12 +425,12 @@ private fun BeanOfferDialog(offer: BeanOffer, beans: Int, onAccept: () -> Unit, 
         title = { Text(if (one) "You missed a day" else "You missed ${offer.cost} days") },
         text = {
             Text(
-                (if (one) "Eat a healing bean" else "Eat ${offer.cost} healing beans") +
+                (if (one) "Eat a Senzu Bean" else "Eat ${offer.cost} Senzu Beans") +
                     " to keep your ${offer.streakSaved}-day streak alive? You have $beans.",
             )
         },
         confirmButton = {
-            TextButton(onClick = onAccept) { Text(if (one) "Eat a bean" else "Eat ${offer.cost} beans") }
+            TextButton(onClick = onAccept) { Text(if (one) "Eat a Senzu Bean" else "Eat ${offer.cost} Senzu Beans") }
         },
         dismissButton = {
             TextButton(onClick = onDecline) { Text("Let the streak end", color = SaiyanColors.TextDim) }
@@ -540,11 +540,11 @@ private fun RivalFigure(modifier: Modifier = Modifier) {
 private fun WishOrbsCard(orbs: Int, hasWaitingWish: Boolean, onSummon: () -> Unit, onOpenSettings: () -> Unit) {
     val needed = GameConfig.WISH_ORBS_NEEDED
     val ready = orbs >= needed
-    StatCard("Wish orbs", Modifier.fillMaxWidth()) {
+    StatCard("Dragon Balls", Modifier.fillMaxWidth()) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.semantics { contentDescription = "$orbs of $needed wish orbs" },
+            modifier = Modifier.semantics { contentDescription = "$orbs of $needed Dragon Balls" },
         ) {
             repeat(needed) { index ->
                 val held = index < orbs

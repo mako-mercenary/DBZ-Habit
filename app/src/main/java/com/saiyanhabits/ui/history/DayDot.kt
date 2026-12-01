@@ -69,7 +69,7 @@ fun DayLegend(modifier: Modifier = Modifier) {
     Row(horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
         LegendItem(DayOutcome.PERFECT, "Perfect")
         LegendItem(DayOutcome.REST, "Rest")
-        LegendItem(DayOutcome.BEAN_COVERED, "Bean")
+        LegendItem(DayOutcome.BEAN_COVERED, "Senzu")
         LegendItem(DayOutcome.BROKEN, "Missed")
     }
 }
@@ -87,7 +87,7 @@ private fun LegendItem(outcome: DayOutcome, text: String, size: Dp = 14.dp) {
 fun DayOutcome.describe(): String = when (this) {
     DayOutcome.PERFECT -> "Perfect day"
     DayOutcome.REST -> "Rest day"
-    DayOutcome.BEAN_COVERED -> "Missed, saved by a healing bean"
-    DayOutcome.MISSED -> "Missed, a bean can still save it"
+    DayOutcome.BEAN_COVERED -> "Missed, saved by a Senzu Bean"
+    DayOutcome.MISSED -> "Missed, a Senzu Bean can still save it"
     DayOutcome.BROKEN -> "Missed"
 }

@@ -164,9 +164,10 @@ fun MentorScreen(
             color = SaiyanColors.TextDim,
         )
 
-        val game = com.saiyanhabits.domain.MiniGame.of(mentor)
-        DbzPrimaryButton(onClick = onTrain, modifier = Modifier.fillMaxWidth()) {
-            Text("Train: ${game.title}")
+        com.saiyanhabits.domain.MiniGame.of(mentor)?.let { game ->
+            DbzPrimaryButton(onClick = onTrain, modifier = Modifier.fillMaxWidth()) {
+                Text("Train: ${game.title}")
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DbzSecondaryButton(onClick = onCall, modifier = Modifier.weight(1f)) { Text("Call ${mentor.displayName}") }

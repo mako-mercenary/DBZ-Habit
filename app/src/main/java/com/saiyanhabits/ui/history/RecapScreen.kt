@@ -154,9 +154,9 @@ private fun OrbPanel(recap: WeekRecap) {
             )
             Spacer(Modifier.width(12.dp))
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                TabLabel("Wish orb")
+                TabLabel("Dragon Ball")
                 Text(
-                    if (recap.perfectWeek) "A perfect week earned an orb." else "No orb this time. A perfect week earns one.",
+                    if (recap.perfectWeek) "A perfect week earned a Dragon Ball." else "No Dragon Ball this time. A perfect week earns one.",
                     style = MaterialTheme.typography.titleSmall,
                 )
                 Text("You hold ${recap.wishOrbs} of ${GameConfig.WISH_ORBS_NEEDED}.", color = SaiyanColors.TextDim)

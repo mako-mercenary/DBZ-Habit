@@ -98,7 +98,6 @@ class AchievementRepository(
             stats.copy(
                 hoverBikeBest = plays[MiniGame.HOVER_BIKE]?.maxOf { it.score } ?: 0,
                 meditationMinutes = (plays[MiniGame.MEDITATION]?.sumOf { it.score } ?: 0) / 60,
-                fishCaught = plays[MiniGame.FISHING]?.map { it.detail }?.toSet().orEmpty(),
                 chessWinsAt = plays[MiniGame.CHESS]?.filter { it.score > 0 }?.map { it.detail.substringBefore(':') }?.toSet().orEmpty(),
                 rhythmLevelsDone = plays[MiniGame.RHYTHM]?.map { it.detail.substringAfter('|') }?.toSet().orEmpty(),
             )

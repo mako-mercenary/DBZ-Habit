@@ -26,7 +26,6 @@ data class AchievementStats(
     /** Minutes meditated in all. */
     val meditationMinutes: Long = 0,
     /** Kinds of fish caught, by name. */
-    val fishCaught: Set<String> = emptySet(),
     /** Levels Roshi has been beaten on, by name. */
     val chessWinsAt: Set<String> = emptySet(),
     /** Rhythm levels a song has been finished on, by name. */
@@ -72,7 +71,7 @@ enum class Achievement(
     YEAR_STREAK("Year of training", "Reach a 365-day streak", AchievementGroup.STREAKS, 365, { it.bestStreak.toLong() }),
     HABIT_STREAK("Creature of habit", "Keep one habit going 30 times in a row", AchievementGroup.STREAKS, 30, { it.bestHabitStreak.toLong() }),
     PERFECT_WEEK("Perfect week", "Have a perfect Monday-to-Sunday week", AchievementGroup.STREAKS, 1, { it.perfectWeeks.toLong() }),
-    SAVED_BY_A_BEAN("Senzu save", "Let a healing bean save your streak", AchievementGroup.STREAKS, 1, { it.beanSaves.toLong() }),
+    SAVED_BY_A_BEAN("Senzu save", "Let a Senzu Bean save your streak", AchievementGroup.STREAKS, 1, { it.beanSaves.toLong() }),
 
     POWER_1000("Over a thousand", "Reach power level 1,000", AchievementGroup.POWER, 1000, { it.powerLevel }),
     SCOUTER_BREAKER("Scouter breaker", "Reach power level 9,001", AchievementGroup.POWER, 9001, { it.powerLevel }),
@@ -94,8 +93,6 @@ enum class Achievement(
 
     RUSH_HOUR("Rush hour", "Ride 1,000 m on Bulma's hover bike", AchievementGroup.GAMES, 1000, { it.hoverBikeBest }),
     INNER_PEACE("Inner peace", "Meditate with Piccolo for 60 minutes in all", AchievementGroup.GAMES, 60, { it.meditationMinutes }),
-    MASTER_ANGLER("Master angler", "Catch every kind of fish with Goku", AchievementGroup.GAMES, 7, { it.fishCaught.size.toLong() }),
-    THE_BIG_ONE("The one that didn't get away", "Catch the giant river beast", AchievementGroup.GAMES, 1, { if ("GIANT" in it.fishCaught) 1 else 0 }),
     CHECKMATE("Checkmate, old man", "Beat Roshi at chess on Serious", AchievementGroup.GAMES, 1, { if ("SERIOUS" in it.chessWinsAt) 1 else 0 }),
     HUNDRED_GRAVITY("A hundred times gravity", "Finish a song on Hard in the gravity room", AchievementGroup.GAMES, 1, { if ("HARD" in it.rhythmLevelsDone) 1 else 0 }),
 

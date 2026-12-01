@@ -150,7 +150,7 @@ fun DragonOverlay(
                         Text("YOUR WISH IS GRANTED", style = MaterialTheme.typography.labelLarge, letterSpacing = 3.sp, color = DragonGreen)
                         Text(done.text, style = MaterialTheme.typography.headlineSmall)
                         Text(
-                            "You earned it. The orbs have scattered: perfect weeks will gather them again.",
+                            "You earned it. The Dragon Balls have scattered: perfect weeks will gather them again.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = SaiyanColors.TextDim,
                         )
@@ -160,7 +160,7 @@ fun DragonOverlay(
                         Text("IS THIS YOUR WISH?", style = MaterialTheme.typography.labelLarge, letterSpacing = 3.sp, color = DragonGreen)
                         Text(asked.text, style = MaterialTheme.typography.headlineSmall)
                         Text(
-                            "Granting it uses all ${GameConfig.WISH_ORBS_NEEDED} orbs.",
+                            "Granting it uses all ${GameConfig.WISH_ORBS_NEEDED} Dragon Balls.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = SaiyanColors.TextDim,
                         )
@@ -179,7 +179,7 @@ fun DragonOverlay(
                     choices.isEmpty() -> {
                         Text("I HAVE COME. BUT YOU HAVE NO WISH.", style = MaterialTheme.typography.labelLarge, letterSpacing = 2.sp, color = DragonGreen)
                         Text(
-                            "Write down a reward first. Your orbs will keep.",
+                            "Write down a reward first. Your Dragon Balls will keep.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = SaiyanColors.TextDim,
                         )

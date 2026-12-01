@@ -9,7 +9,8 @@ fun GameHost(game: MiniGame, onBack: () -> Unit) {
     when (game) {
         MiniGame.HOVER_BIKE -> HoverBikeScreen(onBack)
         MiniGame.MEDITATION -> MeditationScreen(onBack)
-        MiniGame.FISHING -> FishingScreen(onBack)
+        // Retired: nothing to open.
+        MiniGame.FISHING -> androidx.compose.runtime.LaunchedEffect(Unit) { onBack() }
         MiniGame.CHESS -> ChessScreen(onBack)
         MiniGame.RHYTHM -> RhythmScreen(onBack)
     }
