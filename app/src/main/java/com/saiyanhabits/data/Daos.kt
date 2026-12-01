@@ -491,6 +491,9 @@ interface ZeniDao {
     @Query("DELETE FROM zeni_ledger WHERE source = :source AND epochDay = :epochDay AND note = :note")
     suspend fun deleteOn(source: String, epochDay: Long, note: String)
 
+    @Query("DELETE FROM zeni_ledger WHERE source = :source AND note = :note")
+    suspend fun deleteBySourceNote(source: String, note: String)
+
     @Query("DELETE FROM zeni_ledger WHERE source = :source AND epochDay = :epochDay")
     suspend fun deleteAllOn(source: String, epochDay: Long)
 }
@@ -532,4 +535,47 @@ interface TournamentDao {
 
     @Update
     suspend fun update(t: TournamentEntity)
+}
+
+@Dao
+interface TodoDao {
+
+    @Query("SELECT * FROM todo ORDER BY id")
+    fun observeTodos(): Flow<List<TodoEntity>>
+
+    @Query("SELECT * FROM todo_step ORDER BY todoId, position")
+    fun observeSteps(): Flow<List<TodoStepEntity>>
+
+    @Query("SELECT * FROM todo WHERE id = :id")
+    suspend fun todo(id: Long): TodoEntity?
+
+    @Query("SELECT * FROM todo_step WHERE id = :id")
+    suspend fun step(id: Long): TodoStepEntity?
+
+    @Query("SELECT * FROM todo_step WHERE todoId = :todoId ORDER BY position")
+    suspend fun steps(todoId: Long): List<TodoStepEntity>
+
+    @Upsert
+    suspend fun save(todo: TodoEntity): Long
+
+    @Update
+    suspend fun update(todo: TodoEntity)
+
+    @Insert
+    suspend fun insertSteps(steps: List<TodoStepEntity>)
+
+    @Update
+    suspend fun updateStep(step: TodoStepEntity)
+
+    @Query("DELETE FROM todo_step WHERE todoId = :todoId")
+    suspend fun deleteSteps(todoId: Long)
+
+    @Query("DELETE FROM todo WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("DELETE FROM todo WHERE doneAtMillis IS NOT NULL")
+    suspend fun deleteDone()
+
+    @Query("DELETE FROM todo_step WHERE todoId NOT IN (SELECT id FROM todo)")
+    suspend fun deleteOrphanSteps()
 }

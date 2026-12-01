@@ -113,6 +113,28 @@ data class TournamentEntity(
     val createdAtMillis: Long,
 )
 
+/** A to-do. */
+@Entity(tableName = "todo")
+data class TodoEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val title: String,
+    val dueEpochDay: Long?,
+    /** A mentor's name, or null. */
+    val mentor: String?,
+    val doneAtMillis: Long?,
+    val createdAtMillis: Long,
+)
+
+/** One step of a to-do's how-to checklist. */
+@Entity(tableName = "todo_step", indices = [Index(value = ["todoId"])])
+data class TodoStepEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val todoId: Long,
+    val position: Int,
+    val text: String,
+    val done: Boolean,
+)
+
 /** How many of one card you own. */
 @Entity(tableName = "card_collection")
 data class CardOwnedEntity(

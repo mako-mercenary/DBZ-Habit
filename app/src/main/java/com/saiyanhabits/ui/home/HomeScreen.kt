@@ -126,6 +126,7 @@ fun HomeScreen(
     onOpenGames: () -> Unit,
     onOpenJournal: () -> Unit,
     onOpenMeditation: () -> Unit = {},
+    onOpenTodos: () -> Unit = {},
     onOpenRoutines: () -> Unit,
     onOpenCards: () -> Unit,
     onAnswerCall: (com.saiyanhabits.domain.Mentor) -> Unit,
@@ -215,6 +216,9 @@ fun HomeScreen(
             item(key = "meditation") {
                 com.saiyanhabits.ui.games.MeditationHomeCard(onClick = onOpenMeditation)
             }
+        }
+        item(key = "todos") {
+            com.saiyanhabits.ui.todo.TodoHomeCard(onClick = onOpenTodos)
         }
         item(key = "routines") {
             com.saiyanhabits.ui.routines.RoutinesHomeCard(onClick = onOpenRoutines)

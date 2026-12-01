@@ -386,6 +386,15 @@ card marked x2 or more): common 40, rare 100, epic 300, legendary 1,000,
 signature 500, bond 1,500. You always keep one of each, and never go below the
 five cards a hand needs. The amounts are in `GameConfig.kt`.
 
+## To-do list
+
+One-off jobs, from the To-do card on the home screen. Each can have a due
+day (today, tomorrow or any date), a mentor tag, and steps (a how-to
+checklist, one step per line). The list groups them as overdue, today, this
+week, later and anytime; the home card shows what's due today or overdue,
+with tick boxes. Each finished to-do pays 5 Zeni (taken back if you untick
+it).
+
 ## Background music
 
 Off by default. In Settings, under Music: switch it on, set its volume, and

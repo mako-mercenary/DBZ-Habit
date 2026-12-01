@@ -110,6 +110,7 @@ private object Routes {
     const val GAMES = "games"
     const val JOURNAL = "journal"
     const val ROUTINES = "routines"
+    const val TODO = "todo"
     const val CARDS = "cards"
     const val SHOP = "shop"
     const val CALL_LOG = "calls"
@@ -351,6 +352,7 @@ fun SaiyanHabitsRoot() {
                         onOpenStory = { navController.navigate(Routes.STORY) },
                         onOpenGames = { navController.navigate(Routes.GAMES) },
                         onOpenJournal = { navController.navigate(Routes.JOURNAL) },
+                        onOpenTodos = { navController.navigate(Routes.TODO) },
                         onOpenMeditation = { navController.navigate(Routes.game(com.saiyanhabits.domain.MiniGame.MEDITATION)) },
                         onOpenRoutines = { navController.navigate(Routes.ROUTINES) },
                         onOpenCards = { navController.navigate(Routes.CARDS) },
@@ -475,6 +477,9 @@ fun SaiyanHabitsRoot() {
                 }
                 composable(Routes.SHOP) {
                     com.saiyanhabits.ui.shop.ShopScreen()
+                }
+                composable(Routes.TODO) {
+                    com.saiyanhabits.ui.todo.TodoScreen(onBack = { navController.popBackStack(Routes.TODO, inclusive = true) })
                 }
                 composable(Routes.ROUTINES) {
                     com.saiyanhabits.ui.routines.RoutinesScreen(
