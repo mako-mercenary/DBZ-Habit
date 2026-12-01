@@ -1,7 +1,6 @@
 # Pending changes
 
-> **REMINDER FOR CLAUDE: before implementing anything in this file, ask the
-> owner to upload the new Vegeta tracks (MP3s).**
+> Vegeta tracks received (see "New Vegeta tracks" below). Waiting for the go-ahead.
 
 Changes agreed with the owner, held here until they say go. Nothing in this
 file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
@@ -62,7 +61,7 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- **7 (Tracks):** waiting for the owner's MP3 uploads.
+- Nothing: everything is agreed. Waiting for the go-ahead.
 
 ## Agreed details (first suggested by Claude)
 
@@ -127,3 +126,31 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
   clothes, one set" minimum; calories as a weekly goal (e.g. 4 days/week).
 - **Earn-first nudge:** Zeni from card battles only once the day's core habits
   are done, so the game pays out after the habits, not instead of them.
+
+## New Vegeta tracks
+
+18 new songs from the owner, re-encoded to 96 kbps (33 MB in all) and staged
+in `app/src/main/assets/music/`. They are not in `manifest.json` yet, so the
+game doesn't show them; the shop will sell them (800 Zeni each). Happy, Move
+Forward Fearlessly and Battle of the Best stay free, as now.
+
+| Title | File |
+|---|---|
+| Dark Half | `dark_half.mp3` |
+| Escape To Freedom | `escape_to_freedom.mp3` |
+| Sky Is In Our Hands | `sky_is_in_our_hands.mp3` |
+| Lost Courage | `lost_courage.mp3` |
+| Lonesome Wind | `lonesome_wind.mp3` |
+| Capture The Dragon | `capture_the_dragon.mp3` |
+| Dance To The Tower | `dance_to_the_tower.mp3` |
+| Ancient Mystery | `ancient_mystery.mp3` |
+| Open Wings | `open_wings.mp3` |
+| Hurricane Challenger | `hurricane_challenger.mp3` |
+| Like a Burning Wind | `like_a_burning_wind.mp3` |
+| Grandpa Gohan's House | `grandpa_gohan_s_house.mp3` |
+| Opening | `opening.mp3` |
+| Skill Shop | `skill_shop.mp3` |
+| BUDO Asian Spirit | `budo_asian_spirit.mp3` |
+| Impulse to Victory | `impulse_to_victory.mp3` |
+| Wild Soul | `wild_soul.mp3` |
+| Go For It | `go_for_it.mp3` |
