@@ -122,7 +122,8 @@ private sealed interface CardScreen {
 /** The card battle section: today's challenger, the daily pack, your collection, and matches. */
 @Composable
 fun CardBattleScreen(onBack: () -> Unit) {
-    val app = LocalContext.current.applicationContext as SaiyanApp
+    val context = LocalContext.current
+    val app = context.applicationContext as SaiyanApp
     val repo = app.cardRepository
     val scope = rememberCoroutineScope()
     var screen by remember { mutableStateOf<CardScreen>(CardScreen.Hub) }
@@ -185,14 +186,16 @@ fun CardBattleScreen(onBack: () -> Unit) {
         is CardScreen.Won -> if (!s.setup.stakes) {
             FriendlyWin(s.setup, onDone = {
                 scope.launch {
-                    repo.recordWin(s.setup, null)
+                    val zeni = repo.recordWin(s.setup, null)
+                    android.widget.Toast.makeText(context, "+$zeni Zeni", android.widget.Toast.LENGTH_SHORT).show()
                     refresh++
                     screen = CardScreen.Hub
                 }
             })
         } else WonScreen(s.setup, onPick = { card ->
             scope.launch {
-                repo.recordWin(s.setup, card)
+                val zeni = repo.recordWin(s.setup, card)
+                    android.widget.Toast.makeText(context, "+$zeni Zeni", android.widget.Toast.LENGTH_SHORT).show()
                 refresh++
                 screen = CardScreen.Hub
             }
@@ -817,7 +820,7 @@ private fun LostScreen(setup: CardMatchSetup, hand: List<CardDef>, onDone: () ->
 
 /** New cards: from a pack, or unlocked by bonds. */
 @Composable
-private fun NewCardsDialog(title: String, cards: List<CardDef>, onDone: () -> Unit) {
+internal fun NewCardsDialog(title: String, cards: List<CardDef>, onDone: () -> Unit) {
     // Cards start face down and turn over one by one; tap one to turn it early.
     val turned = remember { mutableStateListOf<Int>() }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current

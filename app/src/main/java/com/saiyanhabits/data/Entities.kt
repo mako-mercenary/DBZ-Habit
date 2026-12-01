@@ -91,6 +91,13 @@ data class ZeniEntryEntity(
     val createdAtMillis: Long,
 )
 
+/** A song bought in the shop for the rhythm game (the free ones aren't listed). */
+@Entity(tableName = "song_owned")
+data class SongOwnedEntity(
+    @PrimaryKey val file: String,
+    val ownedAtMillis: Long,
+)
+
 /** How many of one card you own. */
 @Entity(tableName = "card_collection")
 data class CardOwnedEntity(

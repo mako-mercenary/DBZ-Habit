@@ -323,4 +323,32 @@ object GameConfig {
     /** Hits in a row to fill the power meter, and how long Super Saiyan lasts once tapped. */
     const val RHYTHM_POWER_HITS = 30
     const val RHYTHM_POWER_SECONDS = 10
+
+    // ---- Zeni ----
+
+    /** Zeni for checking off a habit, per point of its difficulty (so 10 / 20 / 30). */
+    const val ZENI_PER_HABIT_DIFFICULTY = 10
+
+    /** Extra Zeni once a day when every habit that counts today is done. */
+    const val ZENI_PERFECT_DAY = 50
+
+    /** Zeni for beating a card challenger with cards at stake: easy, medium, hard, very hard. */
+    val ZENI_CARD_WIN = listOf(50, 100, 150, 250)
+
+    /** Zeni for winning a friendly rematch (no cards at stake). */
+    const val ZENI_CARD_FRIENDLY_WIN = 10
+
+    // ---- The Capsule Corp shop ----
+
+    /** A Standard pack: five random cards at the daily pack's odds. */
+    const val SHOP_PACK_STANDARD = 500
+
+    /** An Epic pack: one epic you don't own yet (or two unowned lower cards once every epic is yours). */
+    const val SHOP_PACK_EPIC = 1500
+
+    /** A random song you don't own yet, for Vegeta's game. */
+    const val SHOP_SONG = 800
+
+    /** How long a song preview in the shop plays, in milliseconds. */
+    const val SHOP_PREVIEW_MS = 15_000L
 }

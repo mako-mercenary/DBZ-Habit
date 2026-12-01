@@ -1,0 +1,33 @@
+{
+  "greet": [
+    "Welcome to Capsule Corp! Everything here is top quality. Obviously. I designed half of it.",
+    "Oh, it's you! Got Zeni burning a hole in your pocket?",
+    "Fresh stock today. Well, the same stock, but I polished the shelves.",
+    "Ready to power up your collection?",
+    "Packs, songs, genius service. What more could you want?",
+    "You did your habits, right? Good. Then you've earned a look around.",
+    "Vegeta keeps asking for new music. Maybe you can find him something better than his humming."
+  ],
+  "pack": [
+    "Ooh, tear it open! I love this part.",
+    "Let's see what the capsule gods gave you!",
+    "Fresh off the line. Careful, the foil's sharp. Kidding. Mostly."
+  ],
+  "epic": [
+    "An epic pack! Now we're talking.",
+    "Good taste. That one's guaranteed to have something special."
+  ],
+  "song": [
+    "A new track for the gravity room! Vegeta will pretend he doesn't like it.",
+    "Ha! Good pick. Well, the capsule picked. Same thing.",
+    "Music unlocked! Go show Vegeta what rhythm looks like."
+  ],
+  "poor": [
+    "Hmm, you're a little short on Zeni. Check off a few habits and come back!",
+    "Sorry, no credit at Capsule Corp. Not even for you.",
+    "Not enough Zeni yet. Card battles and habits pay, you know!"
+  ],
+  "all_songs": [
+    "You've bought every song I've got! I'll have to compose some myself."
+  ]
+}

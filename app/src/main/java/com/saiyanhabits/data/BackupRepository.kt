@@ -34,6 +34,7 @@ class BackupRepository(private val context: Context, private val db: AppDatabase
         "routine_templates", "routine_template_items", "day_routines", "day_routine_items",
         "card_collection", "card_held", "card_matches", "card_packs", "card_pending", "card_grants",
         "zeni_ledger",
+        "song_owned",
     )
 
     private val sql: SupportSQLiteDatabase get() = db.openHelper.writableDatabase

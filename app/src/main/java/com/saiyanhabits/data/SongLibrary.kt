@@ -16,8 +16,11 @@ import java.nio.ByteOrder
 import kotlin.coroutines.coroutineContext
 
 /** A song for the rhythm game, from assets/music. */
-data class Song(val title: String, val file: String) {
+data class Song(val title: String, val file: String, val free: Boolean = true) {
     val assetPath: String get() = "music/$file"
+
+    /** The song's picture in assets/music/thumbs, named after its file. */
+    val thumbPath: String get() = "music/thumbs/${file.substringBeforeLast('.')}.webp"
 }
 
 /**
@@ -33,7 +36,7 @@ class SongLibrary(private val context: Context) {
             val map = entry as? Map<*, *> ?: return@mapNotNull null
             val title = map["title"] as? String ?: return@mapNotNull null
             val file = map["file"] as? String ?: return@mapNotNull null
-            Song(title, file)
+            Song(title, file, free = map["free"] == true)
         }
     } catch (e: Exception) {
         Log.w("Songs", "No music manifest: ${e.message}")

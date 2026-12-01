@@ -146,15 +146,17 @@ fun RhythmScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as SaiyanApp
     val library = remember { SongLibrary(context) }
-    val songs = remember { library.songs() }
+    val ownedSongs by app.shopRepository.ownedSongs.collectAsState(initial = null)
+    val songs = ownedSongs.orEmpty()
     val scope = rememberCoroutineScope()
     val today = remember { LocalDate.now().toEpochDay() }
-    val official = remember { RhythmRun.officialRun(songs.size, today) }
+    val official = remember(songs.size) { RhythmRun.officialRun(songs.size, today) }
     var officialDone by remember { mutableStateOf<Boolean?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
     LaunchedEffect(refresh) { officialDone = app.zeniRepository.paidToday(ZENI_SOURCE) }
     var step by remember { mutableStateOf(Step.PICK) }
-    var song by remember { mutableStateOf(songs.firstOrNull()) }
+    var song by remember { mutableStateOf<Song?>(null) }
+    LaunchedEffect(songs) { if (song == null) song = songs.firstOrNull() }
     var level by remember { mutableStateOf(RhythmLevel.NORMAL) }
     var isOfficial by remember { mutableStateOf(false) }
     var loading by remember { mutableFloatStateOf(0f) }
@@ -229,7 +231,11 @@ fun RhythmScreen(onBack: () -> Unit) {
             }
             // Free play.
             TabLabel(if (officialDone == true) "Free play" else "Free play (after the official run)")
-            if (songs.isEmpty()) Text("No songs found in assets/music.", color = SaiyanColors.TextDim)
+            if (ownedSongs != null && songs.isEmpty()) Text("No songs found in assets/music.", color = SaiyanColors.TextDim)
+            val more = app.shopRepository.allSongs.size - songs.size
+            if (ownedSongs != null && more > 0) {
+                Text("$more more songs to find in the Capsule Corp shop.", color = SaiyanColors.Gold, style = MaterialTheme.typography.bodySmall)
+            }
             songs.forEach { s ->
                 ChoiceTile(
                     song == s,

@@ -1,14 +1,89 @@
 [
   {
     "title": "Happy",
-    "file": "happy.mp3"
+    "file": "happy.mp3",
+    "free": true
   },
   {
     "title": "Move Forward Fearlessly",
-    "file": "move_forward_fearlessly.mp3"
+    "file": "move_forward_fearlessly.mp3",
+    "free": true
   },
   {
     "title": "Battle of the Best",
-    "file": "battle_of_the_best.mp3"
+    "file": "battle_of_the_best.mp3",
+    "free": true
+  },
+  {
+    "title": "Dark Half",
+    "file": "dark_half.mp3"
+  },
+  {
+    "title": "Escape To Freedom",
+    "file": "escape_to_freedom.mp3"
+  },
+  {
+    "title": "Sky Is In Our Hands",
+    "file": "sky_is_in_our_hands.mp3"
+  },
+  {
+    "title": "Lost Courage",
+    "file": "lost_courage.mp3"
+  },
+  {
+    "title": "Lonesome Wind",
+    "file": "lonesome_wind.mp3"
+  },
+  {
+    "title": "Capture The Dragon",
+    "file": "capture_the_dragon.mp3"
+  },
+  {
+    "title": "Dance To The Tower",
+    "file": "dance_to_the_tower.mp3"
+  },
+  {
+    "title": "Ancient Mystery",
+    "file": "ancient_mystery.mp3"
+  },
+  {
+    "title": "Open Wings",
+    "file": "open_wings.mp3"
+  },
+  {
+    "title": "Hurricane Challenger",
+    "file": "hurricane_challenger.mp3"
+  },
+  {
+    "title": "Like a Burning Wind",
+    "file": "like_a_burning_wind.mp3"
+  },
+  {
+    "title": "Grandpa Gohan's House",
+    "file": "grandpa_gohan_s_house.mp3"
+  },
+  {
+    "title": "Opening",
+    "file": "opening.mp3"
+  },
+  {
+    "title": "Skill Shop",
+    "file": "skill_shop.mp3"
+  },
+  {
+    "title": "BUDO Asian Spirit",
+    "file": "budo_asian_spirit.mp3"
+  },
+  {
+    "title": "Impulse to Victory",
+    "file": "impulse_to_victory.mp3"
+  },
+  {
+    "title": "Wild Soul",
+    "file": "wild_soul.mp3"
+  },
+  {
+    "title": "Go For It",
+    "file": "go_for_it.mp3"
   }
 ]

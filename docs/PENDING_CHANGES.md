@@ -4,8 +4,15 @@
 >
 > **Built (1.8.0):** 23, Vegeta's rhythm game redesign with the owner's art
 > (push-ups, stamina, power meter, daily official run), and the Zeni wallet
-> it pays into. Next: the shop look (26), once its art brief is written and
-> the art supplied.
+> it pays into.
+>
+> **Built (1.9.0):** the shop (4, 8, 20, 21, 24, 26) with the owner's art, as a
+> bottom-bar tab (the bar now slides sideways): Standard and Epic packs, blind
+> song buys (the 18 new tracks), song previews, Bulma's lines. Also Zeni from
+> habits (10 x difficulty, taken back on undo), the perfect-day bonus and card
+> battle wins (5). Not yet: Zeni from meditation and tournaments, duplicate
+> trade-ins (16), background music (19, 25), the earn-first nudge (waits for
+> core habits).
 
 Changes agreed with the owner, held here until they say go. Nothing in this
 file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
@@ -104,8 +111,11 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 - **Shop art:** brief in `docs/SHOP_ART_BRIEF.md` (shop interior, two Bulma
   poses, two pack wrappers, mystery disc, Zeni coin, pack-opening burst,
   optional song thumbnails).
-- **Pack prices (suggested, not yet agreed):** Standard 500 Zeni, Epic
-  1,500 Zeni.
+- **Pack prices (suggested, not yet agreed; used for now):** Standard 500
+  Zeni, Epic 1,500 Zeni.
+- **Epic pack contents (Claude's reading of 24):** five cards, one of them
+  the guaranteed unowned epic (or the two unowned lower cards); the rest at
+  the daily pack's odds.
 
 - **Goku:** his Bonds page has no game for now. Leave it empty.
 - **Meditation (6):** both: a home-screen card from 4:00 AM, and a
@@ -126,7 +136,7 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- Shop art to be supplied (brief written). Pack prices to confirm. (Rhythm art received and in use.)
+- Pack prices to confirm. (Rhythm and shop art received and in use.)
 
 
 ## Agreed details (first suggested by Claude)

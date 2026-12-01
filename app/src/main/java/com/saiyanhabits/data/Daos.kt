@@ -487,5 +487,24 @@ interface ZeniDao {
 
     @Insert
     suspend fun insert(entry: ZeniEntryEntity): Long
+
+    @Query("DELETE FROM zeni_ledger WHERE source = :source AND epochDay = :epochDay AND note = :note")
+    suspend fun deleteOn(source: String, epochDay: Long, note: String)
+
+    @Query("DELETE FROM zeni_ledger WHERE source = :source AND epochDay = :epochDay")
+    suspend fun deleteAllOn(source: String, epochDay: Long)
 }
 
+
+@Dao
+interface SongDao {
+
+    @Query("SELECT file FROM song_owned")
+    fun observeOwned(): Flow<List<String>>
+
+    @Query("SELECT file FROM song_owned")
+    suspend fun owned(): List<String>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(song: SongOwnedEntity)
+}

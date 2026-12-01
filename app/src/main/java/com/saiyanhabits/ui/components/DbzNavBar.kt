@@ -31,6 +31,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.width
 import com.saiyanhabits.art.ArtKey
 import com.saiyanhabits.ui.theme.SaiyanColors
 
@@ -84,16 +86,47 @@ fun DbzNavBar(items: List<NavItem>, modifier: Modifier = Modifier) {
                 .size(width = 64.dp, height = 38.dp)
                 .graphicsLayer { scaleX = -1f },
         )
-        Row(
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.Bottom,
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = 4.dp)
-                .height(76.dp),
-        ) {
-            items.forEach { item -> NavButton(item, Modifier.weight(1f)) }
+        if (items.size <= VISIBLE_TABS) {
+            Row(
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.Bottom,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 4.dp)
+                    .height(76.dp),
+            ) {
+                items.forEach { item -> NavButton(item, Modifier.weight(1f)) }
+            }
+        } else {
+            // More tabs than fit: five at a time, swipe sideways for the rest.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding()) {
+                val itemWidth = (maxWidth - 8.dp) / VISIBLE_TABS
+                val scroll = androidx.compose.foundation.rememberScrollState()
+                val selected = items.indexOfFirst { it.selected }
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                androidx.compose.runtime.LaunchedEffect(selected) {
+                    if (selected < 0) return@LaunchedEffect
+                    val w = with(density) { itemWidth.toPx() }
+                    val left = selected * w
+                    val right = left + w
+                    val view = scroll.viewportSize.toFloat()
+                    when {
+                        left < scroll.value -> scroll.animateScrollTo(left.toInt())
+                        right > scroll.value + view -> scroll.animateScrollTo((right - view).toInt())
+                    }
+                }
+                Row(
+                    verticalAlignment = Alignment.Bottom,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(scroll)
+                        .padding(horizontal = 4.dp)
+                        .height(76.dp),
+                ) {
+                    items.forEach { item -> NavButton(item, Modifier.width(itemWidth)) }
+                }
+            }
         }
     }
 }
@@ -149,3 +182,6 @@ private fun NavButton(item: NavItem, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/** How many tabs the bottom bar shows at once; more than this and it scrolls. */
+private const val VISIBLE_TABS = 5

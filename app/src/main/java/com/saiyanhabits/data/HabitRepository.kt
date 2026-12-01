@@ -1,5 +1,7 @@
 package com.saiyanhabits.data
 
+import com.saiyanhabits.domain.ZeniRules
+
 import androidx.room.withTransaction
 import com.saiyanhabits.GameConfig
 import com.saiyanhabits.domain.BeanOffer
@@ -298,6 +300,9 @@ class HabitRepository(
         db.withTransaction {
             completionDao.delete(habitId, date.toEpochDay())
             powerDao.deleteOnDay(PowerSource.FOCUS_HABIT, habitId, date.toEpochDay())
+            // Its Zeni goes back too, and the perfect-day bonus if the day is no longer perfect.
+            db.zeniDao().deleteOn(ZeniRules.HABIT, date.toEpochDay(), ZeniRules.habitNote(habitId))
+            if (!isPerfect(date.toEpochDay())) db.zeniDao().deleteAllOn(ZeniRules.PERFECT_DAY, date.toEpochDay())
             // A counted habit goes back to one short of its target.
             val habit = habitDao.getById(habitId)
             if (habit != null && habit.isCounted) {
@@ -380,6 +385,9 @@ class HabitRepository(
             ),
         )
         if (rowId == -1L) return 0
+        db.zeniDao().insert(
+            ZeniEntryEntity(0, epochDay, ZeniRules.habit(habit.difficulty), ZeniRules.HABIT, ZeniRules.habitNote(habit.id), nowMillis()),
+        )
         val levelAfter = bondDao.getBondXp().toLevels().getValue(mentor)
         if (levelAfter > levelBefore) events += GameEvent.BondLevelUp(mentor, levelAfter)
         return points
@@ -463,6 +471,9 @@ class HabitRepository(
     /** If today is perfect, hands out whatever the streak has now earned. */
     private suspend fun checkMilestones(todayDay: Long): List<GameEvent> {
         if (!isPerfect(todayDay)) return emptyList()
+        if (db.zeniDao().countOn(ZeniRules.PERFECT_DAY, todayDay) == 0) {
+            db.zeniDao().insert(ZeniEntryEntity(0, todayDay, GameConfig.ZENI_PERFECT_DAY, ZeniRules.PERFECT_DAY, "", nowMillis()))
+        }
 
         val streak = StreakRules.streak(streakDao.getOpenRecords().map { it.outcome }, todayPerfect = true)
         val before = streakDao.getPlayerState() ?: PlayerStateEntity()

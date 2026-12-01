@@ -99,6 +99,12 @@ class CardRepository(
         dao.saveOwned(owned.copy(count = (owned.count - 1).coerceAtLeast(0)))
     }
 
+    /** Adds [cards] to the collection (for shop packs; call inside a transaction with the payment). */
+    /** Card id to how many you own, read now. */
+    suspend fun ownedNow(): Map<String, Int> = dao.collection().associate { it.cardId to it.count }
+
+    internal suspend fun give(cards: List<CardDef>) = cards.forEach { add(it.id) }
+
     private suspend fun collectionSize(): Int = dao.collection().sumOf { it.count }
 
     /**
@@ -203,7 +209,12 @@ class CardRepository(
      * Records a win. With stakes you get [chosen] from their deck (one of
      * yours they held comes back); a friendly rematch win records nothing won.
      */
-    suspend fun recordWin(setup: CardMatchSetup, chosen: CardDef?) = db.withTransaction {
+    /** Records a win and pays its Zeni. Returns the Zeni paid. */
+    suspend fun recordWin(setup: CardMatchSetup, chosen: CardDef?): Int = db.withTransaction {
+        val zeni = com.saiyanhabits.domain.ZeniRules.cardWin(setup.challenger.difficulty, friendly = !setup.stakes)
+        db.zeniDao().insert(
+            ZeniEntryEntity(0, today().toEpochDay(), zeni, com.saiyanhabits.domain.ZeniRules.CARD_WIN, setup.challenger.name, nowMillis()),
+        )
         if (setup.stakes && chosen != null) {
             add(chosen.id)
             val h = dao.held(setup.challenger.id, chosen.id)
@@ -212,6 +223,7 @@ class CardRepository(
         } else {
             dao.insertMatch(CardMatchEntity(0, today().toEpochDay(), setup.challenger.id, WIN, false, null, null, nowMillis()))
         }
+        zeni
     }
 
     suspend fun recordDraw(setup: CardMatchSetup) {

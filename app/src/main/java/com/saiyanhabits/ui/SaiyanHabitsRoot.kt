@@ -111,6 +111,7 @@ private object Routes {
     const val JOURNAL = "journal"
     const val ROUTINES = "routines"
     const val CARDS = "cards"
+    const val SHOP = "shop"
     const val CALL_LOG = "calls"
     const val GAME_ARG = "game"
     const val GAME = "game/{$GAME_ARG}"
@@ -163,6 +164,7 @@ private enum class Tab(val route: String, val label: String, @DrawableRes val ic
     SAGAS(Routes.SAGAS, "Sagas", R.drawable.ic_sagas),
     CARDS(Routes.CARDS, "Cards", R.drawable.ic_cards),
     BONDS(Routes.BONDS, "Bonds", R.drawable.ic_bonds),
+    SHOP(Routes.SHOP, "Shop", R.drawable.ic_shop),
 }
 
 @Composable
@@ -458,6 +460,9 @@ fun SaiyanHabitsRoot() {
                     com.saiyanhabits.ui.cards.CardBattleScreen(
                         onBack = { navController.navigate(Routes.HOME) { popUpTo(Routes.HOME) { inclusive = true } } },
                     )
+                }
+                composable(Routes.SHOP) {
+                    com.saiyanhabits.ui.shop.ShopScreen()
                 }
                 composable(Routes.ROUTINES) {
                     com.saiyanhabits.ui.routines.RoutinesScreen(

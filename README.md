@@ -348,6 +348,31 @@ without replacing check-offs.
 The mentors' lines during their games are in the dialogue files under `game`,
 `game_done` and `game_lost`.
 
+## Zeni
+
+Zeni is the shop's money, kept as a ledger in the database. Checking off a
+habit pays 10 Zeni per point of difficulty (taken back if you undo it), a
+perfect day adds 50, card battle wins pay 50 / 100 / 150 / 250 by the
+challenger's difficulty (10 for a friendly rematch), and Vegeta's daily
+official run pays 40 plus an accuracy bonus. The amounts are in
+`GameConfig.kt`.
+
+## The Capsule Corp shop
+
+The Shop tab (the bottom bar slides sideways for it) spends Zeni. Bulma runs
+the counter; her lines are in `app/src/main/assets/dialogue/shop.json`.
+
+- **Card packs:** a Standard pack (5 cards at the daily pack's odds) and an
+  Epic pack (5 cards including an epic you don't own yet; once you own every
+  epic, two lower cards you don't own instead).
+- **Songs:** bought blind: a random song you don't own yet, for Vegeta's
+  game. Three songs are free from the start (`"free": true` in
+  `app/src/main/assets/music/manifest.json`). Song pictures are in
+  `app/src/main/assets/music/thumbs/`, named after the song file. Tap a song
+  you own to hear a preview.
+- Prices are in `GameConfig.kt` (`SHOP_PACK_STANDARD`, `SHOP_PACK_EPIC`,
+  `SHOP_SONG`); the shop's pictures are in `app/src/main/assets/shop/`.
+
 ## Look
 
 Royal-blue panels in bevelled gold frames, slanted gold label tabs, and chunky
