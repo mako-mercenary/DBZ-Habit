@@ -82,6 +82,16 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Decided
 
+- **Mock-ups vs decisions:** where a mock-up contradicts an earlier decision,
+  the decision wins (two pack types; songs bought blind).
+- **Rhythm game details (23):** stamina drains on misses and refills on hits;
+  at zero Vegeta collapses and the song ends early. The power meter fills
+  with the streak; tap it for 10 seconds of Super Saiyan double points. The
+  daily official run pays 40 Zeni and 5 bond with Vegeta, plus 20 / 40 / 100
+  Zeni at 50% / 75% / 100% accuracy.
+- **Rhythm art:** brief in `docs/RHYTHM_ART_BRIEF.md` (room background,
+  four push-up poses, two optional Super Saiyan poses).
+
 - **Goku:** his Bonds page has no game for now. Leave it empty.
 - **Meditation (6):** both: a home-screen card from 4:00 AM, and a
   notification at 4:00 AM, from Piccolo.
@@ -101,18 +111,8 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- **22 (Look):** both mock-ups received (23, 26).
-- **26 vs 20/21:** the mock-up shows three named packs and songs bought one
-  by one, but 20 and 21 say two pack types and songs bought blind. Suggested:
-  two pack wrappers (standard, epic) styled like the mock-up; the songs list
-  shows owned songs with a preview button and locked ones as "???", with one
-  "Unlock a random song" button.
-- **23 (Rhythm):** what stamina does (suggested: misses drain it, hits refill
-  it, at zero Vegeta collapses and the song ends early); what the power meter
-  does (suggested: fills with the streak; tap to go Super Saiyan for double
-  points for 10 seconds); bonus amounts (suggested: official run pays 40
-  Zeni and 5 bond, plus 20 / 40 / 100 Zeni at 50% / 75% / 100%).
-- **23 (Art):** the owner supplies the art as separate layers (brief to come).
+- Shop art brief to write; rhythm art and shop art to be supplied.
+
 
 ## Agreed details (first suggested by Claude)
 
