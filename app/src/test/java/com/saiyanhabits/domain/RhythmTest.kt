@@ -4,6 +4,7 @@ import com.saiyanhabits.domain.games.ChartMaker
 import com.saiyanhabits.domain.games.Judgement
 import com.saiyanhabits.domain.games.OnsetDetector
 import com.saiyanhabits.domain.games.RhythmLevel
+import com.saiyanhabits.domain.games.RhythmRun
 import com.saiyanhabits.domain.games.RhythmScoring
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -92,5 +93,54 @@ class RhythmTest {
         assertEquals(2, RhythmScoring.multiplier(25))
         assertEquals(4, RhythmScoring.multiplier(500))
         assertEquals(100, RhythmScoring.gravity(120))
+    }
+
+    @Test
+    fun staminaDrainsOnMissesAndRefillsOnHits() {
+        assertEquals(92, RhythmRun.stamina(100, hit = false))
+        assertEquals(100, RhythmRun.stamina(99, hit = true))
+        assertEquals(52, RhythmRun.stamina(50, hit = true))
+        assertEquals(0, RhythmRun.stamina(5, hit = false))
+        // Thirteen misses in a row from full collapses him.
+        var s = 100
+        repeat(13) { s = RhythmRun.stamina(s, hit = false) }
+        assertEquals(0, s)
+    }
+
+    @Test
+    fun powerFillsOverThirtyHitsAndAMissEmptiesIt() {
+        var p = 0f
+        repeat(29) { p = RhythmRun.power(p, hit = true) }
+        assertTrue(p < 1f)
+        p = RhythmRun.power(p, hit = true)
+        assertEquals(1f, p, 0.0001f)
+        assertEquals(1f, RhythmRun.power(p, hit = true), 0.0001f)
+        assertEquals(0f, RhythmRun.power(p, hit = false), 0f)
+    }
+
+    @Test
+    fun accuracyBonusesStepAtHalfThreeQuartersAndAll() {
+        assertEquals(0, RhythmRun.accuracy(0, 0))
+        assertEquals(49, RhythmRun.accuracy(49, 100))
+        assertEquals(0, RhythmRun.bonus(49))
+        assertEquals(20, RhythmRun.bonus(50))
+        assertEquals(20, RhythmRun.bonus(74))
+        assertEquals(40, RhythmRun.bonus(75))
+        assertEquals(40, RhythmRun.bonus(99))
+        assertEquals(100, RhythmRun.bonus(100))
+    }
+
+    @Test
+    fun officialRunIsFixedForTheDayAndWithinTheSongs() {
+        assertEquals(null, RhythmRun.officialRun(0, 100))
+        for (day in 0L until 200L) {
+            val run = RhythmRun.officialRun(3, day)!!
+            assertTrue(run.first in 0 until 3)
+            assertEquals(run, RhythmRun.officialRun(3, day))
+        }
+        // Over many days every song and every level comes up.
+        val runs = (0L until 200L).map { RhythmRun.officialRun(3, it)!! }
+        assertEquals(3, runs.map { it.first }.toSet().size)
+        assertEquals(RhythmLevel.entries.size, runs.map { it.second }.toSet().size)
     }
 }

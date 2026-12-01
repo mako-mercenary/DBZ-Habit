@@ -1,6 +1,11 @@
 # Pending changes
 
 > Vegeta tracks received (see "New Vegeta tracks" below). Waiting for the go-ahead.
+>
+> **Built (1.8.0):** 23, Vegeta's rhythm game redesign with the owner's art
+> (push-ups, stamina, power meter, daily official run), and the Zeni wallet
+> it pays into. Next: the shop look (26), once its art brief is written and
+> the art supplied.
 
 Changes agreed with the owner, held here until they say go. Nothing in this
 file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
@@ -111,7 +116,7 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- Shop art brief to write; rhythm art and shop art to be supplied.
+- Shop art brief to write; shop art to be supplied. (Rhythm art received and in use.)
 
 
 ## Agreed details (first suggested by Claude)

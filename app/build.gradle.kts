@@ -21,8 +21,8 @@ android {
         applicationId = "com.saiyanhabits"
         minSdk = 26
         targetSdk = 36
-        versionCode = 19
-        versionName = "1.7.5"
+        versionCode = 20
+        versionName = "1.8.0"
     }
 
     signingConfigs {

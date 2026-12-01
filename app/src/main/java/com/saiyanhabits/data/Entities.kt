@@ -79,6 +79,18 @@ data class MinigamePlayEntity(
     val createdAtMillis: Long,
 )
 
+/** One change to your Zeni: positive when earned, negative when spent. */
+@Entity(tableName = "zeni_ledger", indices = [Index(value = ["epochDay"]), Index(value = ["source"])])
+data class ZeniEntryEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val epochDay: Long,
+    val amount: Int,
+    /** What it was for: RHYTHM, CARD_BATTLE, HABIT, SHOP and so on. */
+    val source: String,
+    val note: String,
+    val createdAtMillis: Long,
+)
+
 /** How many of one card you own. */
 @Entity(tableName = "card_collection")
 data class CardOwnedEntity(

@@ -231,6 +231,7 @@ interface AchievementDao {
              + (SELECT COUNT(*) FROM day_routine_items) * 59
              + (SELECT COALESCE(SUM(count), 0) FROM card_collection) * 61
              + (SELECT COUNT(*) FROM card_matches) * 67
+             + (SELECT COALESCE(SUM(amount), 0) FROM zeni_ledger)
         """,
     )
     fun observeChanges(): Flow<Long>
@@ -470,5 +471,21 @@ interface CardDao {
 
     @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE)
     suspend fun grant(grant: CardGrantEntity)
+}
+
+@Dao
+interface ZeniDao {
+
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM zeni_ledger")
+    fun observeBalance(): Flow<Long>
+
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM zeni_ledger")
+    suspend fun balance(): Long
+
+    @Query("SELECT COUNT(*) FROM zeni_ledger WHERE source = :source AND epochDay = :epochDay")
+    suspend fun countOn(source: String, epochDay: Long): Int
+
+    @Insert
+    suspend fun insert(entry: ZeniEntryEntity): Long
 }
 

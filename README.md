@@ -333,7 +333,14 @@ without replacing check-offs.
   are made from the music itself (beat detection), more of them on harder
   levels; combos raise the gravity up to 100x. Songs are listed in
   `app/src/main/assets/music/manifest.json` (title and file; MP3, WAV, OGG or
-  M4A). A song is analysed once, the first time it's played.
+  M4A). A song is analysed once, the first time it's played. Vegeta does a
+  push-up at the end of the highway for every note hit and hits the floor on a
+  miss. Misses drain stamina (at zero the song ends early); a streak fills the
+  power meter, which you tap for 10 seconds of Super Saiyan double points.
+  Once a day an official run (a song and gravity picked for the day) pays
+  Zeni and bond with Vegeta, plus an accuracy bonus at 50%, 75% and 100%;
+  after that, free play is just for fun. The room and Vegeta's poses are in
+  `app/src/main/assets/games/rhythm/`.
 - **Bulma: hover-bike run.** Tilt the phone (or hold a side) to weave through
   West City traffic, grabbing capsules and boosts.
 

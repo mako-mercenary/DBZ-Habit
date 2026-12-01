@@ -254,3 +254,16 @@ val MIGRATION_9_10 = object : Migration(9, 10) {
     }
 }
 
+/** Zeni: the ledger of everything earned and spent. */
+val MIGRATION_10_11 = object : Migration(10, 11) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `zeni_ledger` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                "`epochDay` INTEGER NOT NULL, `amount` INTEGER NOT NULL, `source` TEXT NOT NULL, `note` TEXT NOT NULL, " +
+                "`createdAtMillis` INTEGER NOT NULL)",
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_zeni_ledger_epochDay` ON `zeni_ledger` (`epochDay`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_zeni_ledger_source` ON `zeni_ledger` (`source`)")
+    }
+}
+

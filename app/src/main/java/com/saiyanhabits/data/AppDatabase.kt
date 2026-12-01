@@ -36,8 +36,9 @@ import androidx.room.RoomDatabase
         CardPackEntity::class,
         CardPendingEntity::class,
         CardGrantEntity::class,
+        ZeniEntryEntity::class,
     ],
-    version = 10,
+    version = 11,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -56,11 +57,12 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun callDao(): CallDao
     abstract fun routineDao(): RoutineDao
     abstract fun cardDao(): CardDao
+    abstract fun zeniDao(): ZeniDao
 
     companion object {
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "saiyan_habits.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11)
                 .build()
     }
 }

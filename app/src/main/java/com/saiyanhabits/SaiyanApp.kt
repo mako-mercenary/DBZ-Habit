@@ -53,6 +53,8 @@ class SaiyanApp : Application() {
         com.saiyanhabits.data.CardRepository(this, database, habitRepository)
     }
 
+    val zeniRepository: com.saiyanhabits.data.ZeniRepository by lazy { com.saiyanhabits.data.ZeniRepository(database) }
+
     val callRepository: com.saiyanhabits.data.CallRepository by lazy {
         com.saiyanhabits.data.CallRepository(this, database, habitRepository, journalRepository)
     }

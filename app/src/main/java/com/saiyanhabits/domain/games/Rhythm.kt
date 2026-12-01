@@ -217,3 +217,29 @@ object ChartMaker {
         return notes
     }
 }
+
+/** The push-up run's rules: stamina, the power meter, accuracy bonuses and the day's official run. Pure functions, no Android. */
+object RhythmRun {
+
+    /** Stamina after a hit or a miss, kept within 0 to 100. */
+    fun stamina(current: Int, hit: Boolean): Int =
+        (current + if (hit) com.saiyanhabits.GameConfig.RHYTHM_STAMINA_HIT else -com.saiyanhabits.GameConfig.RHYTHM_STAMINA_MISS).coerceIn(0, 100)
+
+    /** The power meter (0 to 1) after a hit or a miss: a miss empties it unless Super Saiyan is already on. */
+    fun power(current: Float, hit: Boolean): Float =
+        if (hit) (current + 1f / com.saiyanhabits.GameConfig.RHYTHM_POWER_HITS).coerceAtMost(1f) else 0f
+
+    /** Share of notes hit, as a whole percent. */
+    fun accuracy(hit: Int, total: Int): Int = if (total <= 0) 0 else (hit * 100 / total)
+
+    /** The accuracy bonus earned at [percent]: the highest step reached. */
+    fun bonus(percent: Int): Int =
+        com.saiyanhabits.GameConfig.RHYTHM_ACCURACY_BONUS.filter { percent >= it.first }.maxOfOrNull { it.second } ?: 0
+
+    /** The day's official run: a song (index into the owned songs) and a level, the same all day. */
+    fun officialRun(songCount: Int, epochDay: Long): Pair<Int, RhythmLevel>? {
+        if (songCount <= 0) return null
+        val r = kotlin.random.Random(epochDay * 31 + 7)
+        return r.nextInt(songCount) to RhythmLevel.entries[r.nextInt(RhythmLevel.entries.size)]
+    }
+}

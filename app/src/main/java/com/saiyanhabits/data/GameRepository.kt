@@ -39,12 +39,13 @@ class GameRepository(
         }
     }
 
-    /** Records a finished play and gives its mentor bond XP, up to the daily cap. */
-    suspend fun record(game: MiniGame, score: Long, detail: String = ""): PlayResult {
+    /** Records a finished play and gives its mentor bond XP ([bondXp], or the usual amount up to the daily cap). */
+    suspend fun record(game: MiniGame, score: Long, detail: String = "", bondXp: Int? = null): PlayResult {
         val result = db.withTransaction {
             val day = today().toEpochDay()
             val mentor: Mentor = game.mentor
-            val xp = MiniGameRules.bondXp(dao.bondXpOn(mentor, day))
+            // A fixed amount when given (0 for play just for fun), otherwise the usual per-play amount within the daily cap.
+            val xp = bondXp ?: MiniGameRules.bondXp(dao.bondXpOn(mentor, day))
             val before = db.bondDao().getBondXp().toLevels().getValue(mentor)
             dao.insert(MinigamePlayEntity(0, game, mentor, day, score, detail, xp, nowMillis()))
             val after = db.bondDao().getBondXp().toLevels().getValue(mentor)

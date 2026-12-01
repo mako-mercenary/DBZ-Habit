@@ -304,4 +304,23 @@ object GameConfig {
 
     /** How many days ahead a routine can be planned. */
     const val ROUTINE_PLAN_DAYS_AHEAD = 60
+
+    // ---- Vegeta's rhythm game ----
+
+    /** Zeni for the day's official run, whatever the result (if anything was hit). */
+    const val RHYTHM_RUN_ZENI = 40
+
+    /** Bond XP with Vegeta for the day's official run. */
+    const val RHYTHM_RUN_BOND_XP = 5
+
+    /** Extra Zeni for hitting at least 50%, 75% and 100% of the notes in the official run. */
+    val RHYTHM_ACCURACY_BONUS = listOf(50 to 20, 75 to 40, 100 to 100)
+
+    /** Stamina, out of 100: lost per miss, regained per hit. */
+    const val RHYTHM_STAMINA_MISS = 8
+    const val RHYTHM_STAMINA_HIT = 2
+
+    /** Hits in a row to fill the power meter, and how long Super Saiyan lasts once tapped. */
+    const val RHYTHM_POWER_HITS = 30
+    const val RHYTHM_POWER_SECONDS = 10
 }
