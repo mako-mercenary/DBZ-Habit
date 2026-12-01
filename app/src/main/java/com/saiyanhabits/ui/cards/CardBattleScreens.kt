@@ -367,7 +367,16 @@ private fun PickHand(
 }
 
 @Composable
-private fun CardGrid(cards: List<CardDef>, selected: Set<Int> = emptySet(), dimmed: Set<Int> = emptySet(), onTap: ((Int) -> Unit)? = null) {
+private fun CardGrid(
+    cards: List<CardDef>,
+    selected: Set<Int> = emptySet(),
+    dimmed: Set<Int> = emptySet(),
+    onTap: ((Int) -> Unit)? = null,
+    /** How many of each card you own, for a "x2" badge; null for none. */
+    counts: List<Int>? = null,
+    /** Which cards [onTap] handles; a tap on any other shows the card up close. */
+    tappable: (Int) -> Boolean = { true },
+) {
     var detail by remember { mutableStateOf<CardDef?>(null) }
     detail?.let { CardDetailDialog(it, onDismiss = { detail = null }) }
     cards.indices.chunked(4).forEach { row ->
@@ -377,10 +386,12 @@ private fun CardGrid(cards: List<CardDef>, selected: Set<Int> = emptySet(), dimm
                     Modifier
                         .weight(1f)
                         .aspectRatio(0.8f)
-                        .combinedClickable(onLongClick = { detail = cards[i] }, onClick = { onTap?.invoke(i) ?: run { detail = cards[i] } }),
+                        .combinedClickable(onLongClick = { detail = cards[i] }, onClick = { if (onTap != null && tappable(i)) onTap(i) else detail = cards[i] }),
                 ) {
                     CardFace(cards[i], owner = null, selected = i in selected, modifier = Modifier.fillMaxSize())
                     if (i in dimmed) Box(Modifier.fillMaxSize().background(Color(0xAA000000), RoundedCornerShape(8.dp)))
+                    val n = counts?.getOrNull(i) ?: 0
+                    if (n >= 2) CountBadge("\u00D7$n", Modifier.align(Alignment.BottomEnd).padding(bottom = 14.dp, end = 2.dp))
                 }
             }
             repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -388,13 +399,78 @@ private fun CardGrid(cards: List<CardDef>, selected: Set<Int> = emptySet(), dimm
     }
 }
 
-/** Every card in the game: the ones you own, and the ones still to find. */
+/** A small corner badge on a card: "x2", "NEW". */
+@Composable
+internal fun CountBadge(text: String, modifier: Modifier = Modifier, color: Color = Color(0xFFFFC107)) {
+    Box(
+        modifier
+            .background(Color(0xE6000000), RoundedCornerShape(6.dp))
+            .border(1.dp, color, RoundedCornerShape(6.dp))
+            .padding(horizontal = 4.dp),
+    ) {
+        Text(text, style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Black, color = color))
+    }
+}
+
+/** Every card in the game: the ones you own, and the ones still to find. Tap a card with spares to trade them for Zeni. */
 @Composable
 private fun CollectionScreen(book: com.saiyanhabits.domain.CardBook, collection: Map<String, Int>, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
+    val context = LocalContext.current
+    val repo = (context.applicationContext as SaiyanApp).cardRepository
+    val spares by repo.spares.collectAsStateWithLifecycle(initialValue = emptyMap())
+    val scope = rememberCoroutineScope()
+    var trading by remember { mutableStateOf<CardDef?>(null) }
+    var tradeAll by remember { mutableStateOf(false) }
+    fun paid(zeni: Int) {
+        val text = if (zeni > 0) "+$zeni Zeni" else "Nothing to trade: you need to keep ${com.saiyanhabits.domain.CardCollecting.MIN_COLLECTION} cards."
+        android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show()
+    }
+    trading?.let { card ->
+        val n = spares[card.id] ?: 0
+        val each = com.saiyanhabits.domain.TradeRules.value(card)
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { trading = null },
+            title = { Text("Trade ${card.name}?") },
+            text = {
+                Text(
+                    "You have ${collection[card.id] ?: 0}. You keep one; " +
+                        (if (n == 1) "the spare trades for $each Zeni." else "each of the $n spares trades for $each Zeni."),
+                )
+            },
+            confirmButton = {
+                Row {
+                    if (n > 1) {
+                        TextButton(onClick = { trading = null; scope.launch { paid(repo.tradeIn(card, n)) } }) { Text("Trade all $n") }
+                    }
+                    TextButton(onClick = { trading = null; scope.launch { paid(repo.tradeIn(card, 1)) } }) { Text("Trade one") }
+                }
+            },
+            dismissButton = { TextButton(onClick = { trading = null }) { Text("Keep") } },
+        )
+    }
+    if (tradeAll) {
+        val total = spares.entries.sumOf { (id, n) -> (book.cards.firstOrNull { it.id == id }?.let { com.saiyanhabits.domain.TradeRules.value(it) } ?: 0) * n }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { tradeAll = false },
+            title = { Text("Trade every spare?") },
+            text = { Text("${spares.values.sum()} spare cards for $total Zeni. You keep one of each card.") },
+            confirmButton = { TextButton(onClick = { tradeAll = false; scope.launch { paid(repo.tradeAllSpares()) } }) { Text("Trade them") } },
+            dismissButton = { TextButton(onClick = { tradeAll = false }) { Text("Not now") } },
+        )
+    }
     SubScreen(title = "Collection", onBack = onBack) {
         val owned = book.cards.count { (collection[it.id] ?: 0) > 0 }
-        Text("$owned of ${book.cards.size} found. Dimmed cards are still out there.", style = MaterialTheme.typography.bodyMedium, color = SaiyanColors.TextDim)
+        Text(
+            "$owned of ${book.cards.size} found. Dimmed cards are still out there. Tap a card marked \u00D72 or more to trade its spares for Zeni.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = SaiyanColors.TextDim,
+        )
+        if (spares.isNotEmpty()) {
+            DbzSecondaryButton(onClick = { tradeAll = true }, modifier = Modifier.fillMaxWidth()) {
+                Text("Trade all spares (${spares.values.sum()} cards)")
+            }
+        }
         val groups = listOf(
             "Signature cards: beat their challenger" to book.cards.filter { it.source == com.saiyanhabits.domain.CardSource.SIGNATURE },
             "Bond cards: bond 5 and 10 with each mentor" to book.cards.filter { it.source == com.saiyanhabits.domain.CardSource.BOND },
@@ -403,7 +479,13 @@ private fun CollectionScreen(book: com.saiyanhabits.domain.CardBook, collection:
         }
         groups.forEach { (title, cards) ->
             SectionLabel("$title (${cards.count { (collection[it.id] ?: 0) > 0 }}/${cards.size})")
-            CardGrid(cards, dimmed = cards.indices.filter { (collection[cards[it].id] ?: 0) == 0 }.toSet())
+            CardGrid(
+                cards,
+                dimmed = cards.indices.filter { (collection[cards[it].id] ?: 0) == 0 }.toSet(),
+                onTap = { i -> trading = cards[i] },
+                tappable = { i -> (spares[cards[i].id] ?: 0) > 0 },
+                counts = cards.map { collection[it.id] ?: 0 },
+            )
         }
         Spacer(Modifier.height(8.dp))
     }

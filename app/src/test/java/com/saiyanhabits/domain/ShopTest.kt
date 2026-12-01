@@ -103,3 +103,28 @@ class ZeniRulesTest {
         assertEquals(10, ZeniRules.cardWin(Difficulty.VERY_HARD, friendly = true))
     }
 }
+
+class TradeRulesTest {
+
+    private fun card(rarity: CardRarity, source: CardSource = CardSource.PACK) =
+        CardDef("x", "X", rarity, CardElement.KI, source, 1, 1, 1, 1)
+
+    @Test
+    fun tradeValuesByRarityAndKind() {
+        assertEquals(40, TradeRules.value(card(CardRarity.COMMON)))
+        assertEquals(100, TradeRules.value(card(CardRarity.RARE)))
+        assertEquals(300, TradeRules.value(card(CardRarity.EPIC)))
+        assertEquals(1000, TradeRules.value(card(CardRarity.LEGENDARY)))
+        assertEquals(500, TradeRules.value(card(CardRarity.SIGNATURE, CardSource.SIGNATURE)))
+        assertEquals(1500, TradeRules.value(card(CardRarity.LEGENDARY, CardSource.BOND)))
+    }
+
+    @Test
+    fun youAlwaysKeepOneAndCardsAtStakeAreNotSpare() {
+        assertEquals(0, TradeRules.spares(1, 0))
+        assertEquals(2, TradeRules.spares(3, 0))
+        assertEquals(1, TradeRules.spares(3, 1))
+        assertEquals(0, TradeRules.spares(2, 1))
+        assertEquals(0, TradeRules.spares(0, 0))
+    }
+}

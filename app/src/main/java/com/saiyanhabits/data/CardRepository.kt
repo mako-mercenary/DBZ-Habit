@@ -10,6 +10,7 @@ import com.saiyanhabits.domain.CardParser
 import com.saiyanhabits.domain.Challenger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -100,6 +101,37 @@ class CardRepository(
     }
 
     /** Adds [cards] to the collection (for shop packs; call inside a transaction with the payment). */
+    /** Card id to how many spares you could trade (all but one, less any still at stake). */
+    val spares: Flow<Map<String, Int>> = kotlinx.coroutines.flow.combine(collection, pending) { owned, open ->
+        val atStake = open.groupingBy { it.cardId }.eachCount()
+        owned.mapValues { (id, n) -> com.saiyanhabits.domain.TradeRules.spares(n, atStake[id] ?: 0) }.filterValues { it > 0 }
+    }
+
+    /** Trades up to [count] spares of [card] for Zeni. Returns the Zeni paid. */
+    suspend fun tradeIn(card: CardDef, count: Int): Int = db.withTransaction {
+        val owned = dao.owned(card.id)?.count ?: 0
+        val atStake = dao.openPending().count { it.cardId == card.id }
+        // Never below the cards needed for a hand.
+        val roomToTrade = collectionSize() - CardCollecting.MIN_COLLECTION
+        val n = count.coerceAtMost(com.saiyanhabits.domain.TradeRules.spares(owned, atStake)).coerceAtMost(roomToTrade)
+        if (n <= 0) return@withTransaction 0
+        repeat(n) { remove(card.id) }
+        val zeni = n * com.saiyanhabits.domain.TradeRules.value(card)
+        db.zeniDao().insert(ZeniEntryEntity(0, today().toEpochDay(), zeni, TRADE_IN, if (n == 1) card.name else "${card.name} x$n", nowMillis()))
+        zeni
+    }
+
+    /** Trades every spare card. Returns the Zeni paid. */
+    suspend fun tradeAllSpares(): Int {
+        val book = book()
+        var total = 0
+        for ((id, n) in spares.first()) {
+            val card = book.cards.firstOrNull { it.id == id } ?: continue
+            total += tradeIn(card, n)
+        }
+        return total
+    }
+
     /** Card id to how many you own, read now. */
     suspend fun ownedNow(): Map<String, Int> = dao.collection().associate { it.cardId to it.count }
 
@@ -271,6 +303,7 @@ class CardRepository(
     }
 
     private companion object {
+        const val TRADE_IN = "TRADE_IN"
         const val STARTER = "starter"
         const val WIN = "WIN"
         const val LOSE = "LOSE"

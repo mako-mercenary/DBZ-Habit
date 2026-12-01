@@ -347,6 +347,13 @@ object GameConfig {
     /** Zeni for winning a friendly rematch (no cards at stake). */
     const val ZENI_CARD_FRIENDLY_WIN = 10
 
+    /** Zeni for trading in a spare card: common, rare, epic, legendary. */
+    val TRADE_IN_BY_RARITY = listOf(40, 100, 300, 1000)
+
+    /** Zeni for trading in a spare signature card or bond card. */
+    const val TRADE_IN_SIGNATURE = 500
+    const val TRADE_IN_BOND = 1500
+
     // ---- The Capsule Corp shop ----
 
     /** A Standard pack: five random cards at the daily pack's odds. */

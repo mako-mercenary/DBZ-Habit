@@ -43,3 +43,20 @@ object ShopRules {
         return if (left.isEmpty()) null else left[random.nextInt(left.size)]
     }
 }
+
+/** Trading spare cards for Zeni. You always keep one of each. */
+object TradeRules {
+
+    /** What one spare of [card] trades for. */
+    fun value(card: CardDef): Int = when (card.source) {
+        CardSource.BOND -> com.saiyanhabits.GameConfig.TRADE_IN_BOND
+        CardSource.SIGNATURE -> com.saiyanhabits.GameConfig.TRADE_IN_SIGNATURE
+        CardSource.PACK -> com.saiyanhabits.GameConfig.TRADE_IN_BY_RARITY[card.rarity.rank.coerceAtMost(3)]
+    }
+
+    /**
+     * How many of a card can be traded: all but one, less any still at stake
+     * (saved by redoing a habit, which could yet be lost).
+     */
+    fun spares(owned: Int, atStake: Int): Int = (owned - 1 - atStake).coerceAtLeast(0)
+}

@@ -360,8 +360,11 @@ Zeni is the shop's money, kept as a ledger in the database. Checking off a
 habit pays 10 Zeni per point of difficulty (taken back if you undo it), a
 perfect day adds 50, card battle wins pay 50 / 100 / 150 / 250 by the
 challenger's difficulty (10 for a friendly rematch), and Vegeta's daily
-official run pays 40 plus an accuracy bonus. The amounts are in
-`GameConfig.kt`.
+official run pays 40 plus an accuracy bonus, and Piccolo's morning
+meditation 15. Spare cards trade for Zeni in Card Battle's collection (tap a
+card marked x2 or more): common 40, rare 100, epic 300, legendary 1,000,
+signature 500, bond 1,500. You always keep one of each, and never go below the
+five cards a hand needs. The amounts are in `GameConfig.kt`.
 
 ## The Capsule Corp shop
 
