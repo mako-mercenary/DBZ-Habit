@@ -161,7 +161,7 @@ private enum class Tab(val route: String, val label: String, @DrawableRes val ic
     HOME(Routes.HOME, "Home", R.drawable.ic_home),
     HABITS(Routes.HABITS, "Habits", R.drawable.ic_habits),
     SAGAS(Routes.SAGAS, "Sagas", R.drawable.ic_sagas),
-    CHAMBER(Routes.CHAMBER, "Chamber", R.drawable.ic_chamber),
+    CARDS(Routes.CARDS, "Cards", R.drawable.ic_cards),
     BONDS(Routes.BONDS, "Bonds", R.drawable.ic_bonds),
 }
 
@@ -456,7 +456,7 @@ fun SaiyanHabitsRoot() {
                 }
                 composable(Routes.CARDS) {
                     com.saiyanhabits.ui.cards.CardBattleScreen(
-                        onBack = { navController.popBackStack(Routes.CARDS, inclusive = true) },
+                        onBack = { navController.navigate(Routes.HOME) { popUpTo(Routes.HOME) { inclusive = true } } },
                     )
                 }
                 composable(Routes.ROUTINES) {

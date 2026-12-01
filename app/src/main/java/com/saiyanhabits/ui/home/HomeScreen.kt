@@ -210,9 +210,6 @@ fun HomeScreen(
             }
             ringing?.let { mentor -> com.saiyanhabits.ui.calls.RingingCard(mentor, onAnswer = { onAnswerCall(mentor) }) }
         }
-        item(key = "cards") {
-            com.saiyanhabits.ui.cards.CardBattleHomeCard(onClick = onOpenCards)
-        }
         item(key = "routines") {
             com.saiyanhabits.ui.routines.RoutinesHomeCard(onClick = onOpenRoutines)
         }
