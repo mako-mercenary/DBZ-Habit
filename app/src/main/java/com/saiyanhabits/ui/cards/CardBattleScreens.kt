@@ -113,8 +113,11 @@ private fun cellBox(i: Int): FloatArray {
 private sealed interface CardScreen {
     data object Hub : CardScreen
     data object Collection : CardScreen
-    data class PickHand(val challenger: Challenger) : CardScreen
-    data class Playing(val setup: CardMatchSetup, val hand: List<CardDef>) : CardScreen
+    data class PickHand(val challenger: Challenger, val tournamentId: Long? = null) : CardScreen
+    data class Playing(val setup: CardMatchSetup, val hand: List<CardDef>, val tournamentId: Long? = null) : CardScreen
+    data object Tournament : CardScreen
+    data class TournamentWon(val challenger: Challenger, val reward: com.saiyanhabits.domain.RoundReward) : CardScreen
+    data class TournamentLost(val challenger: Challenger) : CardScreen
     data class Won(val setup: CardMatchSetup) : CardScreen
     data class Lost(val setup: CardMatchSetup, val hand: List<CardDef>) : CardScreen
 }
@@ -148,6 +151,7 @@ fun CardBattleScreen(onBack: () -> Unit) {
             collectionSize = collection.values.sum(),
             onChallenge = { screen = CardScreen.PickHand(it) },
             onCollection = { screen = CardScreen.Collection },
+            onTournament = { screen = CardScreen.Tournament },
             onOpenPack = {
                 scope.launch {
                     repo.openPack()?.let { newCards = "Today's pack" to it }
@@ -163,7 +167,10 @@ fun CardBattleScreen(onBack: () -> Unit) {
             challenger = s.challenger,
             onBack = { screen = CardScreen.Hub },
             onStart = { hand ->
-                scope.launch { screen = CardScreen.Playing(repo.setUp(s.challenger), hand) }
+                scope.launch {
+                    val setup = if (s.tournamentId != null) app.tournamentRepository.setUp(s.challenger) else repo.setUp(s.challenger)
+                    screen = CardScreen.Playing(setup, hand, s.tournamentId)
+                }
             },
         )
         is CardScreen.Playing -> MatchScreen(
@@ -173,6 +180,22 @@ fun CardBattleScreen(onBack: () -> Unit) {
             onEnd = { state ->
                 val mine = state.score(Side.PLAYER)
                 val theirs = state.score(Side.OPPONENT)
+                val tid = s.tournamentId
+                if (tid != null) {
+                    // Tournament rounds: a win moves you on, a loss knocks you out, a draw is replayed.
+                    when {
+                        mine > theirs -> scope.launch {
+                            val reward = app.tournamentRepository.winRound(tid)
+                            screen = if (reward != null) CardScreen.TournamentWon(s.setup.challenger, reward) else CardScreen.Tournament
+                        }
+                        mine < theirs -> scope.launch {
+                            app.tournamentRepository.loseRound(tid)
+                            screen = CardScreen.TournamentLost(s.setup.challenger)
+                        }
+                        else -> screen = CardScreen.PickHand(s.setup.challenger, tid)
+                    }
+                    return@MatchScreen
+                }
                 screen = when {
                     mine > theirs -> CardScreen.Won(s.setup)
                     mine < theirs -> CardScreen.Lost(s.setup, s.hand)
@@ -200,6 +223,15 @@ fun CardBattleScreen(onBack: () -> Unit) {
                 screen = CardScreen.Hub
             }
         })
+        CardScreen.Tournament -> TournamentScreen(
+            book = b,
+            onFight = { challenger, id -> screen = CardScreen.PickHand(challenger, id) },
+            onBack = { screen = CardScreen.Hub },
+        )
+        is CardScreen.TournamentWon -> TournamentRoundWon(s.challenger, s.reward, collection, onNext = {
+            screen = if (s.reward.championZeni > 0) CardScreen.Hub else CardScreen.Tournament
+        })
+        is CardScreen.TournamentLost -> TournamentOut(s.challenger, onDone = { screen = CardScreen.Hub })
         is CardScreen.Lost -> LostScreen(s.setup, s.hand, onDone = {
             refresh++
             screen = CardScreen.Hub
@@ -237,6 +269,7 @@ private fun CardHub(
     onCollection: () -> Unit,
     onOpenPack: () -> Unit,
     onBack: () -> Unit,
+    onTournament: () -> Unit = {},
 ) {
     val app = LocalContext.current.applicationContext as SaiyanApp
     val repo = app.cardRepository
@@ -327,6 +360,7 @@ private fun CardHub(
                 }
             }
         }
+        TournamentHubPanel(enabled = collectionSize >= CardCollecting.HAND_SIZE, onOpen = onTournament)
         DbzSecondaryButton(onClick = onCollection, modifier = Modifier.fillMaxWidth()) { Text("Your collection ($collectionSize cards)") }
         Spacer(Modifier.height(8.dp))
     }
@@ -376,6 +410,8 @@ private fun CardGrid(
     counts: List<Int>? = null,
     /** Which cards [onTap] handles; a tap on any other shows the card up close. */
     tappable: (Int) -> Boolean = { true },
+    /** A badge per card: text and whether it's new to you. */
+    badges: List<Pair<String, Boolean>?>? = null,
 ) {
     var detail by remember { mutableStateOf<CardDef?>(null) }
     detail?.let { CardDetailDialog(it, onDismiss = { detail = null }) }
@@ -392,6 +428,9 @@ private fun CardGrid(
                     if (i in dimmed) Box(Modifier.fillMaxSize().background(Color(0xAA000000), RoundedCornerShape(8.dp)))
                     val n = counts?.getOrNull(i) ?: 0
                     if (n >= 2) CountBadge("\u00D7$n", Modifier.align(Alignment.BottomEnd).padding(bottom = 14.dp, end = 2.dp))
+                    badges?.getOrNull(i)?.let { (text, isNew) ->
+                        CountBadge(text, Modifier.align(Alignment.BottomEnd).padding(bottom = 14.dp, end = 2.dp), color = if (isNew) Color(0xFF7CFF6B) else Color(0xFFFFC107))
+                    }
                 }
             }
             repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -827,7 +866,9 @@ private fun WonScreen(setup: CardMatchSetup, onPick: (CardDef) -> Unit) {
     SubScreen(title = "You win!", onBack = {}) {
         Text("“${setup.challenger.win.first()}”", style = MaterialTheme.typography.bodyLarge, color = Color.White)
         Text("Pick one card from ${setup.challenger.name}'s deck to keep.", style = MaterialTheme.typography.bodyMedium, color = SaiyanColors.Gold)
-        CardGrid(cards, selected = setOfNotNull(chosen), onTap = { chosen = it })
+        val owned by (LocalContext.current.applicationContext as SaiyanApp).cardRepository.collection.collectAsStateWithLifecycle(initialValue = emptyMap())
+        Text("NEW: not in your collection yet.  \u00D7N: how many you have.", style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
+        CardGrid(cards, selected = setOfNotNull(chosen), onTap = { chosen = it }, badges = cards.map { ownedBadge(it, owned) })
         DbzPrimaryButton(onClick = { chosen?.let { onPick(cards[it]) } }, enabled = chosen != null, modifier = Modifier.fillMaxWidth()) {
             Text(chosen?.let { "Take ${cards[it].name}" } ?: "Pick a card")
         }
@@ -905,6 +946,9 @@ private fun LostScreen(setup: CardMatchSetup, hand: List<CardDef>, onDone: () ->
 internal fun NewCardsDialog(title: String, cards: List<CardDef>, onDone: () -> Unit) {
     // Cards start face down and turn over one by one; tap one to turn it early.
     val turned = remember { mutableStateListOf<Int>() }
+    // Ownership as it stood once these were added, for the NEW and xN badges.
+    val owned by (LocalContext.current.applicationContext as SaiyanApp).cardRepository.collection.collectAsStateWithLifecycle(initialValue = emptyMap())
+    val badges = remember(owned.isNotEmpty()) { ownedBadges(cards, owned) }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     val sounds = LocalSoundPlayer.current
     LaunchedEffect(cards) {
@@ -956,6 +1000,11 @@ internal fun NewCardsDialog(title: String, cards: List<CardDef>, onDone: () -> U
                         ) {
                             if (angle <= 90f) {
                                 CardFace(c, null, modifier = Modifier.fillMaxSize())
+                                if (shown) {
+                                    badges.getOrNull(i)?.let { (text, isNew) ->
+                                        CountBadge(text, Modifier.align(Alignment.BottomEnd).padding(bottom = 14.dp, end = 2.dp), color = if (isNew) Color(0xFF7CFF6B) else Color(0xFFFFC107))
+                                    }
+                                }
                             } else {
                                 CardBack(Modifier.fillMaxSize().graphicsLayer { rotationY = 180f })
                             }

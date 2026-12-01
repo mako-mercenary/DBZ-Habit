@@ -1,0 +1,33 @@
+{
+  "announcer": [
+    "Ladies and gentlemen, welcome to the tournament!",
+    "Eight fighters, three rounds, one champion!",
+    "The crowd is on its feet!",
+    "What a turnout today, folks!"
+  ],
+  "intro": [
+    "I didn't come all this way to lose in the first round.",
+    "Let's give the crowd a show.",
+    "Your cards look good. Mine look better.",
+    "No holding back. That's the rule here.",
+    "I've been training for this all year.",
+    "Win or lose, let's make it a good one."
+  ],
+  "win": [
+    "You earned that one. Go all the way!",
+    "Tch. Fine. Win the whole thing, then.",
+    "Good match. I'll be back stronger.",
+    "The crowd loves you. I can see why."
+  ],
+  "lose": [
+    "That's the tournament for you. Better luck next time.",
+    "Not today! Come back and try again.",
+    "Close, but the bracket doesn't forgive.",
+    "Train up and enter again."
+  ],
+  "champion": [
+    "And the winner of the tournament is... YOU!",
+    "A new champion! The crowd goes wild!",
+    "Unbelievable! Undefeated from start to finish!"
+  ]
+}

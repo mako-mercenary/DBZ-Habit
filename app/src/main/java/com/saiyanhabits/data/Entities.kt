@@ -98,6 +98,21 @@ data class SongOwnedEntity(
     val ownedAtMillis: Long,
 )
 
+/** One card tournament: the bracket, how far you got, and what the entry cost. */
+@Entity(tableName = "card_tournament", indices = [Index(value = ["epochDay"])])
+data class TournamentEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val epochDay: Long,
+    /** The seven challengers' card ids, comma-separated. */
+    val entrants: String,
+    /** Slots still in after each round: "0,1,4,6|0,4". */
+    val winners: String,
+    /** ACTIVE, WON or OUT. */
+    val status: String,
+    val fee: Int,
+    val createdAtMillis: Long,
+)
+
 /** How many of one card you own. */
 @Entity(tableName = "card_collection")
 data class CardOwnedEntity(

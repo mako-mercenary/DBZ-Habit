@@ -18,5 +18,8 @@ class LineFilesTest {
     fun shopLines() = check("shop.json", listOf("greet", "pack", "epic", "song", "poor", "all_songs"))
 
     @Test
+    fun tournamentLines() = check("tournament.json", listOf("announcer", "intro", "win", "lose", "champion"))
+
+    @Test
     fun meditationLines() = check("meditation.json", listOf("card", "notify", "done"))
 }

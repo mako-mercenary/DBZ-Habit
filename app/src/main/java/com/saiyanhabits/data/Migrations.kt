@@ -273,3 +273,14 @@ val MIGRATION_11_12 = object : Migration(11, 12) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `song_owned` (`file` TEXT NOT NULL, `ownedAtMillis` INTEGER NOT NULL, PRIMARY KEY(`file`))")
     }
 }
+
+val MIGRATION_12_13 = object : Migration(12, 13) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `card_tournament` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                "`epochDay` INTEGER NOT NULL, `entrants` TEXT NOT NULL, `winners` TEXT NOT NULL, `status` TEXT NOT NULL, " +
+                "`fee` INTEGER NOT NULL, `createdAtMillis` INTEGER NOT NULL)",
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_card_tournament_epochDay` ON `card_tournament` (`epochDay`)")
+    }
+}

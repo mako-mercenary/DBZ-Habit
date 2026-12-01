@@ -229,6 +229,26 @@ your facing number is higher. Most cards owned when the board is full wins.
   made from is `docs/CARD_ART_BRIEF.md`. A card with no picture shows its
   initials.
 
+
+### Tournament
+
+From the Card Battle hub: eight fighters (you and seven random character
+cards, each playing its own card plus random extras), three rounds:
+quarter-final (easy or medium), semi-final (hard), final (very hard). Three
+entries a day: the first free, then 30 and 100 Zeni. Each round won pays a
+random card and/or 25-100 Zeni; the champion also gets a Standard pack and
+500 Zeni. Lose a round and you're out, but no cards change hands, and
+tournament matches don't affect the daily challenger. A draw replays the
+round. The other matches are decided by card strength, with some luck.
+Announcer and challenger lines are in
+`app/src/main/assets/dialogue/tournament.json`.
+
+### Owned badges
+
+Cards outside the collection show whether they're new to you: "NEW" if you
+don't have it, "x2" and so on for how many you own (in packs, after a win,
+and in tournament rewards).
+
 ## Routines
 
 The routines card on the home screen opens your checklists. A routine is a

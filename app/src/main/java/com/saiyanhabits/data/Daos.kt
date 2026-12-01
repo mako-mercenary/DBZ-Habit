@@ -508,3 +508,28 @@ interface SongDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(song: SongOwnedEntity)
 }
+
+@Dao
+interface TournamentDao {
+
+    @Query("SELECT COUNT(*) FROM card_tournament WHERE epochDay = :epochDay")
+    suspend fun countOn(epochDay: Long): Int
+
+    @Query("SELECT COUNT(*) FROM card_tournament WHERE epochDay = :epochDay")
+    fun observeCountOn(epochDay: Long): Flow<Int>
+
+    @Query("SELECT * FROM card_tournament WHERE status = 'ACTIVE' ORDER BY id DESC LIMIT 1")
+    suspend fun active(): TournamentEntity?
+
+    @Query("SELECT * FROM card_tournament WHERE status = 'ACTIVE' ORDER BY id DESC LIMIT 1")
+    fun observeActive(): Flow<TournamentEntity?>
+
+    @Query("SELECT COUNT(*) FROM card_tournament WHERE status = 'WON'")
+    fun observeTitles(): Flow<Int>
+
+    @Insert
+    suspend fun insert(t: TournamentEntity): Long
+
+    @Update
+    suspend fun update(t: TournamentEntity)
+}

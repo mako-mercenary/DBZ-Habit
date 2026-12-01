@@ -354,6 +354,18 @@ object GameConfig {
     const val TRADE_IN_SIGNATURE = 500
     const val TRADE_IN_BOND = 1500
 
+    // ---- Card tournament ----
+
+    /** Entry fees for the day's tournaments: the first is free. Three a day. */
+    val TOURNAMENT_FEES = listOf(0, 30, 100)
+
+    /** Zeni for a round won, when the round pays Zeni: a random amount in this range. */
+    const val TOURNAMENT_ROUND_ZENI_MIN = 25
+    const val TOURNAMENT_ROUND_ZENI_MAX = 100
+
+    /** Zeni for winning the whole tournament (plus a Standard pack). */
+    const val TOURNAMENT_CHAMPION_ZENI = 500
+
     // ---- The Capsule Corp shop ----
 
     /** A Standard pack: five random cards at the daily pack's odds. */
