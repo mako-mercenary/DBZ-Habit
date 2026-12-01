@@ -91,11 +91,21 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
   the decision wins (two pack types; songs bought blind).
 - **Rhythm game details (23):** stamina drains on misses and refills on hits;
   at zero Vegeta collapses and the song ends early. The power meter fills
-  with the streak; tap it for 10 seconds of Super Saiyan double points. The
+  with the streak and, when full, gives 10 seconds of Super Saiyan double points. The
   daily official run pays 40 Zeni and 5 bond with Vegeta, plus 20 / 40 / 100
   Zeni at 50% / 75% / 100% accuracy.
 - **Rhythm art:** brief in `docs/RHYTHM_ART_BRIEF.md` (room background,
   four push-up poses, two optional Super Saiyan poses).
+- **Super Saiyan is automatic (built in 1.8.1):** when the power meter fills,
+  Vegeta goes Super Saiyan by himself; no tap needed.
+- **The shop is a bottom-bar tab**, like Cards. With six tabs the bottom bar
+  scrolls sideways (swipe left and right). Because the bar already does the
+  job, the mock-up's Shop / Collection / Play buttons are left out.
+- **Shop art:** brief in `docs/SHOP_ART_BRIEF.md` (shop interior, two Bulma
+  poses, two pack wrappers, mystery disc, Zeni coin, pack-opening burst,
+  optional song thumbnails).
+- **Pack prices (suggested, not yet agreed):** Standard 500 Zeni, Epic
+  1,500 Zeni.
 
 - **Goku:** his Bonds page has no game for now. Leave it empty.
 - **Meditation (6):** both: a home-screen card from 4:00 AM, and a
@@ -116,7 +126,7 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- Shop art brief to write; shop art to be supplied. (Rhythm art received and in use.)
+- Shop art to be supplied (brief written). Pack prices to confirm. (Rhythm art received and in use.)
 
 
 ## Agreed details (first suggested by Claude)

@@ -336,7 +336,8 @@ without replacing check-offs.
   M4A). A song is analysed once, the first time it's played. Vegeta does a
   push-up at the end of the highway for every note hit and hits the floor on a
   miss. Misses drain stamina (at zero the song ends early); a streak fills the
-  power meter, which you tap for 10 seconds of Super Saiyan double points.
+  power meter, and when it is full Vegeta goes Super Saiyan for 10 seconds of
+  double points.
   Once a day an official run (a song and gravity picked for the day) pays
   Zeni and bond with Vegeta, plus an accuracy bonus at 50%, 75% and 100%;
   after that, free play is just for fun. The room and Vegeta's poses are in

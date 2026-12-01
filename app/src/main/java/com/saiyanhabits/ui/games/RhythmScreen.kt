@@ -245,7 +245,7 @@ fun RhythmScreen(onBack: () -> Unit) {
             }
             Text(
                 "Tap a lane's button as each orb reaches it. Every hit is a push-up; a miss and Vegeta hits the floor. " +
-                    "Misses drain stamina. Fill the power meter with a streak, then tap it for Super Saiyan double points.",
+                    "Misses drain stamina. Fill the power meter with a streak and Vegeta goes Super Saiyan: double points for ${GameConfig.RHYTHM_POWER_SECONDS} seconds.",
                 color = SaiyanColors.TextDim,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -429,7 +429,15 @@ private fun PushUpField(
             val double = if (songMs < ssUntil) 2 else 1
             score += j.points.toLong() * RhythmScoring.multiplier(streak) * double
             stamina = RhythmRun.stamina(stamina, hit = true)
-            if (songMs >= ssUntil) power = RhythmRun.power(power, hit = true)
+            if (songMs >= ssUntil) {
+                power = RhythmRun.power(power, hit = true)
+                // A full meter turns him Super Saiyan straight away.
+                if (power >= 1f) {
+                    ssUntil = songMs + GameConfig.RHYTHM_POWER_SECONDS * 1000L
+                    power = 0f
+                    say = lines.getOrNull(5)
+                }
+            }
             pushAt = songMs
             sparkAt[lane] = songMs
             when (streak) {
@@ -683,19 +691,14 @@ private fun PushUpField(
             )
         }
 
-        // The power meter, left: fills with the streak; tap it when full for Super Saiyan.
-        val meterFull = power >= 1f && !superSaiyan
+        // The power meter, left: fills with the streak, then drains while Super Saiyan lasts.
+        val meterFull = superSaiyan
         val shownPower = if (superSaiyan) ((ssUntil - songMs).toFloat() / (GameConfig.RHYTHM_POWER_SECONDS * 1000)).coerceIn(0f, 1f) else power
         Column(
             Modifier
                 .align(Alignment.CenterStart)
                 .offset(y = (-40).dp)
-                .padding(start = 10.dp)
-                .clickable(enabled = meterFull) {
-                    ssUntil = songMs + GameConfig.RHYTHM_POWER_SECONDS * 1000L
-                    power = 0f
-                    say = lines.getOrNull(5)
-                },
+                .padding(start = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             OutlinedText(
@@ -719,7 +722,6 @@ private fun PushUpField(
                         .background(Brush.verticalGradient(listOf(Color(0xFFFFF59D), Color(0xFFFFB300))), RoundedCornerShape(4.dp)),
                 )
             }
-            if (meterFull) Text("TAP!", style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE066)))
         }
 
         // Stamina, right.
