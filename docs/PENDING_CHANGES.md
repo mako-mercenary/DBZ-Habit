@@ -71,6 +71,15 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 25. **Music (19):** plays across the whole app outside the games, off by
     default, with its own volume.
 
+26. **Shop look**, to the owner's mock-up (`docs/mockup_shop.jpg`): Capsule
+    Corp shop with Bulma behind the counter and a speech bubble, Zeni
+    balance top right, a "Card packs" row of pack wrappers with prices and
+    an info button, a "Song tracks" list (thumbnail, play preview, name,
+    difficulty stars, price, Buy), and Shop / Collection / Play tabs at the
+    bottom. Art (background with Bulma, pack wrappers, song thumbnails) to
+    come from the owner as separate pictures; panels, prices and buttons
+    drawn in code.
+
 ## Decided
 
 - **Goku:** his Bonds page has no game for now. Leave it empty.
@@ -92,7 +101,12 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- **22 (Look):** rhythm game mock-up received (23); shop mock-up to come.
+- **22 (Look):** both mock-ups received (23, 26).
+- **26 vs 20/21:** the mock-up shows three named packs and songs bought one
+  by one, but 20 and 21 say two pack types and songs bought blind. Suggested:
+  two pack wrappers (standard, epic) styled like the mock-up; the songs list
+  shows owned songs with a preview button and locked ones as "???", with one
+  "Unlock a random song" button.
 - **23 (Rhythm):** what stamina does (suggested: misses drain it, hits refill
   it, at zero Vegeta collapses and the song ends early); what the power meter
   does (suggested: fills with the streak; tap to go Super Saiyan for double
