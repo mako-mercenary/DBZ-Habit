@@ -228,7 +228,7 @@ private fun EntrantChip(name: String, you: Boolean, state: ChipState, modifier: 
 @Composable
 internal fun TournamentRoundWon(challenger: Challenger, reward: RoundReward, collection: Map<String, Int>, onNext: () -> Unit) {
     val app = LocalContext.current.applicationContext as SaiyanApp
-    val champion = reward.championZeni > 0
+    val champion = reward.champion
     val line = remember { if (champion) app.tournamentRepository.line("champion") else "" }
     BackHandler(onBack = onNext)
     SubScreen(title = if (champion) "Champion!" else "Round won!", onBack = onNext) {
@@ -239,6 +239,9 @@ internal fun TournamentRoundWon(challenger: Challenger, reward: RoundReward, col
         }
         val zeni = reward.zeni + reward.championZeni
         if (zeni > 0) Text("+$zeni Zeni", style = MaterialTheme.typography.headlineSmall, color = SaiyanColors.Gold)
+        if (reward.unpaid) {
+            Text("No Zeni this time: wins pay once today's habits are done. Habits first!", style = MaterialTheme.typography.bodyMedium, color = SaiyanColors.Danger)
+        }
         val cards = listOfNotNull(reward.card) + reward.pack
         if (cards.isNotEmpty()) {
             Text(if (champion) "The champion's pack:" else "A card for the win:", style = MaterialTheme.typography.titleMedium, color = Color.White)

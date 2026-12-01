@@ -242,11 +242,19 @@ class CardRepository(
      * yours they held comes back); a friendly rematch win records nothing won.
      */
     /** Records a win and pays its Zeni. Returns the Zeni paid. */
-    suspend fun recordWin(setup: CardMatchSetup, chosen: CardDef?): Int = db.withTransaction {
-        val zeni = com.saiyanhabits.domain.ZeniRules.cardWin(setup.challenger.difficulty, friendly = !setup.stakes)
-        db.zeniDao().insert(
-            ZeniEntryEntity(0, today().toEpochDay(), zeni, com.saiyanhabits.domain.ZeniRules.CARD_WIN, setup.challenger.name, nowMillis()),
-        )
+    suspend fun recordWin(setup: CardMatchSetup, chosen: CardDef?): Int {
+        // Habits first: wins only pay Zeni once today's habits are done.
+        val paid = todayComplete()
+        return recordWinPaying(setup, chosen, paid)
+    }
+
+    private suspend fun recordWinPaying(setup: CardMatchSetup, chosen: CardDef?, paid: Boolean): Int = db.withTransaction {
+        val zeni = if (paid) com.saiyanhabits.domain.ZeniRules.cardWin(setup.challenger.difficulty, friendly = !setup.stakes) else 0
+        if (zeni > 0) {
+            db.zeniDao().insert(
+                ZeniEntryEntity(0, today().toEpochDay(), zeni, com.saiyanhabits.domain.ZeniRules.CARD_WIN, setup.challenger.name, nowMillis()),
+            )
+        }
         if (setup.stakes && chosen != null) {
             add(chosen.id)
             val h = dao.held(setup.challenger.id, chosen.id)

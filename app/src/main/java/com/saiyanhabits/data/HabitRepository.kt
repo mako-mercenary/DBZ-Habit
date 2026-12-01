@@ -1,5 +1,6 @@
 package com.saiyanhabits.data
 
+import com.saiyanhabits.domain.MinimumVersion
 import com.saiyanhabits.domain.ZeniRules
 
 import androidx.room.withTransaction
@@ -165,7 +166,7 @@ class HabitRepository(
         val weekRows = completionDao.getBetween(Weeks.startOf(day), day)
         val week = weekRows.groupBy({ it.epochDay }, { it.habitId }).mapValues { it.value.toSet() }
         val excused = bondDao.getExcusesBetween(day, day).map { it.habitId }.toSet()
-        val counted = StreakRules.countedOn(habits.map { it.toScheduled() }, day, week).toSet()
+        val counted = StreakRules.countedOn(habits.countingForStreak().map { it.toScheduled() }, day, week).toSet()
         val done = week[day].orEmpty()
         habits
             .filter { if (it.isWeekly) it.createdAtEpochDay <= day else WeekSchedule.isScheduled(it.scheduleDays, date) }
@@ -189,7 +190,7 @@ class HabitRepository(
         val habits = habitDao.getActive()
         val week = completedByDay(Weeks.startOf(day), day)
         val excused = bondDao.getExcusesBetween(day, day).map { it.habitId }.toSet()
-        val counted = StreakRules.countedOn(habits.map { it.toScheduled() }, day, week).toSet()
+        val counted = StreakRules.countedOn(habits.countingForStreak().map { it.toScheduled() }, day, week).toSet()
         val done = week[day].orEmpty()
         return habits.filter { it.id in counted && it.id !in done && it.id !in excused }
     }
@@ -249,11 +250,11 @@ class HabitRepository(
      * nothing was recorded: it was already checked off, or [date] is no longer
      * today (the screen was left open past midnight).
      */
-    suspend fun complete(habit: HabitEntity, date: LocalDate, gravity: Gravity): Int = celebrating { events ->
+    suspend fun complete(habit: HabitEntity, date: LocalDate, gravity: Gravity, minimum: Boolean = false): Int = celebrating { events ->
         val todayDay = today().toEpochDay()
         if (date.toEpochDay() != todayDay) return@celebrating 0
         syncDaysInTransaction(todayDay, events)
-        val points = insertCompletion(habit, todayDay, gravity, events)
+        val points = insertCompletion(habit, todayDay, gravity, events, minimum)
         if (points > 0) {
             if (habit.isCounted) countDao.save(HabitCountEntity(habit.id, todayDay, habit.dailyTarget))
             events += checkMilestones(todayDay)
@@ -368,10 +369,12 @@ class HabitRepository(
         epochDay: Long,
         gravity: Gravity,
         events: MutableList<GameEvent>,
+        minimum: Boolean = false,
     ): Int {
         val mentor = habit.mentor
         val perks = db.readPerks(epochDay)
-        val points = PowerCalculator.completionPoints(habit.difficulty, gravity, mentor, perks)
+        val full = PowerCalculator.completionPoints(habit.difficulty, gravity, mentor, perks)
+        val points = if (minimum) MinimumVersion.points(full) else full
         val levelBefore = bondDao.getBondXp().toLevels().getValue(mentor)
         val rowId = completionDao.insert(
             CompletionEntity(
@@ -382,11 +385,19 @@ class HabitRepository(
                 completedAtMillis = nowMillis(),
                 mentor = mentor,
                 bondXp = GameConfig.BOND_XP_PER_CHECK_OFF,
+                minimum = minimum,
             ),
         )
         if (rowId == -1L) return 0
         db.zeniDao().insert(
-            ZeniEntryEntity(0, epochDay, ZeniRules.habit(habit.difficulty), ZeniRules.HABIT, ZeniRules.habitNote(habit.id), nowMillis()),
+            ZeniEntryEntity(
+                0,
+                epochDay,
+                ZeniRules.habit(habit.difficulty).let { if (minimum) MinimumVersion.zeni(it) else it },
+                ZeniRules.HABIT,
+                ZeniRules.habitNote(habit.id),
+                nowMillis(),
+            ),
         )
         val levelAfter = bondDao.getBondXp().toLevels().getValue(mentor)
         if (levelAfter > levelBefore) events += GameEvent.BondLevelUp(mentor, levelAfter)
@@ -408,7 +419,7 @@ class HabitRepository(
                 .groupBy({ it.epochDay }, { it.habitId })
                 .mapValues { it.value.toSet() }
             val plans = StreakRules.planDays(
-                habits.map { it.toScheduled() },
+                habits.countingForStreak().map { it.toScheduled() },
                 completedByDay,
                 firstDay,
                 lastDay,
@@ -463,7 +474,7 @@ class HabitRepository(
     private suspend fun isPerfect(day: Long): Boolean {
         val excused = bondDao.getExcusesBetween(day, day).map { it.habitId }.toSet()
         val week = completedByDay(Weeks.startOf(day), day)
-        val scheduled = StreakRules.countedOn(habitDao.getActive().map { it.toScheduled() }, day, week)
+        val scheduled = StreakRules.countedOn(habitDao.getActive().countingForStreak().map { it.toScheduled() }, day, week)
             .filterNot { it in excused }
         return StreakRules.isPerfect(scheduled, week[day].orEmpty())
     }
@@ -501,6 +512,12 @@ class HabitRepository(
 }
 
 internal fun HabitEntity.toScheduled() = ScheduledHabit(id, scheduleDays, createdAtEpochDay, weeklyTarget)
+
+/**
+ * The habits that count towards the streak and a perfect day: the core ones,
+ * once any habit is marked core; until then, all of them.
+ */
+fun List<HabitEntity>.countingForStreak(): List<HabitEntity> = if (any { it.isCore }) filter { it.isCore } else this
 
 /** The mentor who trains this habit: Vegeta for the hardest one, otherwise its category's mentor. */
 val HabitEntity.mentor: Mentor get() = mentorFor(category, isHardest)

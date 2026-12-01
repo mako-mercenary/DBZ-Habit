@@ -310,6 +310,12 @@ fun HomeScreen(
                     scope.launch { sheetState.hide() }
                         .invokeOnCompletion { choosingGravityFor = null }
                 },
+                onMinimum = {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    viewModel.complete(habit, Gravity.NORMAL, minimum = true)
+                    scope.launch { sheetState.hide() }
+                        .invokeOnCompletion { choosingGravityFor = null }
+                },
             )
         }
     }
@@ -709,6 +715,7 @@ private fun TodayHabitRow(entry: TodayHabit, perks: Perks, onClick: () -> Unit, 
                 val streak = if (entry.streak > 0) " · ${entry.streak}-day streak" else ""
                 Text(
                     text = when {
+                        done != null && done.minimum -> "Minimum version · +${done.points}$streak"
                         done != null -> "${done.gravity.label} · +${done.points}$streak"
                         entry.excused -> "Day off today · streak safe"
                         else -> {
@@ -733,6 +740,11 @@ private fun TodayHabitRow(entry: TodayHabit, perks: Perks, onClick: () -> Unit, 
                             else -> SaiyanColors.TextDim
                         },
                     )
+                }
+                when {
+                    habit.isCore -> Text("Core", style = MaterialTheme.typography.labelMedium, color = SaiyanColors.Gold)
+                    !entry.countsToday && entry.weekTarget == null && !entry.excused ->
+                        Text("Bonus: doesn't affect the streak", style = MaterialTheme.typography.labelMedium, color = SaiyanColors.TextDim)
                 }
                 if (habit.isCounted && done == null) {
                     Text(
@@ -828,7 +840,7 @@ private fun CheckMark(checked: Boolean, description: String) {
 }
 
 @Composable
-private fun GravityChooser(habit: HabitEntity, perks: Perks, onChoose: (Gravity) -> Unit) {
+private fun GravityChooser(habit: HabitEntity, perks: Perks, onChoose: (Gravity) -> Unit, onMinimum: () -> Unit = {}) {
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier
@@ -874,6 +886,30 @@ private fun GravityChooser(habit: HabitEntity, perks: Perks, onChoose: (Gravity)
                     }
                     OutlinedText(
                         "+${PowerCalculator.completionPoints(habit.difficulty, gravity, habit.mentor, perks)}",
+                        MaterialTheme.typography.headlineMedium,
+                        fill = GoldLettering,
+                        outlineWidth = 4.dp,
+                    )
+                }
+            }
+        }
+        // A bad day: the minimum version still counts, for fewer points.
+        if (habit.minimumVersion.isNotBlank()) {
+            DbzPanel(onClick = onMinimum, style = PanelStyle.Dim, modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Minimum version", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "\u201C${habit.minimumVersion}\u201D. Still counts for the streak on a bad day.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.85f),
+                        )
+                    }
+                    OutlinedText(
+                        "+${com.saiyanhabits.domain.MinimumVersion.points(PowerCalculator.completionPoints(habit.difficulty, Gravity.NORMAL, habit.mentor, perks))}",
                         MaterialTheme.typography.headlineMedium,
                         fill = GoldLettering,
                         outlineWidth = 4.dp,

@@ -91,11 +91,18 @@ class TournamentRepository(
     }
 
     /** You won the round: pay it, move the bracket on, and crown you if it was the final. */
-    suspend fun winRound(id: Long): RoundReward? = db.withTransaction {
+    suspend fun winRound(id: Long): RoundReward? {
+        // Habits first: rounds only pay Zeni once today's habits are done (cards are still won).
+        val paid = cards.todayComplete()
+        return winRoundPaying(id, paid)
+    }
+
+    private suspend fun winRoundPaying(id: Long, paid: Boolean): RoundReward? = db.withTransaction {
         val entity = dao.active()?.takeIf { it.id == id } ?: return@withTransaction null
         val book = cards.book()
         val run = TournamentRules.advance(entity.toRun(), book, random)
-        val (zeniWon, cardWon) = TournamentRules.roundPays(random)
+        val (rolled, cardWon) = TournamentRules.roundPays(random)
+        val zeniWon = rolled?.takeIf { paid }
         val card = if (cardWon) CardCollecting.openPack(book, random).first() else null
         zeniWon?.let { zeni.add(it, SOURCE, "Round ${run.round}") }
         card?.let { cards.give(listOf(it)) }
@@ -104,11 +111,13 @@ class TournamentRepository(
         if (run.status == TournamentRun.Status.WON) {
             pack = ShopRules.standardPack(book, random)
             cards.give(pack)
-            champion = GameConfig.TOURNAMENT_CHAMPION_ZENI
-            zeni.add(champion, SOURCE, "Champion")
+            if (paid) {
+                champion = GameConfig.TOURNAMENT_CHAMPION_ZENI
+                zeni.add(champion, SOURCE, "Champion")
+            }
         }
         dao.update(entity.copy(winners = TournamentRules.encodeWinners(run.winners), status = run.status.name))
-        RoundReward(zeniWon ?: 0, card, pack, champion)
+        RoundReward(zeniWon ?: 0, card, pack, champion, unpaid = !paid && (rolled != null || run.status == TournamentRun.Status.WON))
     }
 
     /** You lost the round: you're out. */

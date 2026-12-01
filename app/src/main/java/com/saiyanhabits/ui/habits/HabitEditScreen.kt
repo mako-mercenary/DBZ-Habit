@@ -121,6 +121,8 @@ fun HabitEditScreen(
         mutableIntStateOf(initial?.dailyTarget?.takeIf { it > 1 } ?: GameConfig.DEFAULT_DAILY_TARGET)
     }
     var unit by rememberSaveable { mutableStateOf(initial?.unit.orEmpty()) }
+    var core by rememberSaveable { mutableStateOf(initial?.isCore ?: false) }
+    var minimumVersion by rememberSaveable { mutableStateOf(initial?.minimumVersion.orEmpty()) }
     var reminderMinutes by rememberSaveable { mutableStateOf(initial?.reminderMinutes) }
     var pickingTime by rememberSaveable { mutableStateOf(false) }
 
@@ -190,6 +192,8 @@ fun HabitEditScreen(
                             weeklyTarget = if (weekly) weeklyTarget else null,
                             dailyTarget = if (counted) dailyTarget else 1,
                             unit = if (counted) unit.trim() else "",
+                            isCore = core,
+                            minimumVersion = minimumVersion.trim(),
                         ),
                     )
                 },
@@ -378,6 +382,41 @@ fun HabitEditScreen(
                     )
                 }
             }
+
+            DbzPanel(style = PanelStyle.Blue, modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .toggleable(value = core, role = Role.Switch, onValueChange = { core = it })
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Core habit", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Once any habit is core, only core habits count for the streak and a perfect day. The rest are bonus.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = SaiyanColors.TextDim,
+                        )
+                    }
+                    Switch(checked = core, onCheckedChange = null, modifier = Modifier.padding(start = 12.dp))
+                }
+            }
+
+            SectionLabel("Minimum version (optional)")
+            OutlinedTextField(
+                value = minimumVersion,
+                onValueChange = { minimumVersion = it.take(MAX_NAME_LENGTH) },
+                placeholder = { Text("e.g. put on gym clothes, one set") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(
+                "The small version you can still do on a bad day. It keeps the streak alive, for half the points and Zeni.",
+                style = MaterialTheme.typography.bodySmall,
+                color = SaiyanColors.TextDim,
+            )
 
             ReminderRow(
                 weekly = weekly,

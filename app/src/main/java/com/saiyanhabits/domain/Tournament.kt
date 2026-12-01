@@ -36,7 +36,16 @@ data class TournamentRun(
 }
 
 /** What winning a round paid. */
-data class RoundReward(val zeni: Int, val card: CardDef?, val pack: List<CardDef> = emptyList(), val championZeni: Int = 0)
+data class RoundReward(
+    val zeni: Int,
+    val card: CardDef?,
+    val pack: List<CardDef> = emptyList(),
+    val championZeni: Int = 0,
+    /** Zeni was due but held back: today's habits aren't done yet. */
+    val unpaid: Boolean = false,
+) {
+    val champion: Boolean get() = pack.isNotEmpty()
+}
 
 /** Tournament rules. No app state, so they can be tested. */
 object TournamentRules {

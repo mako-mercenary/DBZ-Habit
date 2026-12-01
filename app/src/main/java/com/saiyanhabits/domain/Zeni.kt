@@ -20,3 +20,9 @@ object ZeniRules {
     /** The ledger note that ties a habit's Zeni to the habit, so an undo can take it back. */
     fun habitNote(habitId: Long): String = "habit:$habitId"
 }
+
+/** A habit's minimum version: still counts for the streak, for a share of the points and Zeni. */
+object MinimumVersion {
+    fun points(full: Int): Int = (full * com.saiyanhabits.GameConfig.MINIMUM_VERSION_SHARE).toInt().coerceAtLeast(1)
+    fun zeni(full: Int): Int = (full * com.saiyanhabits.GameConfig.MINIMUM_VERSION_SHARE).toInt().coerceAtLeast(1)
+}

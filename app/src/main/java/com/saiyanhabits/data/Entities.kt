@@ -38,6 +38,13 @@ data class HabitEntity(
     @ColumnInfo(defaultValue = "1") val dailyTarget: Int = 1,
     /** What [dailyTarget] counts, e.g. "glasses". Blank for an ordinary habit. */
     @ColumnInfo(defaultValue = "") val unit: String = "",
+    /**
+     * A core habit: once any habit is core, only core habits count towards the
+     * streak and a perfect day; the rest are bonus.
+     */
+    @ColumnInfo(defaultValue = "0") val isCore: Boolean = false,
+    /** The small version that still counts on a bad day ("put on gym clothes, one set"). Blank for none. */
+    @ColumnInfo(defaultValue = "") val minimumVersion: String = "",
 ) {
     val isWeekly: Boolean get() = weeklyTarget != null
     val isCounted: Boolean get() = dailyTarget > 1
@@ -324,6 +331,8 @@ data class CompletionEntity(
     val mentor: Mentor? = null,
     /** Bond XP this check-off gave [mentor]. A mentor's bond XP is the sum of these. */
     @ColumnInfo(defaultValue = "0") val bondXp: Int = 0,
+    /** True when only the habit's minimum version was done: it counts, for fewer points. */
+    @ColumnInfo(defaultValue = "0") val minimum: Boolean = false,
 )
 
 /**

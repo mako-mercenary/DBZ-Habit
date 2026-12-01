@@ -338,6 +338,9 @@ object GameConfig {
     /** Zeni for checking off a habit, per point of its difficulty (so 10 / 20 / 30). */
     const val ZENI_PER_HABIT_DIFFICULTY = 10
 
+    /** A habit's minimum version earns this share of the points and Zeni (it still counts for the streak). */
+    const val MINIMUM_VERSION_SHARE = 0.5
+
     /** Extra Zeni once a day when every habit that counts today is done. */
     const val ZENI_PERFECT_DAY = 50
 

@@ -374,6 +374,20 @@ without replacing check-offs.
 The mentors' lines during their games are in the dialogue files under `game`,
 `game_done` and `game_lost`.
 
+## Core habits and minimum versions
+
+- **Core habits.** In a habit's editor, switch on "Core habit". Once any
+  habit is core, only core habits count towards the streak, a perfect day,
+  the daily card pack and the evening nudge; the others are marked "Bonus"
+  and still earn points and Zeni. With no core habits, everything counts, as
+  before.
+- **Minimum version.** Give a habit a small version for bad days ("put on gym
+  clothes, one set"). When checking off, pick "Minimum version": it counts
+  for the streak, for half the points and Zeni.
+- **Habits first.** Card battle and tournament wins only pay Zeni once
+  today's habits (the core ones, if set) are done. You can still play and win
+  cards before that.
+
 ## Zeni
 
 Zeni is the shop's money, kept as a ledger in the database. Checking off a

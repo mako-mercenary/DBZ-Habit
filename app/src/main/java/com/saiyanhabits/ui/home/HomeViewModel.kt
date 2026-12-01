@@ -24,6 +24,7 @@ import com.saiyanhabits.domain.Weeks
 import com.saiyanhabits.domain.StreakRules
 import com.saiyanhabits.domain.WeekSchedule
 import com.saiyanhabits.domain.WeeklyGoals
+import com.saiyanhabits.data.countingForStreak
 import com.saiyanhabits.data.toScheduled
 import com.saiyanhabits.reminders.ReminderScheduler
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -155,7 +156,7 @@ class HomeViewModel(
                 val day = date.toEpochDay()
                 val byHabit = weekCompletions.filter { it.epochDay == day }.associateBy { it.habitId }
                 val week = weekCompletions.groupBy({ it.epochDay }, { it.habitId }).mapValues { it.value.toSet() }
-                val countsToday = StreakRules.countedOn(habits.map { it.toScheduled() }, day, week).toSet()
+                val countsToday = StreakRules.countedOn(habits.countingForStreak().map { it.toScheduled() }, day, week).toSet()
                 val todays = habits
                     .filter { if (it.isWeekly) it.createdAtEpochDay <= day else WeekSchedule.isScheduled(it.scheduleDays, date) }
                     .map { habit ->
@@ -247,10 +248,10 @@ class HomeViewModel(
         viewModelScope.launch { repository.syncDays() }
     }
 
-    fun complete(habit: HabitEntity, gravity: Gravity) {
+    fun complete(habit: HabitEntity, gravity: Gravity, minimum: Boolean = false) {
         val date = today.value
         viewModelScope.launch {
-            val points = repository.complete(habit, date, gravity)
+            val points = repository.complete(habit, date, gravity, minimum)
             if (points > 0) {
                 _gains.emit(points)
                 reminders.onHabitCompleted(habit.id)
