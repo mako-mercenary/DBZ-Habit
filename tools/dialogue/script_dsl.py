@@ -49,7 +49,7 @@ def K(stat, *branches):
 
 
 def call(cid, kind, title, *lines):
-    assert kind in ("wisdom", "about", "subject", "checkin", "gossip"), kind
+    assert kind in ("wisdom", "about", "subject", "checkin", "gossip", "parenting"), kind
     return {"id": cid, "kind": kind, "title": title, "lines": list(lines)}
 
 

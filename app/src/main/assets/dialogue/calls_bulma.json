@@ -7,6 +7,500 @@
  ],
  "calls": [
   {
+   "id": "bulma_p_tantrums",
+   "kind": "parenting",
+   "title": "Tantrums",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "Trunks used to throw tantrums that could level a city block. How's your three-year-old's weather today?"
+    },
+    {
+     "choice": [
+      {
+       "text": "Stormy.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Ha. Thought so. Three is peak storm season."
+        }
+       ]
+      },
+      {
+       "text": "Calm, for once.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Enjoy it! And write down what went right, so you can do it again."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Here's the thing I learned: a tantrum isn't a strategy, it's an overload. His brain's emotion engine is running way ahead of the brakes."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "So in the moment, less talking. Stay close, stay calm, keep him safe. Name it simply: 'You're really cross. I'm here.'"
+    },
+    {
+     "speaker": "YOU",
+     "text": "And the lecture comes later?"
+    },
+    {
+     "speaker": "BULMA",
+     "text": "The lecture never comes, ideally! A short chat once he's calm. 'You were angry about the cup. Next time you can stomp your feet and say I'm cross.'"
+    },
+    {
+     "speaker": "BULMA",
+     "text": "I'm an engineer, not a paediatrician, so if the tantrums ever seem extreme or you're worried, ask your doctor or health visitor."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_bedtime",
+   "kind": "parenting",
+   "title": "Bedtime routine",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "Bedtime question. What's your routine with the boys right now?"
+    },
+    {
+     "choice": [
+      {
+       "text": "Chaos, mostly.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Okay, chaos is a starting point. We can engineer this."
+        }
+       ]
+      },
+      {
+       "text": "We've got one.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Nice! Then this is a tune-up, not a rebuild."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Little brains love a sequence they can predict. Same steps, same order, every night: bath, pyjamas, teeth, book, song, lights out."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Start it at the same time, and dim the lights and screens for the last half hour. It's like a countdown on a launch pad."
+    },
+    {
+     "speaker": "YOU",
+     "text": "Same order every night. Got it."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Boring for you, magic for them. And if sleep is still a real struggle after a few weeks, the doctor or health visitor is the person to ask. I just build robots."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_screens",
+   "kind": "parenting",
+   "title": "Screens",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "Confession: I invented about half the screens in West City, and I'm going to tell you to use them less with the boys. Ironic, I know."
+    },
+    {
+     "choice": [
+      {
+       "text": "How much is too much?",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Good question. Here's the rough guide most experts give."
+        }
+       ]
+      },
+      {
+       "text": "They love the tablet.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Of course they do. It's shiny and it never says no."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "For under-twos, the advice is pretty much no screens except video calls with family. From two to five, about an hour a day at most, ideally something good that you watch with them."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "The trick isn't banning it. It's making the other stuff easy: a box of blocks within reach does more than any rule."
+    },
+    {
+     "speaker": "YOU",
+     "text": "Replace, don't just remove."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Exactly. Engineering, not willpower. And check with your own doctor for advice that fits your boys. They know them, I don't."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_talking",
+   "kind": "parenting",
+   "title": "First words",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "How's the little one's talking coming along?"
+    },
+    {
+     "choice": [
+      {
+       "text": "A few words.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "A few words at this age is great. Every one is a big deal."
+        }
+       ]
+      },
+      {
+       "text": "Mostly pointing.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Pointing is talking too! It's the step before words."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Want the best language booster ever invented? It's not an app. It's you, narrating your day. 'Daddy's pouring milk. Cold milk! In the blue cup.'"
+    },
+    {
+     "speaker": "BULMA",
+     "text": "And when he points or babbles, answer him like it's a real conversation. Then wait. Give him a turn."
+    },
+    {
+     "speaker": "YOU",
+     "text": "Talk a lot, then pause."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Talk, pause, listen. Every child goes at their own pace, but if you're ever worried about his speech, your doctor or health visitor can check it. Better to ask early than wonder."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_jealous",
+   "kind": "parenting",
+   "title": "Big brother",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "How's your three-year-old doing with his little brother these days?"
+    },
+    {
+     "choice": [
+      {
+       "text": "Some jealousy.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Totally normal. He used to have you all to himself."
+        }
+       ]
+      },
+      {
+       "text": "They're best mates.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Love that. Bank those moments in the kid journal!"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Try giving the big one a job. 'Can you choose his pyjamas?' 'Can you show him how the car goes?' Helpers feel important, not replaced."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "And ten minutes a day of just him and you, doing whatever he picks. Call it his special time. He'll count on it."
+    },
+    {
+     "speaker": "YOU",
+     "text": "A job and some one-on-one time."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "That's the design. And if the jealousy ever turns into something that worries you, talk to your doctor. I'm a genius, but I'm not that kind of genius."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_eating",
+   "kind": "parenting",
+   "title": "Picky eating",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "Food report! Is anyone at your table refusing everything except plain pasta?"
+    },
+    {
+     "choice": [
+      {
+       "text": "Yes. Every night.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Welcome to the club. Membership: every parent ever."
+        }
+       ]
+      },
+      {
+       "text": "They eat okay.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Lucky you. Don't tell the other parents, they'll get jealous."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Here's what tends to work: you decide what's on the plate and when; they decide whether and how much. Put one food they like next to the new one."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "It can take ten, fifteen tries before a kid accepts a new food. So no pressure, no bribes, just keep offering."
+    },
+    {
+     "speaker": "YOU",
+     "text": "Patience and repetition."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Like every experiment I've ever run. But if you're worried about weight, growth or allergies, that's one for the doctor, not for me."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_play",
+   "kind": "parenting",
+   "title": "Let them lead",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "Quick tip from the lab: what's the best toy you can give a three-year-old?"
+    },
+    {
+     "choice": [
+      {
+       "text": "Something expensive?",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Nope! I've built expensive toys. They played with the box."
+        }
+       ]
+      },
+      {
+       "text": "Lego?",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Close, but no."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "It's ten minutes of you, on the floor, following his lead. He's the boss of the game; you're the assistant."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Describe what he's doing, copy him, ask what happens next. Don't fix his tower, don't teach, just play."
+    },
+    {
+     "speaker": "YOU",
+     "text": "I'm the lab assistant for once."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Exactly. It's great for his confidence and your bond. And as always, I'm not a paediatrician: your doctor's the expert on how your boys are developing."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_tired",
+   "kind": "parenting",
+   "title": "Tired dad",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "Real question, and be honest. How are you doing? Not the boys, you."
+    },
+    {
+     "choice": [
+      {
+       "text": "Tired.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Yeah. Two little ones will do that."
+        }
+       ]
+      },
+      {
+       "text": "I'm fine.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Hmm. 'Fine' is engineer-speak for 'running on fumes'."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "You can't run a lab on an empty power cell. Sleep when you can, eat real food, and take a break when someone offers to help."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Lower the bar on the house. Toys on the floor mean kids live here. That's all."
+    },
+    {
+     "speaker": "YOU",
+     "text": "Look after myself to look after them."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "That's the maintenance schedule. And if the tiredness ever feels heavier than tired, like low for weeks, please talk to your doctor. That's important."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_potty",
+   "kind": "parenting",
+   "title": "Potty training",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "Has potty training come up yet with your three-year-old?"
+    },
+    {
+     "choice": [
+      {
+       "text": "We're in the middle of it.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Brave. Very brave. Keep a towel handy."
+        }
+       ]
+      },
+      {
+       "text": "Not yet.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "No rush. Readiness beats the calendar."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Signs he's ready: he tells you when he's wet or going, stays dry for a couple of hours, and can pull his trousers up and down."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Then keep it relaxed. Lots of praise, no fuss about accidents, and pick a calm week, not the week you move house."
+    },
+    {
+     "speaker": "YOU",
+     "text": "Ready signs first, then low pressure."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "That's it. Every kid's timing is different. If you've got questions about his development, your doctor or health visitor is the right person."
+    }
+   ]
+  },
+  {
+   "id": "bulma_p_safety",
+   "kind": "parenting",
+   "title": "Lab safety",
+   "lines": [
+    {
+     "speaker": "BULMA",
+     "text": "Lab safety briefing! With a one-year-old in the house, the floor is his laboratory."
+    },
+    {
+     "choice": [
+      {
+       "text": "He puts everything in his mouth.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Of course. That's how babies run their experiments."
+        }
+       ]
+      },
+      {
+       "text": "We've baby-proofed.",
+       "then": [
+        {
+         "speaker": "BULMA",
+         "text": "Good. Let's double-check the big ones."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "speaker": "BULMA",
+     "text": "My rule: if something fits through a toilet-roll tube, it's too small for him. That covers coins, button batteries, marbles, bits of his brother's toys."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Button batteries especially: keep them locked away. And stairs gated, cupboards latched, cords out of reach."
+    },
+    {
+     "speaker": "YOU",
+     "text": "Toilet-roll tube test. Got it."
+    },
+    {
+     "speaker": "BULMA",
+     "text": "Use it everywhere. And for first aid or anything you're unsure about, your doctor or health visitor knows best. If he ever swallows something he shouldn't, get medical help straight away."
+    }
+   ]
+  },
+  {
    "id": "bulma_w_systems",
    "kind": "wisdom",
    "title": "Systems beat willpower",

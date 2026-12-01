@@ -298,3 +298,13 @@ val MIGRATION_13_14 = object : Migration(13, 14) {
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_todo_step_todoId` ON `todo_step` (`todoId`)")
     }
 }
+
+val MIGRATION_14_15 = object : Migration(14, 15) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `kid_moment` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `epochDay` INTEGER NOT NULL, " +
+                "`kid` TEXT NOT NULL, `text` TEXT NOT NULL, `photo` TEXT NOT NULL, `createdAtMillis` INTEGER NOT NULL)",
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_kid_moment_epochDay` ON `kid_moment` (`epochDay`)")
+    }
+}

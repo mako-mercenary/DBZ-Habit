@@ -134,6 +134,7 @@ fun MentorScreen(
     onCall: () -> Unit,
     onCallLog: () -> Unit,
     onBack: () -> Unit,
+    onKids: () -> Unit = {},
 ) {
     val bond = state.bond(mentor)
     var confirming by rememberSaveable { mutableStateOf<Technique?>(null) }
@@ -164,6 +165,9 @@ fun MentorScreen(
             color = SaiyanColors.TextDim,
         )
 
+        if (mentor == Mentor.BULMA) {
+            DbzPrimaryButton(onClick = onKids, modifier = Modifier.fillMaxWidth()) { Text("Kids & projects") }
+        }
         com.saiyanhabits.domain.MiniGame.onPage(mentor)?.let { game ->
             DbzPrimaryButton(onClick = onTrain, modifier = Modifier.fillMaxWidth()) {
                 Text(if (game == com.saiyanhabits.domain.MiniGame.MEDITATION) "Meditate" else "Train: ${game.title}")

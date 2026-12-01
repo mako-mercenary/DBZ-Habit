@@ -386,6 +386,35 @@ card marked x2 or more): common 40, rare 100, epic 300, legendary 1,000,
 signature 500, bond 1,500. You always keep one of each, and never go below the
 five cards a hand needs. The amounts are in `GameConfig.kt`.
 
+## Kids & projects with Bulma
+
+Bulma is the projects, creativity and kids expert. Her corner opens from the
+"Play ideas" card on the home screen, or "Kids & projects" on her page.
+
+- **Your boys:** names and birth months (tap Edit), so every idea matches
+  their ages as they grow. Until set: a 1-year-old and a 3-year-old.
+- **Today:** one play idea per child, the same all day, with time needed,
+  mess level, indoors or out, and "Another idea". Ideas for under-3s never
+  need small parts (anything that fits through a toilet-roll tube is too
+  small), there are no balloons, and water play always says to supervise.
+- **Rainy day:** pick the energy (burn it off or calm it down), the time you
+  have and who's playing; Bulma picks an indoor idea.
+- **Projects:** a board of family projects (cardboard rocket, backyard
+  obstacle course, growth chart, photo book and more), each broken into
+  steps. Starting one adds it to the to-do list, tagged to Bulma.
+- **Moments:** a kid moments journal with a daily prompt from Bulma, which
+  child it's about, and an optional photo (kept on the phone, not in the
+  export).
+- **Dad wins:** everyday habits with the boys ("15 minutes of floor play",
+  "Read a bedtime story" and others), added as Bulma habits with one tap.
+- **Parenting calls:** ten of Bulma's daily calls are about the kids
+  (tantrums, bedtime, screens, first words, big-brother jealousy, picky
+  eating, play, tiredness, potty training, safety), each reminding you she
+  isn't a substitute for your doctor or health visitor.
+
+The ideas, projects, prompts and dad wins are built from
+`tools/kids/build_kids.py` into `app/src/main/assets/dialogue/bulma_kids.json`.
+
 ## To-do list
 
 One-off jobs, from the To-do card on the home screen. Each can have a due

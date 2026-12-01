@@ -10,6 +10,9 @@ enum class CallKind(val key: String, val label: String) {
     SUBJECT("subject", "Fun fact"),
     CHECK_IN("checkin", "Check-in"),
     GOSSIP("gossip", "Gossip"),
+
+    /** Bulma's tips about the kids. */
+    PARENTING("parenting", "Parenting"),
 }
 
 /** One call a mentor can make. */

@@ -138,14 +138,23 @@ class CallsTest {
     }
 
     @Test
-    fun `every mentor has 30 well-formed calls`() {
+    fun `every mentor has 30 well-formed calls, Bulma 40`() {
         for (mentor in Mentor.entries) {
             val file = File("src/main/assets/dialogue/calls_${mentor.name.lowercase()}.json")
             val book = CallParser.parse(file.readText())
             assertEquals(mentor, book.mentor)
-            assertEquals("${mentor.name} call count", 30, book.calls.size)
+            // Bulma has ten parenting calls on top of the usual thirty.
+            val parenting = if (mentor == Mentor.BULMA) 10 else 0
+            assertEquals("${mentor.name} call count", 30 + parenting, book.calls.size)
             assertTrue(book.ring.isNotEmpty())
-            for (kind in CallKind.entries) assertTrue("${mentor.name} has no ${kind.key} calls", book.calls.any { it.kind == kind })
+            for (kind in CallKind.entries) {
+                if (kind == CallKind.PARENTING && mentor != Mentor.BULMA) continue
+                assertTrue("${mentor.name} has no ${kind.key} calls", book.calls.any { it.kind == kind })
+            }
+            for (call in book.calls.filter { it.kind == CallKind.PARENTING }) {
+                val text = ScriptRunner.allLines(call.script).joinToString(" ") { it.text }.lowercase()
+                assertTrue("${call.id} should point to the doctor", "doctor" in text || "paediatrician" in text)
+            }
             for (call in book.calls) {
                 val unknown = ScriptRunner.statsUsed(call.script) - knownStats
                 assertTrue("${call.id} uses unknown stats $unknown", unknown.isEmpty())

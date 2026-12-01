@@ -1,0 +1,738 @@
+{
+ "ideas": [
+  {
+   "id": "cup_tower",
+   "title": "Cup tower",
+   "how": "Stack plastic cups into a tower and let him knock it down. Then build it again. And again. He'll want about forty goes.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "treasure_basket",
+   "title": "Treasure basket",
+   "how": "Fill a basket with safe things from around the house: a wooden spoon, a whisk, a soft scarf, a big lid, a clean sponge. Let him pull them out and explore. Rule of thumb: if it fits through a toilet-roll tube, it's too small.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 15,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "cushion_mountain",
+   "title": "Cushion mountain",
+   "how": "Pile the sofa cushions on the floor and let him climb, crawl and tumble over them. Stay close and spot him.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 15,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "box_tunnel",
+   "title": "Box tunnel",
+   "how": "Open both ends of a big cardboard box to make a tunnel. Peek through the other end and call his name so he crawls to you.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 15,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "action_songs",
+   "title": "Songs with actions",
+   "how": "Wheels on the Bus, Head Shoulders Knees and Toes, Row Row Row Your Boat with him on your lap. Do the actions big and silly.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 10,
+   "mess": 0,
+   "place": "either",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "scarf_peekaboo",
+   "title": "Scarf peekaboo",
+   "how": "Hide your face, then a teddy, under a scarf and let him pull it off. Then hide a big toy under a blanket for him to find.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "posting_box",
+   "title": "Posting box",
+   "how": "Cut a slot in a shoebox lid and let him post big plastic lids through it. Open the box, tip them out, start again.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "bath_pouring",
+   "title": "Bath-time pouring",
+   "how": "Cups, a sieve and a small watering can in the bath. Pour, fill, splash. Stay right beside him the whole time: never leave him in water, not even for a second.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 15,
+   "mess": 1,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "pan_band",
+   "title": "Pots and pans band",
+   "how": "Wooden spoons and a few pans on the kitchen floor. Bang out a beat, then copy his. Loud, but he'll love it.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "basket_push",
+   "title": "Laundry basket ride",
+   "how": "Put his teddies in a laundry basket and let him push it around the room. Or put him in it and give him a gentle slow ride.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "lap_books",
+   "title": "Lap book time",
+   "how": "Sit him on your lap with a board book. Point at the pictures and name them; let him turn the pages, even backwards.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "ball_roll",
+   "title": "Ball rolling",
+   "how": "Sit facing each other, legs apart, and roll a big soft ball back and forth. Cheer every catch.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "either",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "texture_walk",
+   "title": "Texture walk",
+   "how": "Hold his hands and walk barefoot over grass, a towel, a doormat, a cushion. Say the words: soft, scratchy, cold, tickly.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 10,
+   "mess": 0,
+   "place": "either",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "sticky_wall",
+   "title": "Sticky wall",
+   "how": "Tape a sheet of sticky-back plastic to the wall at his height, sticky side out, and let him stick on big paper shapes and fabric scraps.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 15,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "mirror_faces",
+   "title": "Mirror faces",
+   "how": "Sit together in front of a mirror and pull faces: happy, sad, surprised, grumpy. Name each one.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 5,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "sock_helper",
+   "title": "Sock helper",
+   "how": "Give him a pile of clean socks and a basket. He puts them in, you say thank you, he tips them out. Helping!",
+   "minMonths": 18,
+   "maxMonths": 36,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "chunky_blocks",
+   "title": "Chunky blocks",
+   "how": "Big blocks on the floor. Build a little tower, let him add one, knock it down together.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "nature_basket",
+   "title": "Nature basket walk",
+   "how": "A slow walk outside with a basket. You hold it; he finds leaves, big pine cones, sticks. Look and touch together, and watch for anything heading to his mouth.",
+   "minMonths": 12,
+   "maxMonths": 30,
+   "minutes": 20,
+   "mess": 1,
+   "place": "outdoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "pretend_cafe",
+   "title": "Pretend café",
+   "how": "He runs a café. Play food, a notepad for orders, paper money. Be a fussy customer. Keep small play pieces away from the little one.",
+   "minMonths": 36,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": true
+  },
+  {
+   "id": "colour_hunt",
+   "title": "Colour hunt",
+   "how": "Pick a colour and race to find five things that colour around the house. Then he picks the next colour.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "sort_and_count",
+   "title": "Sort and count",
+   "how": "Tip out toy cars or blocks and sort them by colour. Count each pile. Which pile is biggest?",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 15,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "help_cook",
+   "title": "Help me cook",
+   "how": "Real kitchen jobs: washing vegetables, tearing lettuce, stirring, mashing a banana, cracking an egg into a bowl. You do the knives and the hob.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 1,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "big_box_build",
+   "title": "Big box build",
+   "how": "A big cardboard box becomes a car, a house or a rocket. Crayons, stickers, a paper-plate steering wheel. He's the designer, you're the builder.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 30,
+   "mess": 1,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "obstacle_course",
+   "title": "Living-room obstacle course",
+   "how": "Crawl under the table, walk along a line of tape, jump onto a cushion, throw a sock into a basket. Time him. Then he sets one for you.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "sponge_painting",
+   "title": "Sponge painting",
+   "how": "Washable paint, sponges cut into shapes, big paper on the floor or outside. Stamp, smear, mix colours.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 2,
+   "place": "either",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "play_dough",
+   "title": "Play dough",
+   "how": "Shop-bought play dough: roll snakes, make pizzas, use cookie cutters. Keep it well away from the 1-year-old.",
+   "minMonths": 36,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 1,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": true
+  },
+  {
+   "id": "story_together",
+   "title": "Story ping-pong",
+   "how": "You start a story with one sentence, he adds the next. A dinosaur who goes to the shop? Sure.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "either",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "animal_moves",
+   "title": "Animal moves",
+   "how": "Walk like a bear, hop like a frog, slither like a snake, stomp like an elephant. Then he calls the animals.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "either",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "sticker_picture",
+   "title": "Sticker pictures",
+   "how": "A sheet of stickers and paper: make a scene, a face, a road. Peel-off backs go straight in the bin, away from the little one.",
+   "minMonths": 36,
+   "maxMonths": 60,
+   "minutes": 15,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": true
+  },
+  {
+   "id": "tape_roads",
+   "title": "Tape roads",
+   "how": "Masking-tape roads across the floor: junctions, a car park, a car wash. Drive the toy cars around. Peels off after.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "sink_float",
+   "title": "Sink or float",
+   "how": "A bowl of water and a few things to test: a spoon, a cork, a toy, a leaf. Guess first, then drop it in. Stay with him.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 15,
+   "mess": 1,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "scavenger_hunt",
+   "title": "Scavenger hunt",
+   "how": "Outside: find a stick, a yellow thing, a feather, something smooth, something rough, a big leaf.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 1,
+   "place": "outdoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "chalk",
+   "title": "Chalk and hopscotch",
+   "how": "Pavement chalk: draw a road, a giant face, a hopscotch grid. Hop it together.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 1,
+   "place": "outdoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "sock_puppets",
+   "title": "Sock puppet show",
+   "how": "Two old socks, drawn-on faces, the back of the sofa as a stage. He does the voices.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 15,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "garden_helper",
+   "title": "Garden helper",
+   "how": "Watering the plants, digging with a trowel, finding worms. Give him his own small patch.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 2,
+   "place": "outdoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "tower_challenge",
+   "title": "Tower challenge",
+   "how": "Blocks: who can build the tallest tower? Then build a bridge a car can drive under.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 15,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "freeze_dance",
+   "title": "Freeze dance",
+   "how": "Music on, dance like mad; music off, freeze like a statue. Whoever wobbles is out (he never is).",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "yoga_animals",
+   "title": "Animal yoga",
+   "how": "Cat, dog, cobra, tree, frog. Hold each for three slow breaths. Good before bed.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "ice_rescue",
+   "title": "Ice rescue",
+   "how": "Freeze a few big toys in a tub of water the night before. He rescues them with warm water, spoons and a squeezy bottle.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 30,
+   "mess": 2,
+   "place": "either",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "scooter_ride",
+   "title": "Scooter or balance bike",
+   "how": "A ride round the park on his scooter or balance bike, helmet on. Race to the next tree.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 30,
+   "mess": 0,
+   "place": "outdoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "den_reading",
+   "title": "Den and torch reading",
+   "how": "Blankets over the chairs, cushions inside, a torch. Read a book in the den.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 30,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "shape_hunt",
+   "title": "Shape hunt",
+   "how": "Find circles, squares and triangles around the house. Plates, windows, a slice of toast.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "plate_masks",
+   "title": "Paper plate masks",
+   "how": "Draw an animal face on a paper plate, cut eye holes (you do the cutting), add a string or a lolly-stick handle.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 1,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "memory_cards",
+   "title": "Memory pairs",
+   "how": "Six pairs of picture cards face down. Turn two at a time. He'll probably beat you.",
+   "minMonths": 30,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "bubble_chase",
+   "title": "Bubble chase",
+   "how": "You blow bubbles, they chase and pop them. Big ones, tiny ones, a cloud of them.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "outdoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "water_painting",
+   "title": "Water painting",
+   "how": "A bucket of water and big paintbrushes. Paint the fence, the patio, the wall. It vanishes as it dries, so it never ends.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 1,
+   "place": "outdoor",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "park_trip",
+   "title": "Park trip",
+   "how": "Swings, slide, sandpit. Push them, catch them at the bottom, sit on the bench for a snack after.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 45,
+   "mess": 1,
+   "place": "outdoor",
+   "energy": "active",
+   "smallParts": false
+  },
+  {
+   "id": "blanket_swing",
+   "title": "Teddy picnic",
+   "how": "A blanket on the floor or in the garden, teddies invited, real snacks. Pour pretend tea.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 20,
+   "mess": 1,
+   "place": "either",
+   "energy": "calm",
+   "smallParts": false
+  },
+  {
+   "id": "kitchen_disco",
+   "title": "Kitchen disco",
+   "how": "Lights down, music up, a torch as a spotlight. Dance with the little one on your hip and the big one on your feet.",
+   "minMonths": 12,
+   "maxMonths": 60,
+   "minutes": 10,
+   "mess": 0,
+   "place": "indoor",
+   "energy": "active",
+   "smallParts": false
+  }
+ ],
+ "projects": [
+  {
+   "id": "rocket",
+   "title": "Cardboard-box rocket",
+   "steps": [
+    "Find a big cardboard box (an appliance box is perfect)",
+    "Cut a door in the side (you do the cutting)",
+    "Paint or colour the outside together",
+    "Make a cone for the top from card or a smaller box",
+    "Add windows: foil, drawn, or cut out",
+    "Count down from ten and launch!"
+   ]
+  },
+  {
+   "id": "obstacle",
+   "title": "Backyard obstacle course",
+   "steps": [
+    "Plan four stations with him: crawl, jump, balance, throw",
+    "Gather the pieces: cushions, a plank or rope line, a hoop, a ball and bucket",
+    "Set it up in the garden",
+    "Do a slow test run together",
+    "Time each other",
+    "Hand out medals (paper plates and ribbon)"
+   ]
+  },
+  {
+   "id": "growth_chart",
+   "title": "Growth-chart wall",
+   "steps": [
+    "Pick the spot: a doorframe or a long board",
+    "Mark a measuring scale in centimetres",
+    "Measure both boys and mark the heights with their names and the date",
+    "Take a photo of them next to it",
+    "Set a reminder to measure again on each birthday"
+   ]
+  },
+  {
+   "id": "photo_book",
+   "title": "Family photo book",
+   "steps": [
+    "Pick about 30 favourite photos from this year",
+    "Sort them by month",
+    "Write one line for each: what was happening",
+    "Order the prints or the book",
+    "Read it together at bedtime"
+   ]
+  },
+  {
+   "id": "pot_garden",
+   "title": "Garden in a pot",
+   "steps": [
+    "Buy cress or sunflower seeds and a pot",
+    "Fill the pot with compost together",
+    "Plant the seeds",
+    "Make a watering chart with stickers",
+    "Measure the growth every week"
+   ]
+  },
+  {
+   "id": "bird_feeder",
+   "title": "Bird feeder",
+   "steps": [
+    "Wash out an empty milk carton",
+    "Cut a window in two sides (you do the cutting)",
+    "Decorate it with him (waterproof pens)",
+    "Fill it with bird seed and hang it where you can see it from a window",
+    "Keep a list of the birds that visit"
+   ]
+  },
+  {
+   "id": "car_garage",
+   "title": "Shoebox garage for toy cars",
+   "steps": [
+    "Find a shoebox and some card",
+    "Cut a garage door and a ramp",
+    "Draw parking spaces inside",
+    "Decorate it",
+    "Park every car in the house"
+   ]
+  },
+  {
+   "id": "den_kit",
+   "title": "Rainy-day den kit",
+   "steps": [
+    "Find a big box or bag",
+    "Add two old blankets and some clothes pegs",
+    "Add a torch and a few favourite books",
+    "Add a cushion or two",
+    "Keep it somewhere easy to grab on a wet day"
+   ]
+  }
+ ],
+ "momentPrompts": [
+  "What made your 3-year-old laugh today?",
+  "Any new words from the little one?",
+  "What did the boys do together today?",
+  "What question did your 3-year-old ask that you couldn't answer?",
+  "What's the little one into this week?",
+  "A funny thing one of them said, word for word.",
+  "What made you proud of them today?",
+  "What was the hardest moment today, and how did it end?",
+  "A first: anything they did for the first time?",
+  "What did your 3-year-old pretend to be today?",
+  "What's the little one's new favourite food?",
+  "A small moment you want to remember.",
+  "What did they teach you today?",
+  "How did bedtime go?",
+  "Who did they ask for today: you, mum, grandparents, a friend?"
+ ],
+ "dadWins": [
+  {
+   "name": "15 minutes of floor play",
+   "detail": "Phone away, on the floor, their game."
+  },
+  {
+   "name": "Read a bedtime story",
+   "detail": "One book each, or one they agree on."
+  },
+  {
+   "name": "Outside time with the boys",
+   "detail": "A walk, the park or the garden."
+  },
+  {
+   "name": "Phone away at dinner",
+   "detail": "Talk, listen, be silly."
+  },
+  {
+   "name": "10 minutes one-on-one with each boy",
+   "detail": "Each one gets you to himself."
+  },
+  {
+   "name": "Bath time with the boys",
+   "detail": "Splashes, songs and pyjamas."
+  },
+  {
+   "name": "Tell them one thing you're proud of",
+   "detail": "Something they did, not something they are."
+  }
+ ],
+ "intro": [
+  "Okay, two tiny test subjects, one genius dad. Here's today's plan.",
+  "I've crunched the numbers. These will keep them busy and you sane.",
+  "Engineers prototype. Parents improvise. Today we do both.",
+  "Fresh ideas, tested on absolutely no one. Kidding. Mostly.",
+  "Your lab assistants need entertaining. I've got you."
+ ]
+}

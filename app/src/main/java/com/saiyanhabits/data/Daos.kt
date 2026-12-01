@@ -579,3 +579,16 @@ interface TodoDao {
     @Query("DELETE FROM todo_step WHERE todoId NOT IN (SELECT id FROM todo)")
     suspend fun deleteOrphanSteps()
 }
+
+@Dao
+interface KidMomentDao {
+
+    @Query("SELECT * FROM kid_moment ORDER BY epochDay DESC, id DESC")
+    fun observeAll(): Flow<List<KidMomentEntity>>
+
+    @Insert
+    suspend fun insert(moment: KidMomentEntity): Long
+
+    @Query("DELETE FROM kid_moment WHERE id = :id")
+    suspend fun delete(id: Long)
+}

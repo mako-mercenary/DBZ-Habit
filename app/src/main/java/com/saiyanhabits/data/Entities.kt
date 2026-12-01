@@ -135,6 +135,19 @@ data class TodoStepEntity(
     val done: Boolean,
 )
 
+/** A moment with the kids worth remembering: a first word, a funny line, a milestone. */
+@Entity(tableName = "kid_moment", indices = [Index(value = ["epochDay"])])
+data class KidMomentEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val epochDay: Long,
+    /** Which child (their name), or "" for both. */
+    val kid: String,
+    val text: String,
+    /** A photo's file name in the app's files ("moments/..."), or "". */
+    val photo: String,
+    val createdAtMillis: Long,
+)
+
 /** How many of one card you own. */
 @Entity(tableName = "card_collection")
 data class CardOwnedEntity(

@@ -111,6 +111,7 @@ private object Routes {
     const val JOURNAL = "journal"
     const val ROUTINES = "routines"
     const val TODO = "todo"
+    const val KIDS = "kids"
     const val CARDS = "cards"
     const val SHOP = "shop"
     const val CALL_LOG = "calls"
@@ -353,6 +354,7 @@ fun SaiyanHabitsRoot() {
                         onOpenGames = { navController.navigate(Routes.GAMES) },
                         onOpenJournal = { navController.navigate(Routes.JOURNAL) },
                         onOpenTodos = { navController.navigate(Routes.TODO) },
+                        onOpenKids = { navController.navigate(Routes.KIDS) },
                         onOpenMeditation = { navController.navigate(Routes.game(com.saiyanhabits.domain.MiniGame.MEDITATION)) },
                         onOpenRoutines = { navController.navigate(Routes.ROUTINES) },
                         onOpenCards = { navController.navigate(Routes.CARDS) },
@@ -478,6 +480,12 @@ fun SaiyanHabitsRoot() {
                 composable(Routes.SHOP) {
                     com.saiyanhabits.ui.shop.ShopScreen()
                 }
+                composable(Routes.KIDS) {
+                    com.saiyanhabits.ui.kids.KidsScreen(
+                        onBack = { navController.popBackStack(Routes.KIDS, inclusive = true) },
+                        onOpenTodos = { navController.navigate(Routes.TODO) },
+                    )
+                }
                 composable(Routes.TODO) {
                     com.saiyanhabits.ui.todo.TodoScreen(onBack = { navController.popBackStack(Routes.TODO, inclusive = true) })
                 }
@@ -570,6 +578,7 @@ fun SaiyanHabitsRoot() {
                             onUseDayOff = bondsViewModel::useDayOff,
                             onCall = { navController.navigate(Routes.call(mentor)) },
                             onCallLog = { navController.navigate(Routes.CALL_LOG) },
+                            onKids = { navController.navigate(Routes.KIDS) },
                             onBack = { navController.popBackStack(Routes.MENTOR, inclusive = true) },
                         )
                     }

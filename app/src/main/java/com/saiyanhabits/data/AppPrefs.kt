@@ -25,6 +25,30 @@ class AppPrefs(context: Context) {
         ),
     )
 
+    private val _kids = MutableStateFlow(
+        com.saiyanhabits.domain.KidsRules.decode(prefs.getString(KEY_KIDS, null) ?: defaultKids()),
+    )
+
+    /** The owner's children, for Bulma's age-matched ideas. */
+    val kids: StateFlow<List<com.saiyanhabits.domain.Kid>> = _kids
+
+    fun setKids(kids: List<com.saiyanhabits.domain.Kid>) {
+        prefs.edit { putString(KEY_KIDS, com.saiyanhabits.domain.KidsRules.encode(kids)) }
+        _kids.value = kids
+    }
+
+    /** Until they're set: a 1-year-old and a 3-year-old, as of the day the app first asked. */
+    private fun defaultKids(): String {
+        val now = java.time.YearMonth.now()
+        val kids = listOf(
+            com.saiyanhabits.domain.Kid("Little one", now.year - 1, now.monthValue),
+            com.saiyanhabits.domain.Kid("Big brother", now.year - 3, now.monthValue),
+        )
+        val text = com.saiyanhabits.domain.KidsRules.encode(kids)
+        prefs.edit { putString(KEY_KIDS, text) }
+        return text
+    }
+
     /** Background music: on or off, volume, and the songs for the menu and the shop. */
     val music: StateFlow<com.saiyanhabits.domain.MusicSettings> = _music
 
@@ -75,6 +99,7 @@ class AppPrefs(context: Context) {
         const val KEY_NUDGE_MINUTES = "evening_nudge_minutes"
         const val KEY_SOUND_ON = "sound"
         const val KEY_CALLS_RING = "calls_ring"
+        const val KEY_KIDS = "kids"
         const val KEY_MUSIC_ON = "music_on"
         const val KEY_MUSIC_VOLUME = "music_volume"
         const val KEY_MUSIC_MENU = "music_menu"
