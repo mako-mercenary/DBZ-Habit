@@ -1,5 +1,13 @@
 # Pending changes
 
+> **All built (2.0.0).** Everything below has been implemented: renames,
+> fishing removed and the hover-bike hidden, Piccolo's morning meditation,
+> Zeni earning, the shop, duplicate trade-ins, background music, owned
+> badges and the tournament, the to-do list, Bulma's kids and projects
+> corner, core habits and minimum versions with habits-first card Zeni, and
+> Vegeta's grades and timing calibration. Kept as the record of what was
+> agreed.
+
 > Vegeta tracks received (see "New Vegeta tracks" below). Waiting for the go-ahead.
 >
 > **Built (1.8.0):** 23, Vegeta's rhythm game redesign with the owner's art

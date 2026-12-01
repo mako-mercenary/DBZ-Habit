@@ -2,6 +2,7 @@ package com.saiyanhabits.ui.games
 
 import android.graphics.BitmapFactory
 import android.media.MediaPlayer
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -101,7 +103,7 @@ import kotlin.math.abs
 /** Lane colours, left to right: blue, green, yellow, red. */
 private val LaneColors = listOf(Color(0xFF2F8CFF), Color(0xFF3DDC5A), Color(0xFFFFD21F), Color(0xFFFF3B3B))
 
-private enum class Step { PICK, LOADING, PLAYING, RESULT }
+private enum class Step { PICK, CALIBRATE, LOADING, PLAYING, RESULT }
 
 /** What a finished song came to. */
 private data class RunOutcome(
@@ -170,7 +172,10 @@ fun RhythmScreen(onBack: () -> Unit) {
     val art by produceState<PushUpArt?>(null) { value = withContext(Dispatchers.IO) { loadArt(context) } }
     val balance by app.zeniRepository.balance.collectAsState(initial = 0L)
 
-    fun bestFor(s: Song, l: RhythmLevel): Long? = plays.filter { it.detail == "${s.file}|${l.name}" }.maxOfOrNull { it.score }
+    fun bestFor(s: Song, l: RhythmLevel): Long? = plays.filter { RhythmRun.isPlayOf(it.detail, s.file, l) }.maxOfOrNull { it.score }
+    fun bestGrade(s: Song, l: RhythmLevel): String? =
+        plays.filter { RhythmRun.isPlayOf(it.detail, s.file, l) }.mapNotNull { RhythmRun.accuracyOf(it.detail) }.maxOrNull()?.let { RhythmRun.grade(it) }
+    val offsetMs by app.prefs.rhythmOffsetMs.collectAsState()
 
     fun load(s: Song, l: RhythmLevel, counts: Boolean) {
         song = s
@@ -241,7 +246,9 @@ fun RhythmScreen(onBack: () -> Unit) {
                     song == s,
                     { song = s },
                     s.title,
-                    bestFor(s, level)?.let { "Best ${String.format(Locale.US, "%,d", it)}" } ?: "Not played yet",
+                    bestFor(s, level)?.let { best ->
+                        "Best ${String.format(Locale.US, "%,d", best)}" + (bestGrade(s, level)?.let { "  ·  Grade $it" } ?: "")
+                    } ?: "Not played yet",
                     Modifier.fillMaxWidth(),
                 )
             }
@@ -260,8 +267,17 @@ fun RhythmScreen(onBack: () -> Unit) {
                 enabled = song != null && officialDone == true,
                 modifier = Modifier.fillMaxWidth(),
             ) { Text(if (officialDone == true) "Play for fun" else "Do the official run first") }
+            com.saiyanhabits.ui.components.DbzSecondaryButton(onClick = { step = Step.CALIBRATE }, modifier = Modifier.fillMaxWidth()) {
+                Text("Calibrate timing (now ${offsetMs} ms)")
+            }
             Spacer(Modifier.height(8.dp))
         }
+
+        Step.CALIBRATE -> CalibrationScreen(
+            current = offsetMs,
+            onSave = { app.prefs.setRhythmOffsetMs(it); step = Step.PICK },
+            onBack = { step = Step.PICK },
+        )
 
         Step.LOADING -> Box(Modifier.fillMaxSize().background(Color(0xFF1A0B0B)), contentAlignment = Alignment.Center) {
             Column(Modifier.padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -275,6 +291,7 @@ fun RhythmScreen(onBack: () -> Unit) {
             song = song!!,
             notes = notes,
             level = level,
+            offsetMs = offsetMs,
             art = art,
             lines = dialogue?.game.orEmpty(),
             onQuit = { step = Step.PICK },
@@ -291,7 +308,7 @@ fun RhythmScreen(onBack: () -> Unit) {
                         result = app.gameRepository.record(
                             MiniGame.RHYTHM,
                             o.score,
-                            "${playedSong.file}|${playedLevel.name}",
+                            RhythmRun.detail(playedSong.file, playedLevel, RhythmRun.accuracy(o.hits, o.total)),
                             bondXp = if (counts) GameConfig.RHYTHM_RUN_BOND_XP else 0,
                         )
                         if (counts && !app.zeniRepository.paidToday(ZENI_SOURCE)) {
@@ -314,6 +331,7 @@ fun RhythmScreen(onBack: () -> Unit) {
             val o = outcome ?: return@Box
             val pct = RhythmRun.accuracy(o.hits, o.total)
             val good = !o.collapsed && pct >= 50
+            val grade = RhythmRun.grade(pct)
             GameResultCard(
                 game = MiniGame.RHYTHM,
                 headline = when {
@@ -328,6 +346,12 @@ fun RhythmScreen(onBack: () -> Unit) {
                 onAgain = { step = Step.PICK },
                 onDone = onBack,
                 extra = {
+                    OutlinedText(
+                        "GRADE $grade",
+                        TextStyle(fontSize = 34.sp, fontWeight = FontWeight.Black, fontStyle = FontStyle.Italic),
+                        fill = if (grade == "S") GoldLettering else androidx.compose.ui.graphics.SolidColor(Color.White),
+                        outlineWidth = 4.dp,
+                    )
                     Text(
                         Judgement.entries.joinToString("  ·  ") { "${it.label} ${o.judged[it] ?: 0}" },
                         color = Color.White,
@@ -370,6 +394,7 @@ private fun PushUpField(
     song: Song,
     notes: List<Note>,
     level: RhythmLevel,
+    offsetMs: Int,
     art: PushUpArt?,
     lines: List<String>,
     onQuit: () -> Unit,
@@ -476,7 +501,8 @@ private fun PushUpField(
                     lastPos = pos
                     lastPosAt = now
                 }
-                songMs = lastPos + if (player.isPlaying) (now - lastPosAt) / 1_000_000 else 0
+                // What you hear lags the player by the phone's audio delay (from calibration).
+                songMs = lastPos + (if (player.isPlaying) (now - lastPosAt) / 1_000_000 else 0) - offsetMs
             }
             notes.forEachIndexed { i, note ->
                 if (i !in judged && songMs - note.timeMs > Judgement.GOOD.windowMs) {
@@ -800,5 +826,103 @@ private fun PushUpField(
                 Text(line, color = Color.White, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 8.dp))
             }
         }
+    }
+}
+
+/**
+ * Timing calibration: beeps on a steady beat; tap along. The median of how
+ * late the taps land is the phone's audio delay, which the game then allows for.
+ */
+@Composable
+private fun CalibrationScreen(current: Int, onSave: (Int) -> Unit, onBack: () -> Unit) {
+    val beatMs = 600L
+    val lead = 3
+    val counted = 12
+    var running by remember { mutableStateOf(false) }
+    var startNanos by remember { mutableLongStateOf(0L) }
+    val taps = remember { mutableListOf<Long>() }
+    var tapCount by remember { mutableIntStateOf(0) }
+    var result by remember { mutableStateOf<Int?>(null) }
+    var beat by remember { mutableIntStateOf(-1) }
+    LaunchedEffect(running) {
+        if (!running) return@LaunchedEffect
+        val tone = android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC, 90)
+        try {
+            taps.clear()
+            tapCount = 0
+            startNanos = System.nanoTime()
+            for (i in 0 until lead + counted) {
+                val due = startNanos + i * beatMs * 1_000_000
+                kotlinx.coroutines.delay(((due - System.nanoTime()) / 1_000_000).coerceAtLeast(0))
+                beat = i
+                tone.startTone(android.media.ToneGenerator.TONE_PROP_BEEP, 60)
+            }
+            kotlinx.coroutines.delay(beatMs)
+            val beats = (lead until lead + counted).map { it * beatMs }
+            result = RhythmRun.calibrate(beats, taps.filter { it >= (lead * beatMs) - beatMs / 2 })
+        } finally {
+            tone.release()
+            running = false
+            beat = -1
+        }
+    }
+    BackHandler(onBack = onBack)
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(Color(0xFF2A0B33), Color(0xFF1A0B0B))))
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            IconButton(onClick = onBack) { Icon(painterResource(R.drawable.ic_back), contentDescription = "Back", tint = Color.White) }
+            OutlinedText("TIMING", MaterialTheme.typography.titleLarge, outlineWidth = 4.dp)
+        }
+        Text(
+            "Some phones play sound a little late. Turn the volume up, press Start, and tap the big button exactly on each beep. " +
+                "The first $lead beeps are a count-in. Now: ${current} ms.",
+            color = Color.White,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        val pulse = beat >= 0
+        Box(
+            Modifier
+                .size(200.dp)
+                .background(if (pulse && beat % 2 == 0) Color(0xFFFF8A1F) else Color(0xFF3A2A55), CircleShape)
+                .border(4.dp, Color(0xFFFFC107), CircleShape)
+                .pointerInput(running) {
+                    awaitEachGesture {
+                        awaitFirstDown()
+                        if (running) {
+                            taps += (System.nanoTime() - startNanos) / 1_000_000
+                            tapCount++
+                        }
+                    }
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            OutlinedText(
+                when {
+                    !running -> "TAP"
+                    beat < lead -> "${lead - beat}"
+                    else -> "TAP!"
+                },
+                TextStyle(fontSize = 44.sp, fontWeight = FontWeight.Black),
+                outlineWidth = 4.dp,
+            )
+        }
+        Text(if (running) "Taps: $tapCount" else "", color = SaiyanColors.Gold)
+        if (!running) {
+            DbzPrimaryButton(onClick = { result = null; running = true }, modifier = Modifier.fillMaxWidth()) { Text(if (result == null) "Start" else "Try again") }
+        }
+        result?.let { r ->
+            Text("Your phone's delay: about $r ms.", color = Color.White, style = MaterialTheme.typography.titleMedium)
+            DbzPrimaryButton(onClick = { onSave(r) }, modifier = Modifier.fillMaxWidth()) { Text("Use $r ms") }
+        }
+        if (!running && result == null && tapCount in 1..4) Text("Not enough taps. Tap on every beep.", color = SaiyanColors.Danger)
+        com.saiyanhabits.ui.components.DbzSecondaryButton(onClick = { onSave(0) }, modifier = Modifier.fillMaxWidth()) { Text("Reset to 0 ms") }
     }
 }

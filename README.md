@@ -365,7 +365,11 @@ without replacing check-offs.
   Once a day an official run (a song and gravity picked for the day) pays
   Zeni and bond with Vegeta, plus an accuracy bonus at 50%, 75% and 100%;
   after that, free play is just for fun. The room and Vegeta's poses are in
-  `app/src/main/assets/games/rhythm/`.
+  `app/src/main/assets/games/rhythm/`. Each song gets a grade (S at 95% of
+  notes hit, A at 85%, B at 70%, otherwise C); the song list shows your best
+  score and grade at the chosen gravity. "Calibrate timing" plays a beat to
+  tap along to and measures how late the phone's sound is, so the notes line
+  up with what you hear.
 - **Bulma: hover-bike run** (set aside). The code and art are kept for a
   rework, but there is no way to open it for now (`listed = false` in
   `MiniGame`). Goku has no game at the moment; his fishing game was removed

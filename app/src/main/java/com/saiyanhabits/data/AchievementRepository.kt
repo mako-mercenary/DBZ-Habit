@@ -99,7 +99,7 @@ class AchievementRepository(
                 hoverBikeBest = plays[MiniGame.HOVER_BIKE]?.maxOf { it.score } ?: 0,
                 meditationMinutes = (plays[MiniGame.MEDITATION]?.sumOf { it.score } ?: 0) / 60,
                 chessWinsAt = plays[MiniGame.CHESS]?.filter { it.score > 0 }?.map { it.detail.substringBefore(':') }?.toSet().orEmpty(),
-                rhythmLevelsDone = plays[MiniGame.RHYTHM]?.map { it.detail.substringAfter('|') }?.toSet().orEmpty(),
+                rhythmLevelsDone = plays[MiniGame.RHYTHM]?.mapNotNull { it.detail.split("|").getOrNull(1) }?.toSet().orEmpty(),
             )
         }
     }

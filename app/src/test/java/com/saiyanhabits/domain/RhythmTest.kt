@@ -143,4 +143,34 @@ class RhythmTest {
         assertEquals(3, runs.map { it.first }.toSet().size)
         assertEquals(RhythmLevel.entries.size, runs.map { it.second }.toSet().size)
     }
+
+    @Test
+    fun gradesByAccuracy() {
+        assertEquals("S", RhythmRun.grade(100))
+        assertEquals("S", RhythmRun.grade(95))
+        assertEquals("A", RhythmRun.grade(85))
+        assertEquals("B", RhythmRun.grade(70))
+        assertEquals("C", RhythmRun.grade(69))
+        assertEquals("C", RhythmRun.grade(0))
+    }
+
+    @Test
+    fun calibrationFindsTheTypicalDelay() {
+        val beats = (0 until 12).map { 1800L + it * 600L }
+        val taps = beats.mapIndexed { i, b -> b + 120 + (if (i % 2 == 0) 10 else -10) } + listOf(5000L + 400)
+        assertEquals(120, RhythmRun.calibrate(beats, taps.dropLast(1)))
+        assertEquals(null, RhythmRun.calibrate(beats, taps.take(3)))
+        // Wild taps can't push it past the limits.
+        assertEquals(400, RhythmRun.calibrate(listOf(0L, 10_000L), List(6) { 4_000L }))
+    }
+
+    @Test
+    fun playDetailsKeepSongLevelAndAccuracy() {
+        val d = RhythmRun.detail("happy.mp3", RhythmLevel.HARD, 93)
+        assertTrue(RhythmRun.isPlayOf(d, "happy.mp3", RhythmLevel.HARD))
+        assertEquals(93, RhythmRun.accuracyOf(d))
+        // Older plays had no accuracy.
+        assertTrue(RhythmRun.isPlayOf("happy.mp3|HARD", "happy.mp3", RhythmLevel.HARD))
+        assertEquals(null, RhythmRun.accuracyOf("happy.mp3|HARD"))
+    }
 }

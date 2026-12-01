@@ -236,6 +236,36 @@ object RhythmRun {
     fun bonus(percent: Int): Int =
         com.saiyanhabits.GameConfig.RHYTHM_ACCURACY_BONUS.filter { percent >= it.first }.maxOfOrNull { it.second } ?: 0
 
+    /** The grade for a song: S at 95% of notes hit or more, A at 85%, B at 70%, otherwise C. */
+    fun grade(accuracyPercent: Int): String = when {
+        accuracyPercent >= 95 -> "S"
+        accuracyPercent >= 85 -> "A"
+        accuracyPercent >= 70 -> "B"
+        else -> "C"
+    }
+
+    /**
+     * The audio delay from a calibration: for each tap, how late it was after
+     * the nearest beat; the median of those, in ms. Null with too few taps.
+     * Kept between -50 and 400 ms.
+     */
+    fun calibrate(beatsMs: List<Long>, tapsMs: List<Long>): Int? {
+        if (beatsMs.isEmpty() || tapsMs.size < 5) return null
+        val diffs = tapsMs.map { t -> beatsMs.minBy { kotlin.math.abs(it - t) }.let { t - it } }.sorted()
+        val mid = diffs.size / 2
+        val median = if (diffs.size % 2 == 1) diffs[mid] else (diffs[mid - 1] + diffs[mid]) / 2
+        return median.toInt().coerceIn(-50, 400)
+    }
+
+    /** A play's stored detail: song file, level and accuracy, "file|LEVEL|93". */
+    fun detail(file: String, level: RhythmLevel, accuracyPercent: Int): String = "$file|${level.name}|$accuracyPercent"
+
+    /** The accuracy in a stored detail, or null for older plays that didn't keep it. */
+    fun accuracyOf(detail: String): Int? = detail.split("|").getOrNull(2)?.toIntOrNull()
+
+    /** True if a stored detail is a play of [file] at [level]. */
+    fun isPlayOf(detail: String, file: String, level: RhythmLevel): Boolean = detail.split("|").let { it.size >= 2 && it[0] == file && it[1] == level.name }
+
     /** The day's official run: a song (index into the owned songs) and a level, the same all day. */
     fun officialRun(songCount: Int, epochDay: Long): Pair<Int, RhythmLevel>? {
         if (songCount <= 0) return null
