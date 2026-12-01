@@ -91,6 +91,7 @@ class SaiyanApp : Application() {
             reminders.updateEveningNudge(prefs.eveningNudge.value, prefs.eveningNudgeMinutes.value, replace = false)
             timeChamber.restore()
             reminders.scheduleNextCall(callRepository)
+            reminders.scheduleMeditation(java.time.LocalDateTime.now(), androidx.work.ExistingWorkPolicy.KEEP)
         }
         // Keep the home-screen widget in step with the app.
         appScope.launch {

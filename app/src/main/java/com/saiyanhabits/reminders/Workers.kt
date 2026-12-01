@@ -126,3 +126,26 @@ class CallRingWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 }
 
+
+/**
+ * Piccolo's morning suggestion: at 4 AM, if you haven't meditated today, a
+ * notification. Then queues tomorrow's.
+ */
+class MeditationWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+
+    override suspend fun doWork(): Result {
+        val app = applicationContext as SaiyanApp
+        val lateBy = System.currentTimeMillis() - inputData.getLong(KEY_DUE_AT_MILLIS, 0)
+        if (lateBy < TimeUnit.HOURS.toMillis(MAX_LATE_HOURS) && !app.zeniRepository.paidToday(com.saiyanhabits.ui.games.MEDITATION_ZENI_SOURCE)) {
+            val lines = com.saiyanhabits.ui.games.MeditationLines.load(applicationContext)
+            Notifications.showMeditation(applicationContext, lines.pick("notify"))
+        }
+        app.reminders.scheduleMeditation(LocalDateTime.now().plusMinutes(1), ExistingWorkPolicy.APPEND_OR_REPLACE)
+        return Result.success()
+    }
+
+    companion object {
+        const val KEY_DUE_AT_MILLIS = "dueAtMillis"
+        private const val MAX_LATE_HOURS = 3L
+    }
+}

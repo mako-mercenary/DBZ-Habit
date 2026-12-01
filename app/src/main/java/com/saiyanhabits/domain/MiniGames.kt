@@ -16,7 +16,7 @@ enum class MiniGame(
     val listed: Boolean = true,
 ) {
     HOVER_BIKE(Mentor.BULMA, "Hover-bike run", "Tilt to weave through West City traffic and grab capsules.", "Best distance", "m", listed = false),
-    MEDITATION(Mentor.PICCOLO, "Meditation", "Guided breathing with Piccolo. Eyes closed is fine.", "Longest session", "min"),
+    MEDITATION(Mentor.PICCOLO, "Meditation", "Guided breathing with Piccolo. Eyes closed is fine.", "Longest session", "min", listed = false),
     FISHING(Mentor.GOKU, "Fishing", "Cast, wait for the bite, reel it in. Goku is very excited.", "Biggest catch", "kg", listed = false),
     CHESS(Mentor.ROSHI, "Chess", "A game against Roshi, from napping to serious.", "Wins", ""),
     RHYTHM(Mentor.VEGETA, "Gravity-room sparring", "Hit the beats as the gravity climbs.", "Best score", ""),
@@ -25,6 +25,9 @@ enum class MiniGame(
     companion object {
         /** The game you can play with [mentor], if they have one. */
         fun of(mentor: Mentor): MiniGame? = entries.firstOrNull { it.mentor == mentor && it.listed }
+
+        /** What a mentor's page offers to do: their game, or Piccolo's meditation. */
+        fun onPage(mentor: Mentor): MiniGame? = of(mentor) ?: if (mentor == Mentor.PICCOLO) MEDITATION else null
     }
 }
 

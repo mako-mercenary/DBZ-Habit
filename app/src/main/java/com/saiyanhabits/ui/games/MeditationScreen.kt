@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -29,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -64,6 +66,7 @@ import com.saiyanhabits.ui.components.MentorPortrait
 import com.saiyanhabits.ui.components.OutlinedText
 import com.saiyanhabits.ui.components.PanelStyle
 import com.saiyanhabits.ui.components.TabLabel
+import com.saiyanhabits.ui.components.MentorWatermark
 import com.saiyanhabits.ui.theme.SaiyanColors
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -88,6 +91,7 @@ fun MeditationScreen(onBack: () -> Unit) {
     var best by remember { mutableStateOf<Long?>(null) }
     var openHabits by remember { mutableStateOf<List<HabitEntity>>(emptyList()) }
     var checkedOff by remember { mutableStateOf<String?>(null) }
+    var zeniPaid by remember { mutableIntStateOf(0) }
     val dialogue by produceState<com.saiyanhabits.domain.MentorDialogue?>(null) { value = app.dialogue.all()[Mentor.PICCOLO] }
     val total = minutes * 60f
 
@@ -95,7 +99,21 @@ fun MeditationScreen(onBack: () -> Unit) {
         stage = Stage.DONE
         scope.launch {
             best = app.gameRepository.bests.first()[MiniGame.MEDITATION]
-            result = if (seconds >= Breathing.MIN_COUNTED_SECONDS) app.gameRepository.record(MiniGame.MEDITATION, seconds, pattern.name) else null
+            result = if (seconds >= Breathing.MIN_COUNTED_SECONDS) {
+                // The first counted session of the day pays bond and Zeni; more are just for you.
+                val first = !app.zeniRepository.paidToday(MEDITATION_ZENI_SOURCE)
+                if (first) app.zeniRepository.add(com.saiyanhabits.GameConfig.MEDITATION_ZENI, MEDITATION_ZENI_SOURCE, "${seconds / 60} min")
+                zeniPaid = if (first) com.saiyanhabits.GameConfig.MEDITATION_ZENI else 0
+                app.gameRepository.record(
+                    MiniGame.MEDITATION,
+                    seconds,
+                    pattern.name,
+                    bondXp = if (first) com.saiyanhabits.GameConfig.MEDITATION_BOND_XP else 0,
+                )
+            } else {
+                null
+            }
+            com.saiyanhabits.reminders.Notifications.cancelMeditation(context)
             openHabits = app.habitRepository.openToday()
         }
     }
@@ -229,6 +247,11 @@ fun MeditationScreen(onBack: () -> Unit) {
                             else dialogue?.gameDone?.randomOrNull() ?: "",
                             color = Color.White,
                         )
+                        if (zeniPaid > 0) {
+                            Text("+$zeniPaid Zeni (today's meditation)", color = SaiyanColors.Gold, style = MaterialTheme.typography.titleSmall)
+                        } else if (seconds >= Breathing.MIN_COUNTED_SECONDS) {
+                            Text("Already paid today. This one's just for you.", color = SaiyanColors.TextDim, style = MaterialTheme.typography.bodySmall)
+                        }
                     },
                 )
                 if (checkedOff != null) {
@@ -267,4 +290,66 @@ private fun pulse(context: Context) {
     }
     if (!vibrator.hasVibrator()) return
     vibrator.vibrate(VibrationEffect.createOneShot(60, 80.coerceAtMost(255)))
+}
+
+/** Ledger source for the meditation's daily Zeni. */
+internal const val MEDITATION_ZENI_SOURCE = "MEDITATION"
+
+/** Piccolo's lines about the morning meditation, from assets/dialogue/meditation.json. */
+internal class MeditationLines(private val lines: Map<String, List<String>>) {
+    fun pick(key: String): String = lines[key]?.randomOrNull() ?: ""
+
+    /** The same line all day, so the card doesn't change every time the screen is drawn. */
+    fun ofDay(key: String, epochDay: Long): String = lines[key]?.let { if (it.isEmpty()) "" else it[(epochDay % it.size).toInt()] } ?: ""
+
+    companion object {
+        fun load(context: android.content.Context): MeditationLines = try {
+            val text = context.assets.open("dialogue/meditation.json").bufferedReader().use { it.readText() }
+            val map = com.saiyanhabits.domain.MiniJson.parse(text) as Map<*, *>
+            MeditationLines(map.entries.associate { (k, v) -> k.toString() to (v as List<*>).map { it.toString() } })
+        } catch (_: Exception) {
+            MeditationLines(emptyMap())
+        }
+    }
+}
+
+/** On the home screen from 4 AM: Piccolo suggests meditating, until you have today. */
+@Composable
+fun MeditationHomeCard(onClick: () -> Unit) {
+    val context = LocalContext.current
+    val app = context.applicationContext as SaiyanApp
+    val lines = remember { MeditationLines.load(context) }
+    val todayDay = java.time.LocalDate.now().toEpochDay()
+    // The ledger changes when the day's meditation pays, so this follows it.
+    val balance by app.zeniRepository.balance.collectAsState(initial = 0L)
+    var done by remember { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(balance) { done = app.zeniRepository.paidToday(MEDITATION_ZENI_SOURCE) }
+    val isDone = done ?: return
+    com.saiyanhabits.ui.components.DbzPanel(
+        onClick = onClick,
+        style = if (isDone) com.saiyanhabits.ui.components.PanelStyle.Blue else com.saiyanhabits.ui.components.PanelStyle.Orange,
+        watermark = { MentorWatermark(Mentor.PICCOLO) },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            com.saiyanhabits.ui.components.MentorPortrait(Mentor.PICCOLO, Modifier.size(44.dp))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                com.saiyanhabits.ui.components.TabLabel(if (isDone) "Meditation · done today" else "Morning meditation")
+                Text(
+                    if (isDone) lines.ofDay("done", todayDay) else lines.ofDay("card", todayDay),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White,
+                    maxLines = 3,
+                )
+                if (!isDone) {
+                    Text(
+                        "+${com.saiyanhabits.GameConfig.MEDITATION_BOND_XP} bond with Piccolo, +${com.saiyanhabits.GameConfig.MEDITATION_ZENI} Zeni",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = SaiyanColors.Gold,
+                    )
+                }
+            }
+        }
+    }
 }

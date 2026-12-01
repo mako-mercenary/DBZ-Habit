@@ -125,6 +125,7 @@ fun HomeScreen(
     onOpenStory: () -> Unit,
     onOpenGames: () -> Unit,
     onOpenJournal: () -> Unit,
+    onOpenMeditation: () -> Unit = {},
     onOpenRoutines: () -> Unit,
     onOpenCards: () -> Unit,
     onAnswerCall: (com.saiyanhabits.domain.Mentor) -> Unit,
@@ -209,6 +210,11 @@ fun HomeScreen(
                 onPauseOrDispose { job.cancel() }
             }
             ringing?.let { mentor -> com.saiyanhabits.ui.calls.RingingCard(mentor, onAnswer = { onAnswerCall(mentor) }) }
+        }
+        if (java.time.LocalTime.now().hour >= com.saiyanhabits.GameConfig.MEDITATION_HOUR) {
+            item(key = "meditation") {
+                com.saiyanhabits.ui.games.MeditationHomeCard(onClick = onOpenMeditation)
+            }
         }
         item(key = "routines") {
             com.saiyanhabits.ui.routines.RoutinesHomeCard(onClick = onOpenRoutines)

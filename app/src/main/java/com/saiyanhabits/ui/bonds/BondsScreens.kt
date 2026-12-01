@@ -164,9 +164,9 @@ fun MentorScreen(
             color = SaiyanColors.TextDim,
         )
 
-        com.saiyanhabits.domain.MiniGame.of(mentor)?.let { game ->
+        com.saiyanhabits.domain.MiniGame.onPage(mentor)?.let { game ->
             DbzPrimaryButton(onClick = onTrain, modifier = Modifier.fillMaxWidth()) {
-                Text("Train: ${game.title}")
+                Text(if (game == com.saiyanhabits.domain.MiniGame.MEDITATION) "Meditate" else "Train: ${game.title}")
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

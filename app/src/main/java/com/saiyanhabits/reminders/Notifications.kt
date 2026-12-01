@@ -29,6 +29,8 @@ object Notifications {
     private const val CHANNEL_EVENING = "evening_nudge"
     private const val CHANNEL_CALLS = "mentor_calls"
     private const val CALL_ID = 5
+    private const val MEDITATION_ID = 6
+    private const val CHANNEL_MEDITATION = "morning_meditation"
     private const val EVENING_NUDGE_ID = 4
     private const val BEAN_OFFER_ID = 1
     const val CHAMBER_RUNNING_ID = 2
@@ -50,6 +52,10 @@ object Notifications {
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_CALLS, "Mentor calls", NotificationManager.IMPORTANCE_DEFAULT)
                 .apply { description = "A mentor rings once a day. Picking up within the hour earns extra bond XP." },
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL_MEDITATION, "Morning meditation", NotificationManager.IMPORTANCE_DEFAULT)
+                .apply { description = "Piccolo's suggestion to meditate, from 4 AM." },
         )
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_EVENING, "Evening nudge", NotificationManager.IMPORTANCE_DEFAULT)
@@ -113,6 +119,22 @@ object Notifications {
                 .setContentText(said)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text)),
         )
+    }
+
+    /** Piccolo's morning suggestion to meditate. Tapping opens the app. */
+    fun showMeditation(context: Context, line: String) {
+        show(
+            context,
+            MEDITATION_ID,
+            NotificationCompat.Builder(context, CHANNEL_MEDITATION)
+                .setContentTitle("Piccolo: morning meditation")
+                .setContentText(line)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(line)),
+        )
+    }
+
+    fun cancelMeditation(context: Context) {
+        NotificationManagerCompat.from(context).cancel(MEDITATION_ID)
     }
 
     /** A mentor ringing. Tapping opens the app, where the call is waiting on the home screen. */

@@ -324,6 +324,15 @@ object GameConfig {
     const val RHYTHM_POWER_HITS = 30
     const val RHYTHM_POWER_SECONDS = 10
 
+    // ---- Piccolo's morning meditation ----
+
+    /** From this hour Piccolo suggests meditating: a card on the home screen and a notification. */
+    const val MEDITATION_HOUR = 4
+
+    /** Paid for the first counted session of the day. */
+    const val MEDITATION_BOND_XP = 5
+    const val MEDITATION_ZENI = 15
+
     // ---- Zeni ----
 
     /** Zeni for checking off a habit, per point of its difficulty (so 10 / 20 / 30). */

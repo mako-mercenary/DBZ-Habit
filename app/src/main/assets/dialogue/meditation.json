@@ -1,0 +1,22 @@
+{
+  "card": [
+    "Sit. Breathe. The day can wait three minutes.",
+    "Before anything else: quiet your mind. Then train.",
+    "You'll be sharper for it. Sit down.",
+    "A clear head wastes less energy. Meditate.",
+    "The others are still asleep. Good. Now we breathe.",
+    "Your mind is noisy. Fix that first."
+  ],
+  "notify": [
+    "It's morning. Meditate before the noise starts.",
+    "Up already? Good. Sit and breathe with me.",
+    "Three minutes of quiet. Then you can start the day.",
+    "Meditation first. Don't make me come over there.",
+    "Calm mind, strong day. Sit down and breathe."
+  ],
+  "done": [
+    "Done for today. Better than most. Go train.",
+    "Good. Carry that calm into the day.",
+    "That'll do. I'll expect you tomorrow."
+  ]
+}

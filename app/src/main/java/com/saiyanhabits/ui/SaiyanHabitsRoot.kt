@@ -340,6 +340,7 @@ fun SaiyanHabitsRoot() {
                         onOpenStory = { navController.navigate(Routes.STORY) },
                         onOpenGames = { navController.navigate(Routes.GAMES) },
                         onOpenJournal = { navController.navigate(Routes.JOURNAL) },
+                        onOpenMeditation = { navController.navigate(Routes.game(com.saiyanhabits.domain.MiniGame.MEDITATION)) },
                         onOpenRoutines = { navController.navigate(Routes.ROUTINES) },
                         onOpenCards = { navController.navigate(Routes.CARDS) },
                         onAnswerCall = { navController.navigate(Routes.call(it)) },
@@ -547,7 +548,7 @@ fun SaiyanHabitsRoot() {
                         MentorScreen(
                             mentor = mentor,
                             state = it,
-                            onTrain = { com.saiyanhabits.domain.MiniGame.of(mentor)?.let { navController.navigate(Routes.game(it)) } },
+                            onTrain = { com.saiyanhabits.domain.MiniGame.onPage(mentor)?.let { navController.navigate(Routes.game(it)) } },
                             onOpenScene = { level -> navController.navigate(Routes.scene(mentor, level)) },
                             onUseKaioken = bondsViewModel::useKaioken,
                             onUseDayOff = bondsViewModel::useDayOff,

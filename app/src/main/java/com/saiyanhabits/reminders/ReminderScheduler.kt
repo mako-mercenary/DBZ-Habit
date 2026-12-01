@@ -101,6 +101,16 @@ class ReminderScheduler(private val context: Context) {
         scheduleEveningNudge(minutes, LocalDateTime.now(), if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP)
     }
 
+    /** Queues Piccolo's next morning meditation suggestion, at [GameConfig.MEDITATION_HOUR]. */
+    fun scheduleMeditation(after: LocalDateTime, policy: ExistingWorkPolicy) {
+        val dueAt = ReminderTimes.nextDailyAt(after, GameConfig.MEDITATION_HOUR)
+        val request = OneTimeWorkRequestBuilder<MeditationWorker>()
+            .setInitialDelay(delayUntil(dueAt))
+            .setInputData(workDataOf(MeditationWorker.KEY_DUE_AT_MILLIS to dueAt.toEpochMillis()))
+            .build()
+        workManager.enqueueUniqueWork(MEDITATION_WORK, policy, request)
+    }
+
     fun scheduleEveningNudge(minutes: Int, after: LocalDateTime, policy: ExistingWorkPolicy) {
         val dueAt = ReminderTimes.nextOccurrence(after, com.saiyanhabits.domain.WeekSchedule.EVERY_DAY, minutes) ?: return
         val request = OneTimeWorkRequestBuilder<EveningNudgeWorker>()
@@ -150,6 +160,7 @@ class ReminderScheduler(private val context: Context) {
 
     private companion object {
         const val MORNING_CHECK_WORK = "morning-check"
+        const val MEDITATION_WORK = "morning-meditation"
         const val EVENING_NUDGE_WORK = "evening-nudge"
         const val CALL_RING_WORK = "mentor-call"
         fun reminderWorkName(habitId: Long) = "habit-reminder-$habitId"

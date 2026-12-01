@@ -315,7 +315,7 @@ Settings > Extras:
 
 ## Mini games
 
-A game with each mentor, from the controller icon on the home screen or the
+Games with the mentors, from the controller icon on the home screen or the
 Train button on a mentor's page. Each finished game gives that mentor 10 bond
 XP, up to 20 a day per mentor (in `GameConfig.kt`), so games add to the bond
 without replacing check-offs.
@@ -324,9 +324,15 @@ without replacing check-offs.
   serious. Hints, take-backs, promotion, resigning; the game saves itself. The
   engine is in `domain/games/Chess.kt` and is checked against the standard
   perft move counts.
-- **Piccolo: meditation.** Guided breathing (calm 4-6, box, 4-7-8) for 1 to 10
-  minutes, with an aura that swells and settles with each breath and a soft
-  vibration at each change. Afterwards you can tick off one of today's habits.
+- **Piccolo: morning meditation.** Not in the games list any more: from
+  4 AM a card on the home screen (and a notification at 4 AM, channel
+  "Morning meditation") suggests it until you've done it; it's also under
+  "Meditate" on Piccolo's page. Guided breathing (calm 4-6, box, 4-7-8) for 1
+  to 10 minutes, with an aura that swells and settles with each breath and a
+  soft vibration at each change. The first session of the day (a minute or
+  more) gives 5 bond XP with Piccolo and 15 Zeni; afterwards you can tick off
+  one of today's habits. His lines are in
+  `app/src/main/assets/dialogue/meditation.json`.
 - **Vegeta: gravity-room rhythm.** Tap four lanes in time with a song. Notes
   are made from the music itself (beat detection), more of them on harder
   levels; combos raise the gravity up to 100x. Songs are listed in
