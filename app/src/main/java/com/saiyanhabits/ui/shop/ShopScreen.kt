@@ -340,7 +340,7 @@ private fun ShopHeader(balance: Long, say: String, cheering: Boolean, cheerUntil
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
-                    .offset(y = h * 0.2f)
+                    .offset(y = h * 0.36f)
                     .padding(end = 10.dp)
                     .width(w * 0.42f)
                     .background(Color.White, RoundedCornerShape(16.dp))
