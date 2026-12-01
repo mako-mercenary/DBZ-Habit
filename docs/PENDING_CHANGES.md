@@ -51,6 +51,26 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 22. **Do first, before the rest of this list:** polish the look of Vegeta's
     rhythm game, and design a polished look for the shop.
 
+23. **Vegeta's rhythm game, redesigned** to the owner's mock-up
+    (`docs/mockup_rhythm.png`): a gravity room, Vegeta at the far end of a
+    four-lane highway (blue, green, yellow, red), score top left, gravity
+    level and combo top right, a power meter on the left, a stamina panel on
+    the right.
+    - Vegeta does push-ups to the music: while no note is being hit he's in
+      the down position; each correct hit is one push-up (up, then down);
+      a miss drops him flat on the floor, struggling.
+    - The streak is push-ups in a row.
+    - Bonuses for accuracy over a song: 50%, 75% and 100% notes hit.
+    - Once a day, an official run: a random song (from those owned) at a
+      random difficulty, paying Zeni and bond with Vegeta. After that, free
+      play with any song and difficulty, for fun only. (Same pattern as the
+      card battle.)
+24. **Packs (21):** two types. Standard: 5 random cards, daily-pack odds.
+    Epic pack: includes one epic you don't own yet; once you own every epic,
+    it gives two cards you don't own from below epic instead.
+25. **Music (19):** plays across the whole app outside the games, off by
+    default, with its own volume.
+
 ## Decided
 
 - **Goku:** his Bonds page has no game for now. Leave it empty.
@@ -72,14 +92,13 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Still open
 
-- **21 (Packs):** one pack type (5 cards, the daily-pack odds) at one price,
-  or two (a standard pack, and a premium pack with better odds for more)?
-  Suggested: standard 500 Zeni, premium 1,500 with at least one epic.
-- **19 (Music):** does the main-menu music play over the whole app outside
-  the games, or only on the home screen? Off by default, with a volume
-  slider? Suggested: whole app outside games, off by default, own volume.
-- **22 (Look):** reference pictures or mock-ups for the rhythm game and the
-  shop, like the card battle mock-up? If not, Claude proposes a design first.
+- **22 (Look):** rhythm game mock-up received (23); shop mock-up to come.
+- **23 (Rhythm):** what stamina does (suggested: misses drain it, hits refill
+  it, at zero Vegeta collapses and the song ends early); what the power meter
+  does (suggested: fills with the streak; tap to go Super Saiyan for double
+  points for 10 seconds); bonus amounts (suggested: official run pays 40
+  Zeni and 5 bond, plus 20 / 40 / 100 Zeni at 50% / 75% / 100%).
+- **23 (Art):** the owner supplies the art as separate layers (brief to come).
 
 ## Agreed details (first suggested by Claude)
 
