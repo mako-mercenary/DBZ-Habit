@@ -50,19 +50,21 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
   semi-final, final). Confirmed.
 - **To-do list (17):** each to-do can have an optional due date and optional
   step-by-step instructions (a checklist of how to do it).
+- **To-do extras (17):** each finished to-do earns 5 Zeni, and a to-do can be
+  tagged to a mentor.
+- **Duplicate trade-ins (16):** common 40, rare 100, epic 300, legendary
+  1,000, signature 500, bond 1,500 Zeni.
+- **Zeni earning and shop prices:** as suggested below (all of the
+  "Suggested" section is agreed).
 - **Bulma (18):** build all six ideas: play ideas of the day by age,
   rainy-day rescue, family projects board, kid moments journal, dad-win
   habits, and parenting calls.
 
-## Questions to settle before building
+## Still open
 
-- **7 (Tracks):** the owner will upload MP3s; number not decided yet.
-- **16 (Duplicates):** trade value per rarity (suggested below).
-- **17 (To-do list):** earn Zeni per task (suggested 5)? Can a to-do be
-  tagged to a mentor (e.g. Bulma for a project)?
+- **7 (Tracks):** waiting for the owner's MP3 uploads.
 
-
-## Suggested (Claude)
+## Agreed details (first suggested by Claude)
 
 - **Zeni amounts** (all would live in GameConfig):
   - Habit check-off: 10 Zeni × difficulty (10 / 20 / 30).
