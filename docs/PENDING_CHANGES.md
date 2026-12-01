@@ -56,12 +56,6 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 ## Questions to settle before building
 
-- **6 (Meditation):** how should Piccolo's suggestion work?
-  a. A card on the home screen from 4:00 AM, plus
-  b. optionally a notification at a time you pick (4:00 AM itself would wake
-     you; most people would want their own wake-up time), and
-  c. should meditating count for anything (a check-off, bond XP with Piccolo,
-     Zeni)? The breathing timer itself would stay, opened from his suggestion.
 - **7 (Tracks):** the owner will upload MP3s; number not decided yet.
 - **16 (Duplicates):** trade value per rarity (suggested below).
 - **17 (To-do list):** earn Zeni per task (suggested 5)? Can a to-do be
