@@ -457,7 +457,14 @@ private fun SongPreviews(songs: List<Song>) {
     val context = LocalContext.current
     var playing by remember { mutableStateOf<String?>(null) }
     val player = remember { MediaPlayer() }
-    DisposableEffect(Unit) { onDispose { player.release() } }
+    val app = context.applicationContext as SaiyanApp
+    DisposableEffect(Unit) {
+        onDispose {
+            player.release()
+            app.music.hold(false)
+        }
+    }
+    LaunchedEffect(playing) { app.music.hold(playing != null) }
     LaunchedEffect(playing) {
         val file = playing ?: run {
             if (player.isPlaying) player.stop()

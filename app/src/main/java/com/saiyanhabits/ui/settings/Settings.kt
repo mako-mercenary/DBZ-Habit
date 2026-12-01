@@ -28,6 +28,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.verticalScroll
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -178,6 +180,9 @@ fun SettingsScreen(
         )
 
         Spacer(Modifier.height(12.dp))
+        MusicSettingsSection()
+
+        Spacer(Modifier.height(12.dp))
         DataSection(data, onExport, onImport, onConfirmImport, onCancelImport)
 
         Spacer(Modifier.height(12.dp))
@@ -306,3 +311,80 @@ private fun Modifier.settingToggle(checked: Boolean, onChange: (Boolean) -> Unit
             onValueChange = onChange,
         ),
     )
+
+/**
+ * Background music outside the games: on or off, its volume, and the songs for
+ * the main menu and the shop, from the songs you own. One song repeats;
+ * several play in turn.
+ */
+@Composable
+private fun MusicSettingsSection() {
+    val app = androidx.compose.ui.platform.LocalContext.current.applicationContext as com.saiyanhabits.SaiyanApp
+    val settings by app.prefs.music.collectAsStateWithLifecycle()
+    val owned by app.shopRepository.ownedSongs.collectAsStateWithLifecycle(initialValue = emptyList())
+    var picking by remember { mutableStateOf<String?>(null) }
+    SectionLabel("Music")
+    SwitchRow(
+        title = "Background music",
+        detail = "Plays outside the games. Pick one song to repeat it, or several to play them in turn.",
+        checked = settings.on,
+        onChange = { on ->
+            // Switching on with nothing picked starts with the first song you own.
+            val menu = if (on && settings.menuSongs.isEmpty()) owned.take(1).map { it.file } else settings.menuSongs
+            app.prefs.setMusic(settings.copy(on = on, menuSongs = menu))
+        },
+    )
+    if (settings.on) {
+        DbzPanel(style = PanelStyle.Blue, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+                Text("Volume", style = MaterialTheme.typography.titleMedium)
+                androidx.compose.material3.Slider(
+                    value = settings.volume,
+                    onValueChange = { app.prefs.setMusic(settings.copy(volume = it)) },
+                    valueRange = 0.05f..1f,
+                )
+                fun names(files: List<String>) = owned.filter { it.file in files }.joinToString(", ") { it.title }
+                Text("Main menu", style = MaterialTheme.typography.titleMedium)
+                Text(names(settings.menuSongs).ifEmpty { "No songs picked" }, style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
+                TextButton(onClick = { picking = "menu" }) { Text("Choose songs") }
+                Text("Shop", style = MaterialTheme.typography.titleMedium)
+                Text(names(settings.shopSongs).ifEmpty { "Same as the main menu" }, style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
+                TextButton(onClick = { picking = "shop" }) { Text("Choose songs") }
+            }
+        }
+    }
+    picking?.let { which ->
+        val start = if (which == "menu") settings.menuSongs else settings.shopSongs
+        var chosen by remember(which) { mutableStateOf(start.toSet()) }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { picking = null },
+            title = { Text(if (which == "menu") "Main menu music" else "Shop music") },
+            text = {
+                Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                    if (which == "shop") Text("Pick none to use the main menu's songs.", style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
+                    owned.forEach { song ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .toggleable(value = song.file in chosen, onValueChange = { on -> chosen = if (on) chosen + song.file else chosen - song.file }),
+                        ) {
+                            androidx.compose.material3.Checkbox(checked = song.file in chosen, onCheckedChange = null)
+                            Text(song.title, modifier = Modifier.padding(start = 8.dp))
+                        }
+                    }
+                    Text("More songs are in the shop.", style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    // Keep the order of the song list.
+                    val files = owned.map { it.file }.filter { it in chosen }
+                    app.prefs.setMusic(if (which == "menu") settings.copy(menuSongs = files) else settings.copy(shopSongs = files))
+                    picking = null
+                }) { Text("Done") }
+            },
+            dismissButton = { TextButton(onClick = { picking = null }) { Text("Cancel") } },
+        )
+    }
+}

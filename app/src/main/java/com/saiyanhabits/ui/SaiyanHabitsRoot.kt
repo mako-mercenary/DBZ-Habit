@@ -191,6 +191,17 @@ fun SaiyanHabitsRoot() {
 
     val navController = rememberNavController()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    // Background music: the shop's songs in the shop, none in games, the menu's everywhere else.
+    androidx.compose.runtime.LaunchedEffect(currentRoute) {
+        app.music.setArea(
+            when {
+                currentRoute == null -> com.saiyanhabits.domain.MusicArea.NONE
+                currentRoute == Routes.SHOP -> com.saiyanhabits.domain.MusicArea.SHOP
+                currentRoute == Routes.GAME -> com.saiyanhabits.domain.MusicArea.NONE
+                else -> com.saiyanhabits.domain.MusicArea.MENU
+            },
+        )
+    }
     val snackbars = remember { SnackbarHostState() }
 
     var unlocked by remember { mutableStateOf<GameEvent.FormUnlocked?>(null) }

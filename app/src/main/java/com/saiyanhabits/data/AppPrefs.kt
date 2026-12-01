@@ -16,6 +16,27 @@ class AppPrefs(context: Context) {
     )
     private val _sound = MutableStateFlow(prefs.getBoolean(KEY_SOUND_ON, true))
     private val _callsRing = MutableStateFlow(prefs.getBoolean(KEY_CALLS_RING, true))
+    private val _music = MutableStateFlow(
+        com.saiyanhabits.domain.MusicSettings(
+            on = prefs.getBoolean(KEY_MUSIC_ON, false),
+            volume = prefs.getFloat(KEY_MUSIC_VOLUME, 0.5f),
+            menuSongs = prefs.getString(KEY_MUSIC_MENU, "").orEmpty().split("|").filter { it.isNotBlank() },
+            shopSongs = prefs.getString(KEY_MUSIC_SHOP, "").orEmpty().split("|").filter { it.isNotBlank() },
+        ),
+    )
+
+    /** Background music: on or off, volume, and the songs for the menu and the shop. */
+    val music: StateFlow<com.saiyanhabits.domain.MusicSettings> = _music
+
+    fun setMusic(settings: com.saiyanhabits.domain.MusicSettings) {
+        prefs.edit {
+            putBoolean(KEY_MUSIC_ON, settings.on)
+            putFloat(KEY_MUSIC_VOLUME, settings.volume)
+            putString(KEY_MUSIC_MENU, settings.menuSongs.joinToString("|"))
+            putString(KEY_MUSIC_SHOP, settings.shopSongs.joinToString("|"))
+        }
+        _music.value = settings
+    }
 
     /** True when a mentor rings once a day. */
     val callsRing: StateFlow<Boolean> = _callsRing
@@ -54,5 +75,9 @@ class AppPrefs(context: Context) {
         const val KEY_NUDGE_MINUTES = "evening_nudge_minutes"
         const val KEY_SOUND_ON = "sound"
         const val KEY_CALLS_RING = "calls_ring"
+        const val KEY_MUSIC_ON = "music_on"
+        const val KEY_MUSIC_VOLUME = "music_volume"
+        const val KEY_MUSIC_MENU = "music_menu"
+        const val KEY_MUSIC_SHOP = "music_shop"
     }
 }

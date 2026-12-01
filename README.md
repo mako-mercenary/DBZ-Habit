@@ -366,6 +366,15 @@ card marked x2 or more): common 40, rare 100, epic 300, legendary 1,000,
 signature 500, bond 1,500. You always keep one of each, and never go below the
 five cards a hand needs. The amounts are in `GameConfig.kt`.
 
+## Background music
+
+Off by default. In Settings, under Music: switch it on, set its volume, and
+choose songs (from those you own) for the main menu and, separately, the
+shop. Pick one song to repeat it, or several to play them in turn; with no
+shop songs picked, the shop plays the menu's. It plays everywhere outside the
+games, pauses while a shop preview plays, and stops when the app is out of
+sight.
+
 ## The Capsule Corp shop
 
 The Shop tab (the bottom bar slides sideways for it) spends Zeni. Bulma runs
