@@ -73,3 +73,16 @@ class BooksTest {
         assertEquals(GradeComparison.SAME, BookRules.compare("B", "B"))
     }
 }
+
+class BookArtTest {
+
+    @Test
+    fun everyCoverAndIllustrationIsInTheApp() {
+        val books = BookParser.parse(File("src/main/assets/books/books.json").readText())
+        val art = File("src/main/assets/books/art")
+        for (b in books) {
+            assertTrue("cover_${b.id}", File(art, "cover_${b.id}.webp").isFile)
+            b.pages.flatten().filter { it.kind == "img" }.forEach { assertTrue(it.image!!, File(art, "${it.image}.webp").isFile) }
+        }
+    }
+}
