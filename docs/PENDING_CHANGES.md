@@ -157,7 +157,7 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 - **Shop prices:**
   - ~~Cards by rarity~~ (replaced by 21). Signature and bond cards are never
     sold, in packs or otherwise.
-  - Vegeta tracks: 800 each, random unlock (20).
+  - Vegeta tracks: 200 each (lowered from 800), random unlock (20).
 - ~~Shop stock: six cards on sale each day~~ (replaced by 21: random packs
   only). Songs are sold blind (20) until all are owned.
 - **Owned marker:** a small badge on every card outside your collection
@@ -212,7 +212,7 @@ file is built yet. "Suggested" items are Claude's proposals, not yet agreed.
 
 18 new songs from the owner, re-encoded to 96 kbps (33 MB in all) and staged
 in `app/src/main/assets/music/`. They are not in `manifest.json` yet, so the
-game doesn't show them; the shop will sell them (800 Zeni each). Happy, Move
+game doesn't show them; the shop sells them (200 Zeni each). Happy, Move
 Forward Fearlessly and Battle of the Best stay free, as now.
 
 | Title | File |

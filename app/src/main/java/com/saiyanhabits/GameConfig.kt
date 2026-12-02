@@ -381,7 +381,7 @@ object GameConfig {
     const val SHOP_PACK_EPIC = 1500
 
     /** A random song you don't own yet, for Vegeta's game. */
-    const val SHOP_SONG = 800
+    const val SHOP_SONG = 200
 
     /** How long a song preview in the shop plays, in milliseconds. */
     const val SHOP_PREVIEW_MS = 15_000L

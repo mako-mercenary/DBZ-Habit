@@ -101,6 +101,12 @@ private val CARD_BOARD_ROWS = listOf(
 private const val BOARD_W = 1086f
 private const val BOARD_H = 1448f
 
+/** The part of the board picture shown in a match: the frame and squares, without the title and the floor. */
+private const val CROP_X = 92f
+private const val CROP_Y = 318f
+private const val CROP_W = 902f
+private const val CROP_H = 872f
+
 /** Square [i]'s box in the picture: left, top, width, height. */
 private fun cellBox(i: Int): FloatArray {
     val (top, bottom, left, right) = CARD_BOARD_ROWS[i / 3].let { listOf(it[0], it[1], it[2], it[3]) }
@@ -675,23 +681,73 @@ private fun MatchScreen(setup: CardMatchSetup, playerHand: List<CardDef>, onQuit
                 Spacer(Modifier.weight(1f))
                 Text(rulesLabel(rules), style = MaterialTheme.typography.labelSmall, color = Color.White)
             }
+            // Their cards, face up, across the top above the board.
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutlinedText(setup.challenger.name.split(" ").first(), MaterialTheme.typography.labelLarge, outlineWidth = 3.dp, modifier = Modifier.width(64.dp))
+                state.opponentHand.forEachIndexed { i, c ->
+                    val looking = focus == i
+                    val lift by androidx.compose.animation.core.animateFloatAsState(
+                        when {
+                            looking && chosen -> 1f
+                            looking -> 0.45f
+                            else -> 0f
+                        },
+                        androidx.compose.animation.core.spring(dampingRatio = 0.55f, stiffness = 500f),
+                        label = "lift",
+                    )
+                    CardFace(
+                        c,
+                        Side.OPPONENT,
+                        showName = false,
+                        selected = looking && chosen,
+                        modifier = Modifier
+                            .weight(1f)
+                            .aspectRatio(0.8f)
+                            .graphicsLayer {
+                                translationY = -lift * 14f * density
+                                scaleX = 1f + lift * 0.25f
+                                scaleY = 1f + lift * 0.25f
+                                rotationZ = if (looking && !chosen) 4f else 0f
+                            },
+                    )
+                }
+                repeat(CardCollecting.HAND_SIZE - state.opponentHand.size) { Spacer(Modifier.weight(1f)) }
+            }
             // The board picture, with the cards on its squares.
             BoxWithConstraints(
                 Modifier
                     .fillMaxWidth()
                     .weight(1f),
-                contentAlignment = Alignment.TopCenter,
+                contentAlignment = Alignment.Center,
             ) {
-                val scale = minOf(constraints.maxWidth / BOARD_W, constraints.maxHeight / BOARD_H)
+                val scale = minOf(constraints.maxWidth / CROP_W, constraints.maxHeight / CROP_H)
                 val density = LocalDensity.current
-                val w = with(density) { (BOARD_W * scale).toDp() }
-                val h = with(density) { (BOARD_H * scale).toDp() }
+                val w = with(density) { (CROP_W * scale).toDp() }
+                val h = with(density) { (CROP_H * scale).toDp() }
                 Box(Modifier.size(w, h)) {
-                    boardArt?.let { Image(it, contentDescription = null, contentScale = ContentScale.FillBounds, modifier = Modifier.fillMaxSize()) }
+                    boardArt?.let { art ->
+                        // Only the playing area of the picture, whatever size the picture is.
+                        val kx = art.width / BOARD_W
+                        val ky = art.height / BOARD_H
+                        val painter = remember(art) {
+                            androidx.compose.ui.graphics.painter.BitmapPainter(
+                                art,
+                                androidx.compose.ui.unit.IntOffset((CROP_X * kx).toInt(), (CROP_Y * ky).toInt()),
+                                androidx.compose.ui.unit.IntSize((CROP_W * kx).toInt(), (CROP_H * ky).toInt()),
+                            )
+                        }
+                        Image(painter, contentDescription = null, contentScale = ContentScale.FillBounds, modifier = Modifier.fillMaxSize())
+                    }
                     for (i in 0 until 9) {
                         val (x, y, cw, ch) = cellBox(i).toList()
                         val mod = Modifier
-                            .offset(with(density) { (x * scale).toDp() }, with(density) { (y * scale).toDp() })
+                            .offset(with(density) { ((x - CROP_X) * scale).toDp() }, with(density) { ((y - CROP_Y) * scale).toDp() })
                             .size(with(density) { (cw * scale).toDp() }, with(density) { (ch * scale).toDp() })
                         val placed = state.board[i]
                         val element = state.elements[i]
@@ -772,42 +828,6 @@ private fun MatchScreen(setup: CardMatchSetup, playerHand: List<CardDef>, onQuit
                     }
                 }
             }
-            // Their cards, small and face up.
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("${setup.challenger.name.split(" ").first()}:", style = MaterialTheme.typography.labelMedium, color = Color.White)
-                state.opponentHand.forEachIndexed { i, c ->
-                    val looking = focus == i
-                    val lift by androidx.compose.animation.core.animateFloatAsState(
-                        when {
-                            looking && chosen -> 1f
-                            looking -> 0.45f
-                            else -> 0f
-                        },
-                        androidx.compose.animation.core.spring(dampingRatio = 0.55f, stiffness = 500f),
-                        label = "lift",
-                    )
-                    CardFace(
-                        c,
-                        Side.OPPONENT,
-                        showName = false,
-                        selected = looking && chosen,
-                        modifier = Modifier
-                            .size(40.dp, 50.dp)
-                            .graphicsLayer {
-                                translationY = -lift * 14f * density
-                                scaleX = 1f + lift * 0.25f
-                                scaleY = 1f + lift * 0.25f
-                                rotationZ = if (looking && !chosen) 4f else 0f
-                            },
-                    )
-                }
-            }
             // Whose turn.
             val label = when {
                 state.isOver -> when {
@@ -828,12 +848,11 @@ private fun MatchScreen(setup: CardMatchSetup, playerHand: List<CardDef>, onQuit
                     .background(Brush.horizontalGradient(listOf(Color.Transparent, Color(0xCC0D47A1), Color.Transparent)))
                     .padding(horizontal = 32.dp, vertical = 2.dp),
             )
-            // Your hand.
+            // Your hand, down at the bottom.
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(start = 8.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 state.playerHand.forEachIndexed { i, c ->
