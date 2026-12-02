@@ -112,7 +112,7 @@ private val PanelFill = Brush.verticalGradient(listOf(Color(0xF0151230), Color(0
 
 /** The Capsule Corp shop: Bulma behind the counter, card packs and songs for Zeni. */
 @Composable
-fun ShopScreen() {
+fun ShopScreen(onOpenLibrary: () -> Unit = {}) {
     val context = LocalContext.current
     val app = context.applicationContext as SaiyanApp
     val shop = app.shopRepository
@@ -198,6 +198,10 @@ fun ShopScreen() {
                 Text("YOUR SONGS", style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Black, fontStyle = FontStyle.Italic, color = SaiyanColors.Gold))
                 SongPreviews(owned)
             }
+        }
+        // Books.
+        ShopSection("BOOKS", "Written by people you know. Three new ones a day.") {
+            com.saiyanhabits.ui.books.BookStall(onOpenLibrary = onOpenLibrary, onMessage = { say = it })
         }
         Spacer(Modifier.height(16.dp))
     }

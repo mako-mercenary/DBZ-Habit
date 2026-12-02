@@ -316,3 +316,13 @@ val MIGRATION_15_16 = object : Migration(15, 16) {
         db.execSQL("ALTER TABLE `completions` ADD COLUMN `minimum` INTEGER NOT NULL DEFAULT 0")
     }
 }
+
+val MIGRATION_16_17 = object : Migration(16, 17) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `book_owned` (`bookId` TEXT NOT NULL, `boughtEpochDay` INTEGER NOT NULL, `page` INTEGER NOT NULL, " +
+                "`furthestPage` INTEGER NOT NULL, `finishedAtMillis` INTEGER, `grade` TEXT NOT NULL, `heard` INTEGER NOT NULL, " +
+                "`bondXp` INTEGER NOT NULL, PRIMARY KEY(`bookId`))",
+        )
+    }
+}

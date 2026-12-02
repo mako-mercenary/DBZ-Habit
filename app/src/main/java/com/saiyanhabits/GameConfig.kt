@@ -372,6 +372,18 @@ object GameConfig {
     /** Zeni for winning the whole tournament (plus a Standard pack). */
     const val TOURNAMENT_CHAMPION_ZENI = 500
 
+    // ---- Books ----
+
+    /** Books on sale in the shop each day, picked at random from those you don't own. */
+    const val BOOKS_PER_DAY = 3
+
+    /** What a book costs in the shop. */
+    const val BOOK_PRICE = 50
+
+    /** Paid when you finish a book: Zeni, and bond XP with Piccolo. */
+    const val BOOK_FINISH_ZENI = 50
+    const val BOOK_FINISH_BOND_XP = 15
+
     // ---- The Capsule Corp shop ----
 
     /** A Standard pack: five random cards at the daily pack's odds. */

@@ -1,0 +1,4672 @@
+[
+ {
+  "id": "fall_vegeta_1",
+  "title": "The Fall of Planet Vegeta",
+  "subtitle": "Volume I: The Kingdom",
+  "series": "The Fall of Planet Vegeta",
+  "volume": 1,
+  "of": 4,
+  "author": "Prince Vegeta",
+  "genre": "History",
+  "blurb": "The definitive history of the Saiyan race, by its only qualified historian. Footnotes by an uninvited editor.",
+  "words": 817,
+  "images": [
+   "fall_vegeta_planet"
+  ],
+  "piccolo": {
+   "start": "Vegeta wrote a history book. Of course he did. Read the footnotes. Whoever wrote those is the only honest person involved.",
+   "mid": "He's spent four pages on his own birth. Four. The planet gets one paragraph.",
+   "end": "Under all the bragging, there's a boy who lost his whole world and never once said so. That's the real book. He'll never admit it.",
+   "grade": "B",
+   "higher": "Higher than me? You enjoyed being shouted at for twenty pages. Fine. The footnotes carried it.",
+   "lower": "Harsh. Accurate, maybe. But don't tell him. I'd rather not hear about it for a decade.",
+   "same": "Same as me. Good. It's a B. The prose is an A, the honesty is a D, it evens out."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "A Note Before Beginning"
+    },
+    {
+     "k": "p",
+     "t": "There are many histories of the Saiyan race. All of them are wrong, because none of them were written by me."
+    },
+    {
+     "k": "p",
+     "t": "I am Vegeta, Prince of all Saiyans, son of King Vegeta, heir to a throne that no longer exists on a planet that no longer exists. I am therefore the highest authority on the subject still breathing. The others who could have written this book are dead, or are Kakarot, which for the purposes of scholarship is worse."
+    },
+    {
+     "k": "p",
+     "t": "I have been asked by the woman I live with to \"make it readable.\" I have ignored this. Readability is for weaklings. If you cannot follow a sentence, train your mind until you can."
+    },
+    {
+     "k": "p",
+     "t": "She has also inserted footnotes. I did not approve them.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ He approved them. He was eating at the time and waved his hand. That counts. (Ed.)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Red Planet"
+    },
+    {
+     "k": "p",
+     "t": "Planet Vegeta was named after my father, who was named after the planet, which had been named after the previous king, and so on back to the beginning of our history. This is a perfectly sensible system and anyone who finds it confusing has a small brain."
+    },
+    {
+     "k": "img",
+     "t": "Planet Vegeta, as the prince remembers it",
+     "n": "fall_vegeta_planet"
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "The planet was heavy. Its gravity was ten times that of this soft blue rock you call Earth. A Saiyan child could not stand up for the first months of life, and when he finally did, he could lift a boulder. A human child on Planet Vegeta would have been flattened like a cake.²"
+    },
+    {
+     "k": "note",
+     "t": "² This is the origin of his gravity room. He was homesick. He will deny this. (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "The sky was red. The ground was red. The oceans were a dark brown that smelled of iron. There were no flowers, because flowers are pointless. There were rocks, and the rocks were excellent."
+    },
+    {
+     "k": "p",
+     "t": "We did not farm. We did not build ships of our own design. We fought. When we needed something, we took it from someone weaker, and since everyone was weaker, this system worked flawlessly."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Warrior Classes"
+    },
+    {
+     "k": "p",
+     "t": "Every Saiyan child was measured at birth. A scouter read his power, and his life was decided on the spot."
+    },
+    {
+     "k": "p",
+     "t": "The strongest became elite warriors. They trained on the home world and were sent on the most important missions."
+    },
+    {
+     "k": "p",
+     "t": "The weakest became low-class warriors. They were put in pods as infants and fired at distant planets, where they would grow up alone and clear the world for sale."
+    },
+    {
+     "k": "p",
+     "t": "My power at birth was the highest ever recorded for an infant. The nurses were afraid to touch me. The scouter overheated. My father held me up before the court and said, \"This one will surpass every Saiyan who has ever lived.\"³"
+    },
+    {
+     "k": "note",
+     "t": "³ Nappa, who was there, remembers the King saying, \"He's loud.\" (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "Kakarot's power at birth was two. Two. I have seen houseplants with more fighting spirit. They fired him at Earth because Earth was considered worthless, and he was considered worth about the same."
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "Remember this, reader, the next time someone tells you a story about a low-class warrior who became the strongest in the universe. It is a fairy tale. Fairy tales are for children."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "My Childhood, Which Was Superior"
+    },
+    {
+     "k": "p",
+     "t": "At three, I could fly. At four, I defeated a fully grown elite warrior in single combat. At five, I was sent on my first planetary mission and completed it in a single afternoon, which was a record.⁴"
+    },
+    {
+     "k": "note",
+     "t": "⁴ The planet's inhabitants were, by his own later account, \"mostly very large snails.\" (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "My father did not praise me. Saiyan kings did not praise. He would look at the report, grunt, and hand it back. I understood. Praise is for the weak. A grunt from a king is worth more than a parade."
+    },
+    {
+     "k": "p",
+     "t": "I trained every day. I did not have toys. I had Nappa, who was large and slow and could take a punch, which made him the best toy available."
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "There were days I did not want to train. I trained anyway. This is the only lesson in this entire volume, so I will say it plainly: a prince does not ask whether he feels like it. He asks whether it is required. It is always required."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Shadow at the Edge"
+    },
+    {
+     "k": "p",
+     "t": "Even in a golden age there is a stain somewhere. Ours had a name, and the name was Frieza."
+    },
+    {
+     "k": "p",
+     "t": "He was a tyrant who owned half the galaxy. He did not fight; he bought, and sold, and gave orders. The Saiyans did his dirty work, clearing planets so he could sell them. We told ourselves we were partners."
+    },
+    {
+     "k": "p",
+     "t": "We were not partners."
+    },
+    {
+     "k": "p",
+     "t": "I was too young to understand this. My father understood it perfectly, and that is why, on the day Frieza asked for me, the king said yes."
+    },
+    {
+     "k": "p",
+     "t": "That is the next volume. I will not write any more of this one. I need to hit something."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "fall_vegeta_2",
+  "title": "The Fall of Planet Vegeta",
+  "subtitle": "Volume II: The Tyrant",
+  "series": "The Fall of Planet Vegeta",
+  "volume": 2,
+  "of": 4,
+  "author": "Prince Vegeta",
+  "genre": "History",
+  "blurb": "The years in Frieza's service, told without a single complaint. Almost.",
+  "words": 485,
+  "images": [],
+  "piccolo": {
+   "start": "This is the one about Frieza. He'll be angrier. Angry Vegeta writes shorter sentences. It's an improvement.",
+   "mid": "He keeps saying he wasn't afraid. He says it every page. You only repeat something that often when it isn't true.",
+   "end": "He survived that for years, as a child, alone. I respect it. I don't respect the chapter on his hair.",
+   "grade": "A",
+   "higher": "Higher than an A? You must have liked the hair chapter. I worry about you.",
+   "lower": "Lower? It's the best one. Read the last chapter again. Slowly.",
+   "same": "Same. It's the most honest thing he's ever written, and he doesn't know it."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "The Gift"
+    },
+    {
+     "k": "p",
+     "t": "My father gave me to Frieza when I was five."
+    },
+    {
+     "k": "p",
+     "t": "He called it an apprenticeship. Frieza called it an honour. I called it nothing, because I was five, and the ship was very large and very cold, and I had decided on the way up the ramp that I would never let anyone see me cry.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ This is the only sentence in four volumes he asked me not to touch. I haven't. (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "I did not cry. I would like that recorded."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Life Aboard the Ship"
+    },
+    {
+     "k": "p",
+     "t": "Frieza's army was the largest in the galaxy and the worst organised. Soldiers from a hundred worlds, all of them hating each other, all of them hating me in particular, because I was a child and I was stronger than them."
+    },
+    {
+     "k": "p",
+     "t": "I had Nappa, who had come with me, and later a low-class warrior named Raditz, who was Kakarot's brother and therefore a disappointment by birth.²"
+    },
+    {
+     "k": "note",
+     "t": "² He insists this is a \"historical observation.\" (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "We were sent on missions. We cleared planets. I became very good at it. I will not describe it in detail. Some things a prince does are not for books."
+    },
+    {
+     "k": "p",
+     "t": "Frieza would watch me sometimes from his floating chair, sipping his wine, and smile. I learned that a smile can be the most dangerous thing in a room."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "On Being Patient"
+    },
+    {
+     "k": "p",
+     "t": "There is a kind of strength people do not talk about, because it is boring. It is the strength to wait."
+    },
+    {
+     "k": "p",
+     "t": "I was not strong enough to fight Frieza. I knew it the first time I saw him. So I did what no Saiyan had ever done. I waited. I took orders. I bowed when I had to. Every bow went into a ledger in my head, and one day that ledger would be paid."
+    },
+    {
+     "k": "p",
+     "t": "Waiting is training. Every day you do not quit, you are stronger than the day before, even if no one can see it. Especially if no one can see it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "On My Hair"
+    },
+    {
+     "k": "p",
+     "t": "My hair does not grow. Saiyan hair is fixed from birth. Mine stands up because it is magnificent, and it has stood up through every battle I have ever fought."
+    },
+    {
+     "k": "p",
+     "t": "I mention this because a lieutenant once mocked it, and I would like history to know that he does not have a planet any more.³"
+    },
+    {
+     "k": "note",
+     "t": "³ I asked him to cut this chapter. He said, \"History demands it.\" (Ed.)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "News from Home"
+    },
+    {
+     "k": "p",
+     "t": "I was on a mission, far from home, when the message came."
+    },
+    {
+     "k": "p",
+     "t": "A low-class warrior's voice on the scouter, flat and quick. Planet Vegeta had been struck by a meteor. It was gone. My father was gone. All of them were gone."
+    },
+    {
+     "k": "p",
+     "t": "Nappa looked at me. Raditz looked at me. I looked at the scouter."
+    },
+    {
+     "k": "p",
+     "t": "\"I see,\" I said, and went back to work."
+    },
+    {
+     "k": "p",
+     "t": "The next volume is about that day. I will tell you now: there was no meteor."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "fall_vegeta_3",
+  "title": "The Fall of Planet Vegeta",
+  "subtitle": "Volume III: The Day the Sky Burned",
+  "series": "The Fall of Planet Vegeta",
+  "volume": 3,
+  "of": 4,
+  "author": "Prince Vegeta",
+  "genre": "History",
+  "blurb": "The truth about the end of the Saiyans, pieced together from rumours, ruins and rage.",
+  "words": 378,
+  "images": [
+   "fall_vegeta_sky"
+  ],
+  "piccolo": {
+   "start": "This one's short. Short is how he writes when it hurts.",
+   "mid": "He admits he wasn't there. For Vegeta, that's a confession.",
+   "end": "He doesn't forgive anyone in it, including himself. But he wrote it down. That's a start.",
+   "grade": "A",
+   "higher": "An S? Fair. I was being stingy. Don't tell him I said that.",
+   "lower": "Lower? It's raw, not sloppy. Read it again when you're older. Or when you've lost something.",
+   "same": "We agree. It's the best chapter of his life and the worst day of it."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "What I Was Told"
+    },
+    {
+     "k": "p",
+     "t": "For years I believed the official story. A meteor. An accident. A tragedy in a cold universe."
+    },
+    {
+     "k": "p",
+     "t": "Frieza told us himself, gently, almost kindly. \"Such a shame,\" he said. \"Your people were so... useful.\""
+    },
+    {
+     "k": "p",
+     "t": "I bowed. I said thank you. I would like history to record that I said thank you to the creature who murdered my father, because I want everyone to understand how strong I had to be to say it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "What Really Happened"
+    },
+    {
+     "k": "p",
+     "t": "I was not there. I will say that plainly, because a historian must be honest even when it costs him."
+    },
+    {
+     "k": "p",
+     "t": "What I know, I learned later, from scraps. The Saiyans had grown too strong and too proud, and Frieza had begun to fear a legend: that one day a Super Saiyan would rise and destroy him."
+    },
+    {
+     "k": "p",
+     "t": "So he destroyed us first. One attack, from space, with a single finger. A whole planet, and every Saiyan on it, gone in a flash of light."
+    }
+   ],
+   [
+    {
+     "k": "img",
+     "t": "The last sunrise over Planet Vegeta",
+     "n": "fall_vegeta_sky"
+    },
+    {
+     "k": "p",
+     "t": "It is said that one low-class warrior saw it coming and flew up to fight him alone. His name was Bardock. He was Kakarot's father."
+    },
+    {
+     "k": "p",
+     "t": "I find this deeply irritating. Of all the Saiyans to die well, it had to be that one's father.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ He respects Bardock enormously. Every Saiyan does. He'd rather eat a sock than say so. (Ed.)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Legend"
+    },
+    {
+     "k": "p",
+     "t": "Frieza feared the legend so much that he destroyed an entire people to stop it."
+    },
+    {
+     "k": "p",
+     "t": "And it did not stop. It was the only thing that survived."
+    },
+    {
+     "k": "p",
+     "t": "I spent my life believing I would be that legend. That it was owed to me, as the prince. That my birthright would carry me there."
+    },
+    {
+     "k": "p",
+     "t": "It did not. Kakarot got there first."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "What I Learned"
+    },
+    {
+     "k": "p",
+     "t": "The day the sky burned, I lost a father, a planet and a people. I did not know it for weeks."
+    },
+    {
+     "k": "p",
+     "t": "That is the lesson of this volume, and it is not a pleasant one: sometimes the worst thing has already happened, and you are still standing, and you have to decide what to do next with no one to tell you."
+    },
+    {
+     "k": "p",
+     "t": "I decided to get stronger."
+    },
+    {
+     "k": "p",
+     "t": "It was the right decision. It took me a very long time to work out why."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "fall_vegeta_4",
+  "title": "The Fall of Planet Vegeta",
+  "subtitle": "Volume IV: The Last Prince",
+  "series": "The Fall of Planet Vegeta",
+  "volume": 4,
+  "of": 4,
+  "author": "Prince Vegeta",
+  "genre": "History",
+  "blurb": "After the end: Earth, rivals, a family, and the prince of a kingdom of two and a half.",
+  "words": 517,
+  "images": [],
+  "piccolo": {
+   "start": "The last one. Watch how often he mentions Earth. He started out calling it a rock.",
+   "mid": "He wrote a whole page about his son. Then crossed it out. You can still read it. He wanted you to.",
+   "end": "He ends on \"I remain.\" Two words. I've meditated for centuries to say less, and he beat me. Good book.",
+   "grade": "S",
+   "higher": "There's nothing higher than an S. You're as stubborn as he is.",
+   "lower": "Lower? Then you skipped the crossed-out page. Go back.",
+   "same": "An S. Don't tell him. He'll put it on the cover."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "A Kingdom of Three"
+    },
+    {
+     "k": "p",
+     "t": "There are, at the time of writing, very few Saiyans left in the universe."
+    },
+    {
+     "k": "p",
+     "t": "There is me, the prince."
+    },
+    {
+     "k": "p",
+     "t": "There is Kakarot, who does not count, because he grew up on Earth and thinks Saiyan pride is a type of sandwich."
+    },
+    {
+     "k": "p",
+     "t": "There are our sons, who are half human and therefore half the problem.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ He means this affectionately. I've checked. (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "That is the Saiyan race. Once a whole planet of warriors. Now a kingdom you could fit around a dinner table, which, I am told, is exactly where we sit every Sunday."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "On Earth"
+    },
+    {
+     "k": "p",
+     "t": "I came to Earth to conquer it. I am aware of the irony."
+    },
+    {
+     "k": "p",
+     "t": "It is a soft planet. The gravity is pathetic. The people are weak and loud and kind in ways I did not understand. They gave me food without asking for anything back. I assumed it was a trap. It took me two years to realise it was simply lunch."
+    },
+    {
+     "k": "p",
+     "t": "I have lived here longer now than I lived on Planet Vegeta."
+    },
+    {
+     "k": "p",
+     "t": "I am not saying it is home. I am saying I have not destroyed it, and for me that is a very strong statement."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "My Son"
+    },
+    {
+     "k": "p",
+     "t": "~~My son was born on this planet, and the first time I held him he grabbed my finger and would not let go, and I stood there like a fool for an hour because I did not want to be the one who let go first. He is strong. He is stronger than I was at his age. He trains because he wants to, not because a king told him to. I do not know how to be a father. My father did not show me. I am learning from scratch, which is how I learn everything, and I am not very good at it yet.~~²"
+    },
+    {
+     "k": "note",
+     "t": "² He crossed this out. He left it legible. I'm not saying anything else. (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "My son is acceptable."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Rival"
+    },
+    {
+     "k": "p",
+     "t": "Every history needs a villain. Mine is Kakarot."
+    },
+    {
+     "k": "p",
+     "t": "He is not evil. That would be simpler. He is cheerful and kind and does not take anything seriously, and he is stronger than me, and every time I close the gap, he opens it again."
+    },
+    {
+     "k": "p",
+     "t": "I used to hate him for it. Now I understand that he is the reason I am who I am. Without someone ahead of you, you stop. With someone ahead of you, you never stop."
+    },
+    {
+     "k": "p",
+     "t": "Find yourself a Kakarot. You will hate it. It will make you great."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "I Remain"
+    },
+    {
+     "k": "p",
+     "t": "The Saiyan kingdom fell. The palace is dust. The planet is gone. My father is gone."
+    },
+    {
+     "k": "p",
+     "t": "The prince is still here."
+    },
+    {
+     "k": "p",
+     "t": "I do not train for a throne now. I train because it is who I am, and because one day my son will be stronger than me, and when he is, I want it to be because he had to work very hard to get there."
+    },
+    {
+     "k": "p",
+     "t": "That is the end of this history. There is no great victory at the end of it. There is a man who got up every morning anyway."
+    },
+    {
+     "k": "p",
+     "t": "I remain."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "eternal_dragon",
+  "title": "The Legend of the Eternal Dragon",
+  "subtitle": "",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Master Roshi, the Turtle Hermit",
+  "genre": "Myth",
+  "blurb": "The old story of the seven balls and the dragon who grants one wish, as told by a man who has heard it three hundred times and improved it twice.",
+  "words": 628,
+  "images": [
+   "eternal_dragon_balls"
+  ],
+  "piccolo": {
+   "start": "Roshi telling the dragon myth. I know the dragon's maker personally. Let's see how wrong he gets it.",
+   "mid": "The part about the greedy king is good. The part about the dragon having a nice smile is not.",
+   "end": "He made up half of it. The half he made up is the half that's true. Old men are annoying like that.",
+   "grade": "B",
+   "higher": "Higher than me? You liked the turtle. Everyone likes the turtle.",
+   "lower": "Lower? It's a bedtime myth, not a textbook. Let him have it.",
+   "same": "A B. Charming, inaccurate, wise. Like him."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "How the Old Ones Told It"
+    },
+    {
+     "k": "p",
+     "t": "Pour yourself some tea. No, more than that. This takes a while."
+    },
+    {
+     "k": "p",
+     "t": "Long before cities, before capsules, before anyone had invented the hover car or the swimsuit magazine, there was a dragon who slept inside seven stones."
+    },
+    {
+     "k": "p",
+     "t": "The stones were orange, like the sun going down over the sea, and inside each one burned a number of red stars: one, two, three, all the way up to seven. Scatter them across the world and they would sleep. Bring all seven together and the sky would go black, the wind would stop, and the dragon would wake."
+    }
+   ],
+   [
+    {
+     "k": "img",
+     "t": "The seven balls, each with its stars",
+     "n": "eternal_dragon_balls"
+    },
+    {
+     "k": "p",
+     "t": "He would ask one question, in a voice like a mountain clearing its throat:"
+    },
+    {
+     "k": "p",
+     "t": "\"State your wish.\""
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Greedy King"
+    },
+    {
+     "k": "p",
+     "t": "The first person to gather them, so the old ones said, was a king."
+    },
+    {
+     "k": "p",
+     "t": "He sent ten thousand soldiers to every corner of the world. It took them forty years. Most of them never came home. When the last ball arrived, the king was an old man with no teeth and no friends, sitting on a gold throne in an empty palace."
+    },
+    {
+     "k": "p",
+     "t": "The dragon rose. \"State your wish.\""
+    },
+    {
+     "k": "p",
+     "t": "The king thought about all the soldiers. All the years. All the people he had trampled to get here. And he said, \"I wish for everything I lost to be given back.\""
+    },
+    {
+     "k": "p",
+     "t": "The dragon looked at him for a long time."
+    },
+    {
+     "k": "p",
+     "t": "\"That,\" said the dragon, \"is beyond my power. Some things a wish cannot buy. Choose again.\""
+    },
+    {
+     "k": "p",
+     "t": "The king wished for gold, because it was the only thing he could think of. He died a week later, very rich and very alone."
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "That is the first lesson of the dragon: the wish is the smallest part. It is what you do on the way that you keep."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Fisherman's Daughter"
+    },
+    {
+     "k": "p",
+     "t": "The second story is happier. I prefer it. I am old and I am allowed to prefer things."
+    },
+    {
+     "k": "p",
+     "t": "A fisherman's daughter found the one-star ball tangled in her net. She thought it was a pretty stone and kept it on her windowsill. Over the years, one by one, travellers stopped at her house, and because she was kind and gave them supper, they left her gifts. A stone with two stars. A stone with five. A stone with seven."
+    },
+    {
+     "k": "p",
+     "t": "She never went looking. She just kept her door open."
+    },
+    {
+     "k": "p",
+     "t": "One night all seven were on the windowsill together, and the sky went black, and a very confused dragon put his head through her kitchen window."
+    },
+    {
+     "k": "p",
+     "t": "\"State your wish.\""
+    },
+    {
+     "k": "p",
+     "t": "She thought about it, and wished that her father's boat would always come home safely. And so it did, every evening, for the rest of his life."
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "The dragon is said to have smiled. I like to think he has a nice smile. I have met him and he does not, but I like to think it anyway.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ Master Roshi has asked us to point out that the dragon is \"very professional.\" (Ed.)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "What the Story Means"
+    },
+    {
+     "k": "p",
+     "t": "People hear this story and think it is about wishes. It is not. It is about gathering."
+    },
+    {
+     "k": "p",
+     "t": "Seven balls. Scattered. Each one found on a different day, in a different place, by a different effort. Nobody finds all seven in an afternoon."
+    },
+    {
+     "k": "p",
+     "t": "That is how anything worth having is built. A habit is not one good day. It is seven, then seven more. A strong body is not one workout. A kind life is not one kind act. You gather them one star at a time, and you keep going even when you have only found two and the other five are very far away."
+    },
+    {
+     "k": "p",
+     "t": "And one day, when you are not even looking, the sky goes black."
+    },
+    {
+     "k": "p",
+     "t": "Now. More tea. And pass the magazines."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "turtle_way",
+  "title": "The Turtle Way",
+  "subtitle": "Slow Training for Fast Results",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Master Roshi, the Turtle Hermit",
+  "genre": "Training manual",
+  "blurb": "The training method that produced the strongest fighters on Earth, explained by the old man in the sunglasses. Turtle shell not included.",
+  "words": 719,
+  "images": [],
+  "piccolo": {
+   "start": "Roshi's training manual. Ignore the jokes, read the rules. He trained Goku. He knows what he's talking about, which I hate.",
+   "mid": "The milk delivery chapter. It's ridiculous. It also works. That's his whole method.",
+   "end": "Consistency over intensity. Rest is training. I'd have said it in one sentence. He took a book. Still right.",
+   "grade": "A",
+   "higher": "An S. Fine. He'll be insufferable if he ever finds out.",
+   "lower": "Lower than an A? Did you actually try any of it? Try it first, then grade it.",
+   "same": "We agree. Annoying man, excellent book."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Rule Zero: You Will Want to Quit"
+    },
+    {
+     "k": "p",
+     "t": "When Goku and Krillin first came to train with me, they were small, eager, and extremely annoying. I gave them a turtle shell each, twenty kilos, and told them to wear it everywhere. Eating. Sleeping. Swimming."
+    },
+    {
+     "k": "p",
+     "t": "On the third day Krillin cried. On the fourth day Goku asked if he could take it off to eat. On the fifth day neither of them noticed it was there."
+    },
+    {
+     "k": "p",
+     "t": "That is the first rule, and it comes before all the others: the start will feel heavy. It is supposed to. The weight does not get lighter. You get stronger. You will not notice the day it happens."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule One: Small Is Not Weak"
+    },
+    {
+     "k": "p",
+     "t": "Everyone wants to start big. They want to run ten kilometres on the first morning and lift a car by Friday. Then they are sore for a week, they miss three days, and they decide they are \"not the training type.\""
+    },
+    {
+     "k": "p",
+     "t": "The Turtle Way starts small. Insultingly small."
+    },
+    {
+     "k": "p",
+     "t": "When the boys started, I did not throw them at a mountain. I gave them a milk delivery round. Down the hill, along the beach, up the hill, and back. Every morning."
+    },
+    {
+     "k": "p",
+     "t": "Small is a seed. Plant enough seeds and you have a forest. Plant one giant tree and it falls over in the first storm."
+    },
+    {
+     "k": "p",
+     "t": "If you cannot do your habit on your worst day, it is too big. Shrink it until you can. Then do it every day. Then, and only then, grow it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Two: The Same Time, Every Day"
+    },
+    {
+     "k": "p",
+     "t": "Turtles are not fast, but they are very regular. Same beach, same rock, same nap."
+    },
+    {
+     "k": "p",
+     "t": "Training at the same time each day means you stop deciding. You do not wake up and wonder whether you will train. It is half past six; therefore, we are delivering milk. The question has already been answered."
+    },
+    {
+     "k": "p",
+     "t": "Willpower is a puddle. Habits are a river. Do not spend your morning standing in a puddle trying to decide whether to jump."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Three: Rest Is Training"
+    },
+    {
+     "k": "p",
+     "t": "My students thought rest was cheating. They wanted to train from dawn to midnight, like heroes in the comics."
+    },
+    {
+     "k": "p",
+     "t": "I made them nap. Every afternoon, an hour, under the palm tree. Krillin thought I was lazy. I was. I was also right."
+    },
+    {
+     "k": "p",
+     "t": "The body gets stronger while you rest, not while you work. Work is the order. Rest is when the order is carried out. Skip the rest and you are shouting orders at a factory that has gone home."
+    },
+    {
+     "k": "p",
+     "t": "Sleep eight hours. Eat properly. Take a day off when your body is begging, and come back the next morning. A turtle that never stops is a turtle that dies tired."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Four: Learn to Be Bored"
+    },
+    {
+     "k": "p",
+     "t": "Nobody tells you this: most of training is boring."
+    },
+    {
+     "k": "p",
+     "t": "The hundredth push-up is not exciting. The four-hundredth day of studying is not exciting. You do it anyway, and you do it again tomorrow, and the boredom is the price of the strength."
+    },
+    {
+     "k": "p",
+     "t": "The young people now want everything to be fun. Fun is nice. Fun runs out. On the days it runs out, show up anyway, do the small version, and go home."
+    },
+    {
+     "k": "p",
+     "t": "The people who become great are not the ones who love it every day. They are the ones who do it on the days they do not."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Five: Have Fun Anyway"
+    },
+    {
+     "k": "p",
+     "t": "I know. I just told you it was boring. I am an old man; I contradict myself."
+    },
+    {
+     "k": "p",
+     "t": "Make it a game. Race your friend up the hill. Count the seagulls. Reward yourself afterwards: I recommend a good magazine and a cold drink, but your tastes may differ.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ Please don't take the magazine advice. (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "Training should not be a prison. It is a long walk with good company. The turtle way is slow, but the turtle gets to see the whole beach."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Final Lesson"
+    },
+    {
+     "k": "p",
+     "t": "When Goku first fought in the World Tournament, people asked me what my secret technique was."
+    },
+    {
+     "k": "p",
+     "t": "I told them: \"Deliver the milk.\""
+    },
+    {
+     "k": "p",
+     "t": "They laughed. They thought I was joking."
+    },
+    {
+     "k": "p",
+     "t": "I was not joking. Do the small thing. Do it every day. Rest. Be bored. Have fun anyway. In a year, you will not recognise yourself."
+    },
+    {
+     "k": "p",
+     "t": "Now go to bed. It is past nine o'clock and turtles do not stay up late."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "desert_wolf",
+  "title": "Desert Wolf, Burning Heart",
+  "subtitle": "",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "\"Y. Wolfe\" (definitely not Yamcha)",
+  "genre": "Romance",
+  "blurb": "A lone bandit. A brilliant heiress. A desert that burns as hot as their love. A pen name fooling absolutely nobody.",
+  "words": 763,
+  "images": [],
+  "piccolo": {
+   "start": "A romance novel. By Yamcha. Under a pen name that is his nickname. I'm reading this for your sake, not mine.",
+   "mid": "The heroine has blue hair and a capsule company. The hero is a desert bandit who is \"devastatingly handsome.\" Subtle.",
+   "end": "It's terrible. I finished it in one sitting. I don't want to talk about it.",
+   "grade": "C",
+   "higher": "You liked it more. Of course you did. The baseball scene was... fine. Don't look at me like that.",
+   "lower": "A D? Brutal. Fair. The poetry in chapter two should be illegal.",
+   "same": "A C. It's bad. It's fun. Both things can be true."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Chapter One: The Wolf of the Wastes"
+    },
+    {
+     "k": "p",
+     "t": "The desert did not forgive. Neither did Ryu Fang."
+    },
+    {
+     "k": "p",
+     "t": "He stood on the ridge in the dying light, his scarf snapping in the hot wind, his scars catching the sun. Below him the highway ran like a grey thread through the sand, and along it, a single capsule car was coming fast."
+    },
+    {
+     "k": "p",
+     "t": "\"Prey,\" he murmured, to no one, because he worked alone. He had always worked alone. The desert had taught him that.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ He had a cat. The cat is in every scene. The author forgot to mention it until chapter three. (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "He leapt. He landed in front of the car. It braked in a scream of tyres and dust."
+    },
+    {
+     "k": "p",
+     "t": "The door opened. Out stepped a woman with hair the colour of a summer sky, a wrench in one hand and a look in her eye that could cut glass."
+    },
+    {
+     "k": "p",
+     "t": "\"You're in my way,\" she said."
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "Ryu Fang, Wolf of the Wastes, terror of the desert highways, opened his mouth to say something devastatingly cool, and found that he had forgotten every word he had ever known."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Two: The Heiress"
+    },
+    {
+     "k": "p",
+     "t": "Her name was Lumi Starling, heiress to Starling Capsule Industries, the cleverest woman in the world, and she was looking for a set of legendary orange gems scattered across the land."
+    },
+    {
+     "k": "p",
+     "t": "\"I need a guide,\" she said. \"You know the desert. I'll pay.\""
+    },
+    {
+     "k": "p",
+     "t": "\"I don't do jobs,\" said Ryu. \"I take what I want.\""
+    },
+    {
+     "k": "p",
+     "t": "\"And what do you want?\""
+    },
+    {
+     "k": "p",
+     "t": "He looked at her. The wind blew. Somewhere, very far away, a wolf howled, which was strange, because there were no wolves in that desert, but it felt right."
+    },
+    {
+     "k": "p",
+     "t": "He wrote her a poem that night by the campfire. It went:"
+    },
+    {
+     "k": "p",
+     "t": "*Your eyes are like two moons,*\n*Shining over the dunes.*\n*I am a wolf,*\n*Hungry for... your gaze.*²"
+    },
+    {
+     "k": "note",
+     "t": "² The author has asked us to note this was \"a first draft.\" It is the only draft. (Ed.)"
+    },
+    {
+     "k": "p",
+     "t": "He did not give her the poem. He burned it, and stared into the fire, and was very mysterious about it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Three: A Rival Appears"
+    },
+    {
+     "k": "p",
+     "t": "They crossed the desert. They crossed the mountains. They were attacked by a gang of pig-faced shapeshifters, and Ryu fought them off with his legendary Wolf Fang Fist while Lumi fixed the car."
+    },
+    {
+     "k": "p",
+     "t": "Then a stranger appeared on the road: a small, cheerful boy with a monkey tail and a stick, who ate an entire roasted fish in one bite and asked if Ryu was strong."
+    },
+    {
+     "k": "p",
+     "t": "\"I'm the strongest in the desert,\" Ryu said."
+    },
+    {
+     "k": "p",
+     "t": "The boy beat him in four seconds."
+    },
+    {
+     "k": "p",
+     "t": "Ryu lay in the sand for a long time, looking at the sky. Lumi leaned over him."
+    },
+    {
+     "k": "p",
+     "t": "\"Are you all right?\""
+    },
+    {
+     "k": "p",
+     "t": "\"I let him win,\" said Ryu Fang. \"For... strategic reasons.\""
+    },
+    {
+     "k": "p",
+     "t": "She smiled. It was the first time she had smiled at him. He decided, then and there, that getting beaten by a child with a monkey tail had been worth it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Four: The Baseball Diamond"
+    },
+    {
+     "k": "p",
+     "t": "Years passed. They were together, then apart, then together, then apart again, because Ryu Fang kept getting distracted by tournaments and, on one occasion, a professional baseball career."
+    },
+    {
+     "k": "p",
+     "t": "He hit forty home runs that season. The crowds chanted his name. Lumi came to one game and sat in the front row, eating a hot dog and not watching."
+    },
+    {
+     "k": "p",
+     "t": "\"You weren't watching,\" he said afterwards."
+    },
+    {
+     "k": "p",
+     "t": "\"I was thinking about an engine.\""
+    },
+    {
+     "k": "p",
+     "t": "\"I hit a home run for you.\""
+    },
+    {
+     "k": "p",
+     "t": "\"That's nice,\" said Lumi, and kissed him on the cheek, and went back to thinking about the engine."
+    },
+    {
+     "k": "p",
+     "t": "He stood on the empty diamond under the stadium lights and understood something at last: you cannot win a person like a tournament. You can only be someone worth staying with."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Epilogue: The Wolf Alone"
+    },
+    {
+     "k": "p",
+     "t": "They did not end up together. In the end, she married a prince. A short, angry prince with terrible manners and magnificent hair."
+    },
+    {
+     "k": "p",
+     "t": "Ryu Fang went back to the desert. He stood on the ridge in the dying light, his scarf snapping in the wind, his cat on his shoulder, and he was not sad. Not really."
+    },
+    {
+     "k": "p",
+     "t": "He had loved, and he had been beaten by a child with a monkey tail, and he had hit forty home runs, and he had grown up."
+    },
+    {
+     "k": "p",
+     "t": "\"Prey,\" he murmured to the empty highway, out of habit."
+    },
+    {
+     "k": "p",
+     "t": "Then he went home and made dinner. The desert did not forgive. But it did, eventually, let you move on."
+    },
+    {
+     "k": "p",
+     "t": "THE END"
+    },
+    {
+     "k": "p",
+     "t": "*Also by Y. Wolfe: Wolf Fang Heart (coming soon), Desert Wolf II: The Wolf Returns (cancelled).*"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "comeback_season",
+  "title": "Comeback Season",
+  "subtitle": "On Losing, Quitting, and Getting Back Up",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Yamcha",
+  "genre": "Memoir",
+  "blurb": "The most defeated fighter on Earth tells you, honestly, how to start again. Includes the crater.",
+  "words": 785,
+  "images": [],
+  "piccolo": {
+   "start": "Yamcha's memoir. The man has lost more fights than anyone alive. That makes him qualified for this, not less.",
+   "mid": "The chapter about the crater. He's laughing at himself. That's the hardest technique there is.",
+   "end": "\"Never miss twice.\" That's the whole book in three words. It's a good three words. Use them.",
+   "grade": "A",
+   "higher": "An S? Good. He's earned one. Don't let him hear it, he'll cry.",
+   "lower": "Lower? Then you've never had to come back from anything. Lucky you. Keep the book anyway.",
+   "same": "Same. Best thing he's ever done, and he did it by admitting he's not the best."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Introduction: The Picture"
+    },
+    {
+     "k": "p",
+     "t": "If you have ever looked up \"Yamcha\" on the West City network, you have seen the picture."
+    },
+    {
+     "k": "p",
+     "t": "It is me, lying face down in a crater, after a fight that lasted about four seconds. My eyes are shut. My arm is bent at an angle that arms do not normally go. Someone turned it into a joke. Then a meme. Then a figurine."
+    },
+    {
+     "k": "p",
+     "t": "For years I hated that picture. Now I keep it on my fridge."
+    },
+    {
+     "k": "p",
+     "t": "This book is about why."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter One: I Used to Be Good"
+    },
+    {
+     "k": "p",
+     "t": "Before you laugh, understand: I was good. I was the desert bandit nobody could catch. I was a top fighter at the World Tournament. I was a professional baseball star."
+    },
+    {
+     "k": "p",
+     "t": "And then the people around me became so strong that \"good\" stopped meaning anything. Goku. Vegeta. Gohan. Aliens. Androids. Every few years someone new shows up who could flick me into orbit."
+    },
+    {
+     "k": "p",
+     "t": "So I did what most people do when they fall behind. I quit. Quietly. I stopped training \"for a while.\" A while became a year. A year became three."
+    },
+    {
+     "k": "p",
+     "t": "If you are reading this because you have fallen off something (a workout, a diet, a habit, a dream), I want you to know: I know. I know exactly how heavy that feels."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Two: Why We Quit"
+    },
+    {
+     "k": "p",
+     "t": "Here is what nobody tells you about quitting. It is almost never one big decision."
+    },
+    {
+     "k": "p",
+     "t": "It is one missed day. Then a second, because the first one already broke the streak, so what does it matter? Then a week, because you feel bad about the two days and you'd rather not think about it. Then you're not \"someone who trains\" any more. You're someone who used to."
+    },
+    {
+     "k": "p",
+     "t": "It is not laziness. It is embarrassment. You stop because going back means admitting you stopped."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Three: Never Miss Twice"
+    },
+    {
+     "k": "p",
+     "t": "Krillin taught me this one, and I have never forgiven him for how simple it is."
+    },
+    {
+     "k": "p",
+     "t": "Missing one day is an accident. Missing two days is the start of a new habit, the habit of not doing it."
+    },
+    {
+     "k": "p",
+     "t": "So: never miss twice. If you skipped yesterday, today is the most important day of the whole year. Not because today's workout matters so much, but because today decides whether yesterday was an accident or a beginning."
+    },
+    {
+     "k": "p",
+     "t": "Do the smallest possible version. One push-up. One page. One glass of water. It doesn't matter. You are not training your body today. You are training the part of you that comes back."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Four: The Crater"
+    },
+    {
+     "k": "p",
+     "t": "I want to talk about the picture again."
+    },
+    {
+     "k": "p",
+     "t": "When it happened, I was furious and humiliated. I avoided everyone for months. I thought the whole world was laughing at me, and to be fair, a lot of it was."
+    },
+    {
+     "k": "p",
+     "t": "But then my friends came round. Puar brought soup. Krillin brought beer. Goku brought a fish, for some reason. Nobody mentioned the crater. They just sat with me."
+    },
+    {
+     "k": "p",
+     "t": "And I realised: the people who matter don't care that you fell. They care that you're still here."
+    },
+    {
+     "k": "p",
+     "t": "The crater was not the end of my story. It was a scene in the middle. Every comeback has one."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Five: Starting Again, Practically"
+    },
+    {
+     "k": "p",
+     "t": "Here is what actually worked for me, after years of failing to restart:"
+    },
+    {
+     "k": "p",
+     "t": "**Make it tiny.** My first comeback workout was ten minutes. I felt stupid. I did it anyway."
+    },
+    {
+     "k": "p",
+     "t": "**Tell someone.** I told Puar I was training again. Now I had someone to disappoint, which turns out to be a great motivator."
+    },
+    {
+     "k": "p",
+     "t": "**Track it.** A tick on a calendar. A check in an app. Seeing the ticks line up does something to your brain that no speech can."
+    },
+    {
+     "k": "p",
+     "t": "**Forgive the gaps.** I still miss days. Everyone does. A gap is not a failure. Two gaps in a row is a warning. That's all."
+    },
+    {
+     "k": "p",
+     "t": "**Stop comparing.** I will never be as strong as Vegeta. Fine. I am stronger than I was last year. That's the only fight that's actually mine."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Conclusion: Comeback Season"
+    },
+    {
+     "k": "p",
+     "t": "People think a comeback is one dramatic moment: the music swells, the hero rises from the crater, everyone cheers."
+    },
+    {
+     "k": "p",
+     "t": "It isn't. A comeback is boring. It's Tuesday. It's ten minutes when you'd rather be in bed. It's doing the thing again after you'd decided you were the kind of person who doesn't."
+    },
+    {
+     "k": "p",
+     "t": "It's every season, really. You're always coming back from something."
+    },
+    {
+     "k": "p",
+     "t": "So if you fell, get up. If you can't get up, roll over. If you can't roll over, lie there for a bit and wave, and let your friends come and sit with you."
+    },
+    {
+     "k": "p",
+     "t": "Then tomorrow, do one push-up."
+    },
+    {
+     "k": "p",
+     "t": "The picture's still on my fridge. Every morning I look at it, and I smile, and I go for a run."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "krillin_1",
+  "title": "Krillin Investigates",
+  "subtitle": "Case One: The Missing Senzu",
+  "series": "Krillin Investigates",
+  "volume": 1,
+  "of": 3,
+  "author": "Krillin",
+  "genre": "Mystery",
+  "blurb": "A bag of healing beans vanishes from Korin's tower. Only one detective is short enough to search under the furniture.",
+  "words": 668,
+  "images": [],
+  "piccolo": {
+   "start": "A mystery. I'll solve it before he does. Watch.",
+   "mid": "I suspect the cat. The cat has been suspicious for a thousand years.",
+   "end": "It wasn't the cat. I'll admit the ending got me. Krillin's cleverer than people give him credit for.",
+   "grade": "B",
+   "higher": "You guessed it before the end, didn't you. Fine. An A from you is fair.",
+   "lower": "Lower? The clue with the crumbs was good. Go back and look.",
+   "same": "A B. Solid case. Better jokes than detective."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "The Call"
+    },
+    {
+     "k": "p",
+     "t": "The phone rang at six in the morning, which is the worst time for a phone to ring, unless you're a monk, which I used to be, so I answered it."
+    },
+    {
+     "k": "p",
+     "t": "\"Krillin,\" said a voice like a very old cat. \"It's Korin. The beans are gone.\""
+    },
+    {
+     "k": "p",
+     "t": "I was at the tower by seven."
+    },
+    {
+     "k": "p",
+     "t": "Korin's tower goes up so far you can't see the top from the ground. You climb it, or you fly, and if you're me at seven in the morning, you fly while complaining. At the top, the old cat sage was pacing in circles, his walking stick tapping the floor."
+    },
+    {
+     "k": "p",
+     "t": "\"The whole bag,\" he said. \"Twelve beans. Gone overnight.\""
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Scene"
+    },
+    {
+     "k": "p",
+     "t": "I'm a fighter, not a detective. But I've watched a lot of detective shows with Eighteen, and I know the first rule: look at everything before you talk."
+    },
+    {
+     "k": "p",
+     "t": "The bean bag hung on its usual hook by the window. Empty. The window was open. On the sill there were crumbs. Not bean crumbs. Biscuit crumbs, the round chocolate kind."
+    },
+    {
+     "k": "p",
+     "t": "The floor had footprints in the dust. Big ones, round and heavy. And a few smaller ones, like a little kid's."
+    },
+    {
+     "k": "p",
+     "t": "\"Who was here last night?\" I asked."
+    },
+    {
+     "k": "p",
+     "t": "\"Yajirobe,\" said Korin, with feeling. \"He's always here. Eating.\""
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Suspects"
+    },
+    {
+     "k": "p",
+     "t": "There were three people who could have reached the top of the tower overnight."
+    },
+    {
+     "k": "p",
+     "t": "**Yajirobe**, the big samurai who lives up here and eats everything. Big footprints. Loves food. Obvious suspect. Too obvious."
+    },
+    {
+     "k": "p",
+     "t": "**Goku**, who visits whenever he's hungry. Loves senzu beans. But he'd just ask."
+    },
+    {
+     "k": "p",
+     "t": "**Gohan's little brother Goten**, who was \"visiting with Grandpa Ox-King\" nearby that week. Small footprints. Unexplained."
+    },
+    {
+     "k": "p",
+     "t": "I made a list. I always make a list. It's the only thing I remember from monk school."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Interviews"
+    },
+    {
+     "k": "p",
+     "t": "Yajirobe was asleep on the lower terrace, snoring like a landslide."
+    },
+    {
+     "k": "p",
+     "t": "\"Wasn't me,\" he said, before I'd asked anything. \"I was asleep.\""
+    },
+    {
+     "k": "p",
+     "t": "\"Then why are your footprints by the window?\""
+    },
+    {
+     "k": "p",
+     "t": "\"Getting a biscuit. Korin hides them up there. They're the chocolate ones.\""
+    },
+    {
+     "k": "p",
+     "t": "\"Did you see the beans?\""
+    },
+    {
+     "k": "p",
+     "t": "\"Bag was full when I got my biscuit. Full! Counted 'em. Twelve. I count food. It's a gift.\""
+    },
+    {
+     "k": "p",
+     "t": "He went back to sleep. I looked at his hands. Chocolate on the fingers. No bean dust. Bean dust is green and gets everywhere; ask anyone who's ever eaten one."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Clue in the Crumbs"
+    },
+    {
+     "k": "p",
+     "t": "I went back to the window and looked at the crumbs again. They were on the sill, sure. But there were also crumbs on the floor, leading away from the window in a little trail, across the room, and down the stairs."
+    },
+    {
+     "k": "p",
+     "t": "The trail was small and messy and wobbly, like whoever had been eating had been running and eating and maybe also giggling."
+    },
+    {
+     "k": "p",
+     "t": "Next to the trail: the small footprints."
+    },
+    {
+     "k": "p",
+     "t": "And on the bottom stair, half-hidden, a single green bean. Squashed."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Solution"
+    },
+    {
+     "k": "p",
+     "t": "I found Goten in the garden of the Ox-King's cabin, lying in the sun with a very full belly and an empty paper bag next to him."
+    },
+    {
+     "k": "p",
+     "t": "\"Goten,\" I said. \"Did you take Korin's beans?\""
+    },
+    {
+     "k": "p",
+     "t": "He looked at me with enormous eyes. \"They were beans,\" he said. \"Grandpa said I have to eat my beans.\""
+    },
+    {
+     "k": "p",
+     "t": "The case was solved. A six-year-old half-Saiyan had heard \"eat your vegetables,\" taken it extremely literally, climbed a tower the height of a mountain in the middle of the night, swiped a biscuit for the road, and eaten twelve of the most powerful healing beans in the world."
+    },
+    {
+     "k": "p",
+     "t": "He'd never been healthier in his life. He also didn't sleep for three days."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Epilogue"
+    },
+    {
+     "k": "p",
+     "t": "Korin grew a new batch. It took a month. Yajirobe kept count."
+    },
+    {
+     "k": "p",
+     "t": "I went home and told Eighteen the whole story, and she said, \"So the kid did it. Obviously. Small footprints.\""
+    },
+    {
+     "k": "p",
+     "t": "\"There were big footprints too,\" I said. \"It could have been anyone.\""
+    },
+    {
+     "k": "p",
+     "t": "\"It was obviously the kid.\""
+    },
+    {
+     "k": "p",
+     "t": "I'm starting to think she should be the detective. But she says she's busy, so for now, it's me."
+    },
+    {
+     "k": "p",
+     "t": "**Case closed.**"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "krillin_2",
+  "title": "Krillin Investigates",
+  "subtitle": "Case Two: The Capsule Corp Caper",
+  "series": "Krillin Investigates",
+  "volume": 2,
+  "of": 3,
+  "author": "Krillin",
+  "genre": "Mystery",
+  "blurb": "A priceless prototype disappears from Bulma's lab during her own birthday party. Fifty guests, one thief, no alibis.",
+  "words": 642,
+  "images": [],
+  "piccolo": {
+   "start": "A locked-room mystery at Bulma's party. I was at that party. In the corner. I saw everything.",
+   "mid": "He's suspecting Vegeta. Vegeta would never steal. He'd just take it and tell you.",
+   "end": "The robot. Of course it was the robot. I should have known; the robot was the only one at the party having fun.",
+   "grade": "A",
+   "higher": "An S. Fair. The twist was good. I won't say I missed it. I'll say I let him have it.",
+   "lower": "Lower? The robot was set up from page one. Look at the cake.",
+   "same": "An A. Best of the three. Don't tell the other two."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "The Party"
+    },
+    {
+     "k": "p",
+     "t": "Bulma throws a party every year, and every year it's bigger. This year there was a band, a pool, three ice sculptures of Bulma, and a cake shaped like Capsule Corporation that was taller than me. Admittedly, that's not saying much."
+    },
+    {
+     "k": "p",
+     "t": "I was by the snack table with Eighteen when the alarm went off."
+    },
+    {
+     "k": "p",
+     "t": "Every light in the building turned red. A voice said, \"SECURITY BREACH: LAB FOUR.\" And Bulma, in a party dress and holding a glass, said a word I won't print, and ran for the stairs."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Crime"
+    },
+    {
+     "k": "p",
+     "t": "Lab Four is Bulma's private workshop. One door. Fingerprint lock. No windows. Inside, on a glass stand that was now empty, there had been her newest invention: the Pocket Gravity Generator, a device the size of an egg that could make any room ten times heavier."
+    },
+    {
+     "k": "p",
+     "t": "\"It's worth more than this building,\" Bulma said. \"And it's dangerous. If someone switches it on by accident, they'll be flattened.\""
+    },
+    {
+     "k": "p",
+     "t": "The door log showed only two fingerprints all evening: Bulma's, at six o'clock, and then the alarm at nine."
+    },
+    {
+     "k": "p",
+     "t": "Nobody had opened the door. But the generator was gone."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Suspects"
+    },
+    {
+     "k": "p",
+     "t": "Fifty guests. I narrowed it down."
+    },
+    {
+     "k": "p",
+     "t": "**Vegeta.** Wanted a gravity generator for months. Bulma kept saying \"it's not ready.\" He was not at the party. He \"doesn't attend parties.\" He was, conveniently, \"training\" in the gravity room next door to Lab Four."
+    },
+    {
+     "k": "p",
+     "t": "**Oolong.** Shapeshifting pig. Could turn into anything small enough to fit under a door. Was seen by the snack table, then not seen for twenty minutes."
+    },
+    {
+     "k": "p",
+     "t": "**Master Roshi.** Was also missing for twenty minutes. I think we all know what he was looking for, and it wasn't a gravity generator."
+    },
+    {
+     "k": "p",
+     "t": "**The serving robot.** Bulma's newest helper, carrying drinks and cake. Nobody suspects the robot."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Interviews"
+    },
+    {
+     "k": "p",
+     "t": "Vegeta, sweating in the gravity room: \"If I had taken it, woman, I'd be using it. Do you see me using it? I'm using this one. It's broken. It only goes to three hundred.\" He had a point."
+    },
+    {
+     "k": "p",
+     "t": "Oolong, eating cake: \"I was in the bathroom! For twenty minutes! Look, there was a lot of cake.\" I checked. There had been a lot of cake."
+    },
+    {
+     "k": "p",
+     "t": "Master Roshi, holding a magazine: \"I was reading.\" I didn't check. Nobody wanted to check."
+    },
+    {
+     "k": "p",
+     "t": "The serving robot, holding a tray: \"WOULD YOU LIKE A DRINK?\""
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Clue in the Cake"
+    },
+    {
+     "k": "p",
+     "t": "I went back to the party to think. That's when I noticed the cake."
+    },
+    {
+     "k": "p",
+     "t": "The giant Capsule Corp cake had sunk. Not melted, sunk. The whole middle had collapsed, as if something incredibly heavy were sitting inside it, slowly getting heavier."
+    },
+    {
+     "k": "p",
+     "t": "The robot had served that cake. The robot had a cake slicer on one arm, and on its other arm, a little grabber, for picking up empty glasses."
+    },
+    {
+     "k": "p",
+     "t": "And the robot was the only thing at the party Bulma hadn't locked out of her lab, because the robot's job was to clean it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Solution"
+    },
+    {
+     "k": "p",
+     "t": "\"It wasn't a thief,\" I told Bulma. \"It was tidying up.\""
+    },
+    {
+     "k": "p",
+     "t": "The robot had been programmed to clear the lab at nine, collecting anything round and egg-sized and putting it away. It decided the gravity generator was a dirty glass. It picked it up, took it downstairs, and, because it was also programmed to \"keep the cake safe,\" tucked the egg inside the cake for safe-keeping."
+    },
+    {
+     "k": "p",
+     "t": "Then somebody at the party, probably Oolong, had leaned on the cake and switched it on."
+    },
+    {
+     "k": "p",
+     "t": "The cake was now ten times heavier than a cake should be. We had to cut it out with a ki blast."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Epilogue"
+    },
+    {
+     "k": "p",
+     "t": "Bulma reprogrammed the robot. Vegeta got the generator, eventually. He says it's \"adequate.\""
+    },
+    {
+     "k": "p",
+     "t": "Eighteen said, \"So it was the robot. Obviously. Nobody suspects the robot.\""
+    },
+    {
+     "k": "p",
+     "t": "\"Then how was it obvious?\""
+    },
+    {
+     "k": "p",
+     "t": "\"Because nobody suspects the robot.\""
+    },
+    {
+     "k": "p",
+     "t": "I'm writing that down. That's a good detective rule."
+    },
+    {
+     "k": "p",
+     "t": "**Case closed.**"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "krillin_3",
+  "title": "Krillin Investigates",
+  "subtitle": "Case Three: The Tournament Fix",
+  "series": "Krillin Investigates",
+  "volume": 3,
+  "of": 3,
+  "author": "Krillin",
+  "genre": "Mystery",
+  "blurb": "Someone is rigging the World Martial Arts Tournament. The champion is suspiciously happy. The detective is suspiciously short. The final case.",
+  "words": 626,
+  "images": [],
+  "piccolo": {
+   "start": "The tournament one. He's going after Mr. Satan. That's not a mystery, that's a hobby.",
+   "mid": "The champion is lying. Everyone knows the champion is lying. The question is about what.",
+   "end": "He solved it and let it go. That's the best thing a detective can do sometimes. Good ending.",
+   "grade": "B",
+   "higher": "Higher? You liked the ending. I liked it too. Fine.",
+   "lower": "A C? The middle drags. I'll give you that.",
+   "same": "A B. Good series. He should write more. Don't tell him I said so."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "The Rumour"
+    },
+    {
+     "k": "p",
+     "t": "Everyone knows the World Martial Arts Tournament is rigged. That's not news. Mr. Satan has been champion for years, and everyone who's seen a real fight knows he couldn't beat a grumpy goose."
+    },
+    {
+     "k": "p",
+     "t": "But this year, the rumour was different. This year, someone was paying fighters to lose to Mr. Satan in the first round."
+    },
+    {
+     "k": "p",
+     "t": "The tournament director asked me to look into it, quietly. I said yes, because he gave me a free pass to the buffet."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Evidence"
+    },
+    {
+     "k": "p",
+     "t": "Three fighters had pulled out at the last minute, all with the same excuse: \"a sudden injury.\""
+    },
+    {
+     "k": "p",
+     "t": "**Fighter one**, a giant called Bronco, said he'd sprained his ankle. I watched him jog up the stairs to the canteen two at a time."
+    },
+    {
+     "k": "p",
+     "t": "**Fighter two**, a kickboxer called Lin, said she'd hurt her back. She was carrying three suitcases."
+    },
+    {
+     "k": "p",
+     "t": "**Fighter three**, a wrestler called the Mighty Mask, said his mask was \"in the wash.\""
+    },
+    {
+     "k": "p",
+     "t": "All three had something else in common. They had all, the week before, received a brand new hover car. All three hover cars were the same colour: gold. With a little champion's belt painted on the side."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Prime Suspect"
+    },
+    {
+     "k": "p",
+     "t": "Mr. Satan was in the champion's lounge, signing photographs of himself."
+    },
+    {
+     "k": "p",
+     "t": "\"Bribery?\" he said, very loudly. \"ME? The champion of the world? The man who defeated Cell? Ha! HA HA! I don't need to pay anyone! They fear me! They FEAR me!\""
+    },
+    {
+     "k": "p",
+     "t": "His manager, standing behind him, looked very tired. On the table there was a stack of brochures. Gold hover cars. With a little champion's belt on the side."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Twist"
+    },
+    {
+     "k": "p",
+     "t": "I followed the manager. I'm short; following people is easy."
+    },
+    {
+     "k": "p",
+     "t": "He went to a phone box (an actual phone box, very old-fashioned) and called someone, and said, \"He's asking questions. The bald one. The small bald one.\""
+    },
+    {
+     "k": "p",
+     "t": "I was standing right behind him."
+    },
+    {
+     "k": "p",
+     "t": "\"Hello,\" I said."
+    },
+    {
+     "k": "p",
+     "t": "He confessed straight away. It wasn't Mr. Satan who was paying the fighters. It was the manager. He'd been doing it for years without telling the champion, because Mr. Satan genuinely believes he's the strongest man in the world, and his manager had decided that the world (and the sponsorship money) was happier if he kept believing it."
+    },
+    {
+     "k": "p",
+     "t": "\"He'd be heartbroken,\" said the manager. \"He'd have to know. You don't understand: he's a good man. Ridiculous. But good. He visits hospitals. He gives to orphanages. He'd just... stop.\""
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Choice"
+    },
+    {
+     "k": "p",
+     "t": "Here's the thing about being a detective: solving the case is the easy part. Deciding what to do with the answer is the hard part."
+    },
+    {
+     "k": "p",
+     "t": "I could tell everyone. The manager would be fired. The tournament would be cleaned up. Mr. Satan would find out the truth, on live television."
+    },
+    {
+     "k": "p",
+     "t": "I thought about it for a long time. Then I bought a hot dog. Then I thought about it some more."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Solution"
+    },
+    {
+     "k": "p",
+     "t": "I told the director the truth. The bribes stopped. The three fighters came back the next year and fought properly."
+    },
+    {
+     "k": "p",
+     "t": "And Mr. Satan? He fought in the final that year against a real opponent with no money changing hands, and he lost in about eleven seconds."
+    },
+    {
+     "k": "p",
+     "t": "He got up. He brushed off his gi. He grabbed the microphone, and he said: \"WHAT A FIGHT! I LET YOU WIN TO INSPIRE THE YOUTH!\" And the crowd went wild anyway, because they love him."
+    },
+    {
+     "k": "p",
+     "t": "He visited the children's hospital the next morning, same as always."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Epilogue"
+    },
+    {
+     "k": "p",
+     "t": "Eighteen asked me why I didn't tell the whole world."
+    },
+    {
+     "k": "p",
+     "t": "\"Because the truth fixed what was broken,\" I said. \"Everything else, he can keep.\""
+    },
+    {
+     "k": "p",
+     "t": "She thought about it. Then she said, \"That's actually pretty good, Krillin.\""
+    },
+    {
+     "k": "p",
+     "t": "That's the best review I've ever had. I'm hanging up the detective hat while I'm ahead."
+    },
+    {
+     "k": "p",
+     "t": "**Case closed. All three.**"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "silence_poems",
+  "title": "Silence, and Other Poems",
+  "subtitle": "",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Piccolo",
+  "genre": "Poetry",
+  "blurb": "Short poems from the mountain, the waterfall and the long wait. Not intended for publication. Published anyway.",
+  "words": 235,
+  "images": [],
+  "piccolo": {
+   "start": "...Where did you get this. Bulma. It was Bulma. I wrote these for no one. Fine. Read them. Quietly.",
+   "mid": "Don't read the one about Gohan out loud. Don't read any of them out loud.",
+   "end": "You finished it. I don't know what to say. That's appropriate, considering the title.",
+   "grade": "C",
+   "higher": "You rated it higher than I did. I... thank you. Never mention this call again.",
+   "lower": "Lower than a C. Honest. Good. I respect that more than praise.",
+   "same": "A C. We agree. Poetry is not my strongest technique."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Foreword"
+    },
+    {
+     "k": "p",
+     "t": "These were found in a cave behind a waterfall, folded inside a turban. The author did not want them published. Capsule Corporation published them anyway, on the grounds that \"they're actually good.\" The author has been informed. He was not pleased."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Silence"
+    },
+    {
+     "k": "p",
+     "t": "The waterfall is loud.\nAfter a hundred years\nit is the quiet."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Training"
+    },
+    {
+     "k": "p",
+     "t": "Stand on the cliff.\nThe wind will try to move you.\nLet it try."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Namek"
+    },
+    {
+     "k": "p",
+     "t": "A green sky I never saw.\nI carry it anyway,\nlike a stone in a pocket."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "For a Student"
+    },
+    {
+     "k": "p",
+     "t": "He was four, and crying,\nand I left him in the wild\nto make him strong."
+    },
+    {
+     "k": "p",
+     "t": "He became strong.\nHe was always going to.\nI just wanted to be there when he did."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Hunger"
+    },
+    {
+     "k": "p",
+     "t": "I do not eat.\nI watch them eat.\nThey seem very happy. I do not understand it. I wish I did."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Earth"
+    },
+    {
+     "k": "p",
+     "t": "I was born to destroy it.\nNow I water the plants\nwhen they go away on holiday."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rival"
+    },
+    {
+     "k": "p",
+     "t": "Goku laughs in a fight.\nI used to think it was disrespect.\nIt is the opposite."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Wait"
+    },
+    {
+     "k": "p",
+     "t": "Most of strength is waiting:\nfor the body to heal,\nfor the moment, for the student\nto be ready to hear it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Sunrise"
+    },
+    {
+     "k": "p",
+     "t": "Every morning I meditate\nfacing east.\nI have never once said it was beautiful.\nIt is."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Last Poem"
+    },
+    {
+     "k": "p",
+     "t": "Enough.\nThe page is full of words.\nI came here for the silence."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "notes_stillness",
+  "title": "Notes on Stillness",
+  "subtitle": "",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Piccolo",
+  "genre": "Philosophy",
+  "blurb": "On attention, boredom, fear and the mind, from a warrior who has spent more time sitting still than anyone alive.",
+  "words": 547,
+  "images": [],
+  "piccolo": {
+   "start": "My own book. I'll be brief: read it slowly. If you skim, you're proving chapter one.",
+   "mid": "The chapter on boredom is the important one. If you got bored reading it, good. Sit with that.",
+   "end": "You finished. Now put the phone down for ten minutes. That's the last chapter, and it isn't written down.",
+   "grade": "B",
+   "higher": "Higher than I'd give it. I'll take it. Don't let it go to your head. Or mine.",
+   "lower": "Lower. Fair. I'm a better teacher in person. Come and meditate and we'll discuss it.",
+   "same": "A B. Good enough to be useful. Not good enough to stop practising."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "One: The Scattered Mind"
+    },
+    {
+     "k": "p",
+     "t": "Your mind is a pond. Every thought you have is a stone thrown into it. Most people throw so many stones they have never seen the bottom."
+    },
+    {
+     "k": "p",
+     "t": "You check something. Then something else. Then the first thing again. You are never bored for a second, and you are never still for a second, and you wonder why you are always tired."
+    },
+    {
+     "k": "p",
+     "t": "A scattered mind is not weak. It is spread thin. The same strength gathered into one point would break mountains. That is all focus is: the same power, in one place."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Two: Attention Is the Real Training"
+    },
+    {
+     "k": "p",
+     "t": "People think training is muscles. Muscles are the result. Training is attention."
+    },
+    {
+     "k": "p",
+     "t": "When you lift, attend to the lift. When you study, attend to the page. When your son talks to you, attend to your son. Half the effort, fully present, beats full effort half there."
+    },
+    {
+     "k": "p",
+     "t": "A trick, since you humans like tricks: before you begin anything, take one slow breath and say, silently, what you are about to do. \"I am about to study.\" It sounds foolish. It works. The mind likes to know where it is going."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Three: On Boredom"
+    },
+    {
+     "k": "p",
+     "t": "Boredom is not your enemy. It is the door."
+    },
+    {
+     "k": "p",
+     "t": "Every great skill lies on the other side of a very boring hallway. The musician practising scales. The student doing the same problem for the fifth time. The fighter repeating one punch a thousand times."
+    },
+    {
+     "k": "p",
+     "t": "Most people reach the hallway, feel bored, and leave. They think boredom means they are doing it wrong. It means they are doing it."
+    },
+    {
+     "k": "p",
+     "t": "Next time you are bored, do not run. Stay for five more minutes. Notice what the boredom actually feels like. A slight itch. A pull towards something shinier. That is all it is. It cannot hurt you. It can only stop you, and only if you let it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Four: On Fear"
+    },
+    {
+     "k": "p",
+     "t": "Before a fight, I am afraid. Every time. For centuries."
+    },
+    {
+     "k": "p",
+     "t": "Fear is information. It says: this matters. It says: be careful. It does not say: run away. That part is your choice."
+    },
+    {
+     "k": "p",
+     "t": "When you are afraid of starting something (a test, a hard conversation, a new habit), do not wait for the fear to leave. It will not leave. Bring it with you. Let it sit in the back seat. Drive anyway."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Five: Stillness in Motion"
+    },
+    {
+     "k": "p",
+     "t": "Stillness is not only for sitting. A good fighter is still inside while his body moves at full speed. A good father is still inside while his children scream."
+    },
+    {
+     "k": "p",
+     "t": "This is the real goal of meditation. Not to escape the noise. To carry the quiet into the noise."
+    },
+    {
+     "k": "p",
+     "t": "Practise it in small ways. When you wash a cup, wash the cup. When you walk to the car, feel your feet. When you feel the rush building, stop for one breath. One breath is enough to remember you are there."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Six: The Last Chapter"
+    },
+    {
+     "k": "p",
+     "t": "This chapter is not written down."
+    },
+    {
+     "k": "p",
+     "t": "Put this book down. Sit somewhere. Close your eyes or don't. Breathe slowly for ten minutes. Notice your thoughts arriving, and let them leave. When you get distracted, and you will, come back to the breath. Do not scold yourself. Just come back."
+    },
+    {
+     "k": "p",
+     "t": "That is the whole practice. Coming back. Again and again."
+    },
+    {
+     "k": "p",
+     "t": "I'll know if you skip it."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "feeding_saiyan",
+  "title": "Feeding a Saiyan",
+  "subtitle": "Real Food for Hungry Fighters (and Their Families)",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Chi-Chi",
+  "genre": "Cookbook",
+  "blurb": "Simple, filling, honest recipes from the woman who has fed three Saiyans for twenty years. Human portions included. Saiyan portions: multiply by ten.",
+  "words": 672,
+  "images": [
+   "feeding_saiyan_oats",
+   "feeding_saiyan_rice_bowl"
+  ],
+  "piccolo": {
+   "start": "A cookbook. I don't eat. I'm reading it for you. She's terrifying and organised; the recipes will be good.",
+   "mid": "The section on portion sizes. \"For a human, divide by ten.\" That's the most useful sentence in the book.",
+   "end": "I still don't eat. But I understand why they sit at her table every night. It isn't the food.",
+   "grade": "A",
+   "higher": "You cooked something from it, didn't you. Good. Eat like a person, train like a Saiyan.",
+   "lower": "Lower? Try the oats before you judge. She'll know if you didn't.",
+   "same": "An A. She'd want an S. Don't tell her."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "A Word from the Kitchen"
+    },
+    {
+     "k": "p",
+     "t": "Twenty years ago I married a man who could eat forty bowls of rice at one sitting. Then I had two sons who could do the same. I have cooked more meals than any woman on Earth, and I have opinions."
+    },
+    {
+     "k": "p",
+     "t": "Here they are."
+    },
+    {
+     "k": "p",
+     "t": "Feed your body like it is something you love. Not like a bin. Real food, mostly. Vegetables at every meal, yes, even you. Water, not fizzy drinks. Sit down to eat; do not eat standing over the sink like a raccoon."
+    },
+    {
+     "k": "p",
+     "t": "And for humans, the portions in this book are human portions. If you are married to a Saiyan, multiply by ten and start cooking at four in the morning.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ Rough calorie numbers are included for anyone counting. They're estimates, not science. (Ed.)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Mount Paozu Morning Oats"
+    },
+    {
+     "k": "p",
+     "t": "The breakfast that got Gohan through every exam."
+    },
+    {
+     "k": "img",
+     "t": "Morning oats with banana",
+     "n": "feeding_saiyan_oats"
+    },
+    {
+     "k": "li",
+     "t": "- 1 cup of rolled oats"
+    },
+    {
+     "k": "li",
+     "t": "- 1 cup of milk and half a cup of water"
+    },
+    {
+     "k": "li",
+     "t": "- 1 banana, half mashed in, half sliced on top"
+    },
+    {
+     "k": "li",
+     "t": "- A spoon of peanut butter"
+    },
+    {
+     "k": "li",
+     "t": "- A pinch of cinnamon"
+    },
+    {
+     "k": "p",
+     "t": "Simmer the oats in the milk and water for five minutes, stirring. Stir in the mashed banana and cinnamon. Top with the sliced banana and the peanut butter."
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "One bowl. About 550 calories. Keeps you full until lunch, unless you are Goku, in which case it keeps you full until 7:15."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Fighter's Rice Bowl"
+    },
+    {
+     "k": "p",
+     "t": "Lunch, dinner, whenever. Build it in four layers."
+    },
+    {
+     "k": "img",
+     "t": "The fighter's rice bowl",
+     "n": "feeding_saiyan_rice_bowl"
+    },
+    {
+     "k": "li",
+     "t": "- **Base:** a cup of cooked rice (brown if you're good, white if you're tired)"
+    },
+    {
+     "k": "li",
+     "t": "- **Protein:** a grilled chicken breast, sliced, or two eggs, or a block of tofu"
+    },
+    {
+     "k": "li",
+     "t": "- **Vegetables:** whatever's in the fridge, steamed or stir-fried: broccoli, carrots, spinach, peppers"
+    },
+    {
+     "k": "li",
+     "t": "- **Sauce:** a spoon of soy sauce, a little sesame oil, chilli if you're brave"
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "About 600 calories with chicken. Cook the rice and chicken in a big batch on Sunday, and every weekday lunch takes five minutes. This is the most important sentence in this book: **cook once, eat four times.**"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Ox-King Stew"
+    },
+    {
+     "k": "p",
+     "t": "For cold evenings and big families."
+    },
+    {
+     "k": "li",
+     "t": "- 500 g of beef or lentils (lentils are cheaper and my father won't notice)"
+    },
+    {
+     "k": "li",
+     "t": "- 2 onions, 3 carrots, 3 potatoes, all chopped"
+    },
+    {
+     "k": "li",
+     "t": "- 2 cloves of garlic"
+    },
+    {
+     "k": "li",
+     "t": "- A tin of chopped tomatoes and a litre of stock"
+    },
+    {
+     "k": "p",
+     "t": "Brown the meat or soften the onions in a big pot. Add everything else. Simmer for an hour and a half, lid on, while you do something useful. Serves six humans or one Ox-King. About 450 calories a bowl."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Gohan's Study Snack Box"
+    },
+    {
+     "k": "p",
+     "t": "Not crisps. Never crisps."
+    },
+    {
+     "k": "li",
+     "t": "- A handful of nuts"
+    },
+    {
+     "k": "li",
+     "t": "- An apple or some grapes"
+    },
+    {
+     "k": "li",
+     "t": "- A boiled egg"
+    },
+    {
+     "k": "li",
+     "t": "- A few squares of dark chocolate, as a reward for finishing a chapter"
+    },
+    {
+     "k": "p",
+     "t": "About 400 calories. Pack it the night before so you can't talk yourself into the vending machine."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Goten's Green Pancakes"
+    },
+    {
+     "k": "p",
+     "t": "How I got a five-year-old Saiyan to eat spinach."
+    },
+    {
+     "k": "li",
+     "t": "- 1 cup of flour, 1 egg, 1 cup of milk"
+    },
+    {
+     "k": "li",
+     "t": "- A big handful of fresh spinach"
+    },
+    {
+     "k": "li",
+     "t": "- A spoon of honey"
+    },
+    {
+     "k": "p",
+     "t": "Blend everything until it's bright green. Fry small pancakes in a little oil. Tell the child they are \"monster pancakes.\" He will eat thirty. You may eat three, about 300 calories."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rules from Chi-Chi's Kitchen"
+    },
+    {
+     "k": "li",
+     "t": "1. **Plan the week on Sunday.** Decide five dinners. Buy for five dinners. Stop standing in front of an open fridge at seven o'clock hoping it will make a decision for you."
+    },
+    {
+     "k": "li",
+     "t": "2. **Water first.** Half the time you think you're hungry, you're thirsty."
+    },
+    {
+     "k": "li",
+     "t": "3. **Vegetables on the plate first,** then everything else around them."
+    },
+    {
+     "k": "li",
+     "t": "4. **Eat at a table, together,** without screens. I mean it. Goku, I mean it."
+    },
+    {
+     "k": "li",
+     "t": "5. **Treats are allowed.** On purpose. Not by accident at midnight."
+    },
+    {
+     "k": "li",
+     "t": "6. **Cook with your family.** Children who help cook eat what they cooked. Husbands who help cook learn where the pans live."
+    },
+    {
+     "k": "p",
+     "t": "Now go and wash your hands. Dinner's at six."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "world_by_capsule",
+  "title": "The World by Capsule",
+  "subtitle": "A Traveller's Guide",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Bulma Brief",
+  "genre": "Travel guide",
+  "blurb": "Where to go, what to see and what to avoid, by the woman who has crossed the world in search of seven orange balls and a decent hotel.",
+  "words": 596,
+  "images": [
+   "world_capsule_west_city",
+   "world_capsule_kame_house",
+   "world_capsule_paozu",
+   "world_capsule_lookout"
+  ],
+  "piccolo": {
+   "start": "A travel guide by Bulma. She's been everywhere. She complained about all of it. This should be informative.",
+   "mid": "She gave my lookout one star. \"No furniture. Host stares.\" I stand by both.",
+   "end": "Under the complaining, she loves the whole planet. You can tell. That's what makes it good.",
+   "grade": "B",
+   "higher": "Higher than me? You liked the West City chapter. She does sell it well.",
+   "lower": "Lower? It's a bit of an advert for Capsule Corp. Fair.",
+   "same": "A B. Useful. Funny. Slightly rude about my home."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "How to Use This Guide"
+    },
+    {
+     "k": "p",
+     "t": "Everywhere in this book can be reached in one day by hover car, or in one hour if you know someone who can fly and you are prepared to be carried like a sack of shopping. I have done both. I recommend the hover car."
+    },
+    {
+     "k": "p",
+     "t": "Ratings are out of five capsules. Five is perfect. One is Kame House."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "West City ★★★★★"
+    },
+    {
+     "k": "img",
+     "t": "West City from the air",
+     "n": "world_capsule_west_city"
+    },
+    {
+     "k": "p",
+     "t": "The best city in the world, and not just because my house is in it."
+    },
+    {
+     "k": "p",
+     "t": "Round buildings, clean streets, hover traffic that mostly obeys the rules, and the finest restaurants on the continent. Visit the Capsule Corporation museum (free on Tuesdays) to see the very first capsule my father ever made. It held a single sock. It changed history."
+    },
+    {
+     "k": "p",
+     "t": "**Eat:** anywhere on Central Avenue. **Avoid:** parking on Sundays."
+    },
+    {
+     "k": "p",
+     "t": "**Best for:** people who like comfort, coffee and civilisation."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Kame House ★★"
+    },
+    {
+     "k": "img",
+     "t": "Kame House at sunset",
+     "n": "world_capsule_kame_house"
+    },
+    {
+     "k": "p",
+     "t": "A pink house on a tiny island in the middle of the ocean. One palm tree. One old man. One turtle."
+    },
+    {
+     "k": "p",
+     "t": "The views are honestly stunning; the sunsets over the sea are some of the best on Earth. The hospitality is enthusiastic. The bathroom is a crime."
+    },
+    {
+     "k": "p",
+     "t": "**Do:** swim, nap, watch the sunset. **Don't:** leave your swimsuit on the line."
+    },
+    {
+     "k": "p",
+     "t": "**Best for:** people who want to train, or to be very, very bored."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Mount Paozu ★★★★"
+    },
+    {
+     "k": "p",
+     "t": "Wild mountains, deep forests, rivers so clean you can drink from them, and wildlife that ranges from cute to \"would eat a car.\""
+    },
+    {
+     "k": "img",
+     "t": "Mount Paozu at dawn",
+     "n": "world_capsule_paozu"
+    },
+    {
+     "k": "p",
+     "t": "Stay with Chi-Chi if you can; it is the best food in this guide. Bring walking boots, a jacket and a sensible attitude to dinosaurs."
+    },
+    {
+     "k": "p",
+     "t": "**Best for:** families, hikers, anyone who needs fresh air and a very large dinner."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Lookout ★"
+    },
+    {
+     "k": "img",
+     "t": "The Lookout, high above the clouds",
+     "n": "world_capsule_lookout"
+    },
+    {
+     "k": "p",
+     "t": "A white platform floating in the sky above the world. Very peaceful. Very, very empty."
+    },
+    {
+     "k": "p",
+     "t": "No furniture. No restaurant. No signal. The host stands at the edge staring at the horizon and does not say hello.¹"
+    },
+    {
+     "k": "note",
+     "t": "¹ The host has asked us to state that \"the lack of furniture is deliberate.\" (Ed.)"
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "There is, however, a garden, a nice little chamber you can't go in for long, and a view of the entire planet. If you need to think about your life, this is the place. Bring your own chair."
+    },
+    {
+     "k": "p",
+     "t": "**Best for:** meditation, perspective, people who enjoy being judged silently."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Desert ★★★"
+    },
+    {
+     "k": "p",
+     "t": "Endless sand, burning days, cold nights, and the most beautiful stars you will ever see."
+    },
+    {
+     "k": "p",
+     "t": "There used to be bandits. One of them is now a respectable baseball player and the other is a talking pig, so it's mostly safe."
+    },
+    {
+     "k": "p",
+     "t": "**Bring:** water, more water, a capsule house with air conditioning."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Penguin Village ★★★★"
+    },
+    {
+     "k": "p",
+     "t": "A small, cheerful village where nothing makes sense: talking animals, a girl robot who can split the planet with a sneeze, and a sun that occasionally gets confused."
+    },
+    {
+     "k": "p",
+     "t": "**Best for:** anyone who needs to laugh. **Avoid:** trying to understand it."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Bulma's Travel Rules"
+    },
+    {
+     "k": "li",
+     "t": "1. **Pack capsules.** House, car, kitchen, shower. Never, ever travel without a shower."
+    },
+    {
+     "k": "li",
+     "t": "2. **Talk to the locals.** Every great adventure I've had started with a stranger saying \"you're looking for what?\""
+    },
+    {
+     "k": "li",
+     "t": "3. **Get lost on purpose.** Leave one afternoon empty. The best places aren't in guides, including this one."
+    },
+    {
+     "k": "li",
+     "t": "4. **Write it down.** Keep a journal. In twenty years you'll forget the hotel but remember the boy who tried to eat your car."
+    },
+    {
+     "k": "li",
+     "t": "5. **Come home.** The world is wonderful. Home is better. Even if home has Vegeta in it."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "creatures_paozu",
+  "title": "Creatures of Mount Paozu",
+  "subtitle": "A Field Guide by Son Gohan, Age 9",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Son Gohan (age 9)",
+  "genre": "Field guide",
+  "blurb": "Every animal on Mount Paozu, carefully studied and drawn by a nine-year-old scientist. Some facts may be made up. Mum checked the spelling.",
+  "words": 508,
+  "images": [
+   "creatures_paozu_trex",
+   "creatures_paozu_fish",
+   "creatures_paozu_bear",
+   "creatures_paozu_pterodactyl"
+  ],
+  "piccolo": {
+   "start": "Gohan wrote this when he was nine. I remember. He followed a dinosaur for a week. I followed him.",
+   "mid": "He gave the giant fish \"five stars for being nice.\" It tried to eat him twice. That's my student.",
+   "end": "He was kind to everything, even the things that bit him. That's not a field guide. That's who he is.",
+   "grade": "S",
+   "higher": "There's nothing above an S. Good try.",
+   "lower": "Lower? He was nine. Grade it like you're nine. ...Fine. I'm biased. I know.",
+   "same": "An S. We agree. I'm not biased. Much."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "About This Book"
+    },
+    {
+     "k": "p",
+     "t": "My name is Son Gohan and I am nine years old and I am going to be a scholar. Mum says scholars write books. So this is my book."
+    },
+    {
+     "k": "p",
+     "t": "I live on Mount Paozu with my mum and my dad. My dad is very strong. Most of the animals here are also very strong, but they are not as strong as my dad. They are nicer than they look, mostly."
+    },
+    {
+     "k": "p",
+     "t": "I have rated each animal out of five stars for \"how nice.\""
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Big Tyrannosaurus"
+    },
+    {
+     "k": "img",
+     "t": "The big tyrannosaurus (drawn by Gohan)",
+     "n": "creatures_paozu_trex"
+    },
+    {
+     "k": "p",
+     "t": "**Size:** as big as our house, plus a bit.\n**Eats:** everything. Once he ate a tree.\n**Where:** the valley by the river."
+    },
+    {
+     "k": "p",
+     "t": "He chased me when I was four. Mr. Piccolo was teaching me then, and he said \"run,\" so I ran. Now we are friends. He likes it when you scratch under his chin with a big stick. Do not do this with a small stick."
+    },
+    {
+     "k": "p",
+     "t": "**Nice:** ★★★ (now)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Giant Fish"
+    },
+    {
+     "k": "img",
+     "t": "The giant fish (drawn by Gohan)",
+     "n": "creatures_paozu_fish"
+    },
+    {
+     "k": "p",
+     "t": "**Size:** longer than a bus.\n**Eats:** smaller fish, and also little boys if they are not careful.\n**Where:** the deep lake."
+    },
+    {
+     "k": "p",
+     "t": "Dad catches him sometimes and then lets him go, because he says it's fun. The fish does not look like he thinks it is fun. He tried to eat me two times but I think he was just saying hello."
+    },
+    {
+     "k": "p",
+     "t": "**Nice:** ★★★★★ (he is very beautiful)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Grumpy Bears"
+    },
+    {
+     "k": "img",
+     "t": "A grumpy bear (drawn by Gohan)",
+     "n": "creatures_paozu_bear"
+    },
+    {
+     "k": "p",
+     "t": "**Size:** bigger than Mum's car.\n**Eats:** fish, berries, honey, our picnic once.\n**Where:** the woods past the waterfall."
+    },
+    {
+     "k": "p",
+     "t": "They wear little scarves and say rude things. I am not sure if this is normal for bears. Mum says it is normal for \"these\" bears."
+    },
+    {
+     "k": "p",
+     "t": "**Nice:** ★★"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Baby Pterodactyls"
+    },
+    {
+     "k": "img",
+     "t": "A baby pterodactyl on Gohan's head (drawn by Gohan)",
+     "n": "creatures_paozu_pterodactyl"
+    },
+    {
+     "k": "p",
+     "t": "**Size:** as big as a dog.\n**Eats:** bugs and fish.\n**Where:** the cliffs."
+    },
+    {
+     "k": "p",
+     "t": "They squeak. If you sit very still they land on your head. Their feet are cold. This is my favourite animal."
+    },
+    {
+     "k": "p",
+     "t": "**Nice:** ★★★★★"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Sabre-Tooth Tiger"
+    },
+    {
+     "k": "p",
+     "t": "**Size:** very big.\n**Eats:** I don't want to talk about it.\n**Where:** I don't know and I am not going to find out."
+    },
+    {
+     "k": "p",
+     "t": "I saw him once from far away. Mr. Piccolo said to \"stand tall and look bigger.\" I stood on a rock. He went away. I think it worked or he was not hungry."
+    },
+    {
+     "k": "p",
+     "t": "**Nice:** ★ (I am not sure, I did not ask)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Little Brown Birds"
+    },
+    {
+     "k": "p",
+     "t": "**Size:** small.\n**Eats:** seeds.\n**Where:** everywhere."
+    },
+    {
+     "k": "p",
+     "t": "Nobody writes about them because they are small and brown. But they sing every morning when the sun comes up, before anyone else is awake. I think they are the most important animal because they start the day."
+    },
+    {
+     "k": "p",
+     "t": "**Nice:** ★★★★★"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The End"
+    },
+    {
+     "k": "p",
+     "t": "That is all the animals I have found so far. When I am grown up I will find more and write a bigger book."
+    },
+    {
+     "k": "p",
+     "t": "Thank you to Mum for helping with spelling and Dad for catching the fish and Mr. Piccolo for saying \"run.\""
+    }
+   ]
+  ]
+ },
+ {
+  "id": "scholar_fighter",
+  "title": "Scholar and Fighter",
+  "subtitle": "How to Study When Life Won't Stop",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Dr. Son Gohan",
+  "genre": "Study guide",
+  "blurb": "How the son of the strongest man in the world earned a doctorate between battles: practical methods for studying with a busy life.",
+  "words": 727,
+  "images": [],
+  "piccolo": {
+   "start": "Gohan's study guide. He studied while saving the world. If he can do it, you can do it while working.",
+   "mid": "Active recall, practice tests. Read that chapter twice. Then close the book and say what it said. That's the point.",
+   "end": "He took the discipline I gave him and pointed it at books. I'm proud of him. Use it for your licence.",
+   "grade": "S",
+   "higher": "Nothing above S. You're as stubborn as Vegeta.",
+   "lower": "Lower than S? Try the methods for two weeks, then grade it again.",
+   "same": "An S. Now stop reading about studying and go study."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Introduction: Two Lives"
+    },
+    {
+     "k": "p",
+     "t": "When I was a boy, my mother wanted me to be a scholar and my father's enemies kept trying to destroy the planet. I spent a lot of my childhood being told to finish my homework before I went to fight an alien."
+    },
+    {
+     "k": "p",
+     "t": "It turns out that was excellent training."
+    },
+    {
+     "k": "p",
+     "t": "This book is for anyone studying with a life in the way: a job, children, tiredness, a world that won't hold still. You don't have hours a day. You have scraps. This is how to make the scraps count."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter One: Reading Is Not Studying"
+    },
+    {
+     "k": "p",
+     "t": "The most common mistake I see: reading the textbook again and again, highlighting it in five colours, and feeling productive."
+    },
+    {
+     "k": "p",
+     "t": "Reading feels like learning because the page looks familiar. Familiar is not the same as remembered. You only find out the difference in the exam."
+    },
+    {
+     "k": "p",
+     "t": "**Studying is pulling the information out of your own head.** Not putting it in. Pulling it out."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Two: Active Recall"
+    },
+    {
+     "k": "p",
+     "t": "Here is the single most useful technique in this book."
+    },
+    {
+     "k": "li",
+     "t": "1. Read a short section: one page, one topic."
+    },
+    {
+     "k": "li",
+     "t": "2. Close the book."
+    },
+    {
+     "k": "li",
+     "t": "3. Write down, or say out loud, everything you remember."
+    },
+    {
+     "k": "li",
+     "t": "4. Open the book and check what you missed."
+    },
+    {
+     "k": "p",
+     "t": "That's it. It feels harder than reading, and it is harder. That's why it works. The struggle to remember is what tells your brain \"this matters, keep it.\""
+    },
+    {
+     "k": "p",
+     "t": "Flashcards are active recall in your pocket. Question on the front, answer on the back. Say the answer before you flip."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Three: Practice Tests"
+    },
+    {
+     "k": "p",
+     "t": "If your exam has practice questions (and most tests for licences and certificates do), they are gold."
+    },
+    {
+     "k": "p",
+     "t": "Do practice tests early, not at the end. Do them before you feel ready. You'll get things wrong. Good. Every wrong answer is a map of exactly what to study next."
+    },
+    {
+     "k": "p",
+     "t": "Keep a \"mistakes list.\" Every question you got wrong, write down the right answer and why. Review the list every few days. Your mistakes list is the most valuable document you own."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Four: Little and Often"
+    },
+    {
+     "k": "p",
+     "t": "My father trained every day. Not twelve hours once a week: every day."
+    },
+    {
+     "k": "p",
+     "t": "Your brain is the same. Twenty minutes a day for a month beats ten hours the weekend before. Short sessions, spread out, with gaps in between, so your brain has to work to remember what it learned last time. That work is the learning."
+    },
+    {
+     "k": "p",
+     "t": "A rhythm that works with a busy life:"
+    },
+    {
+     "k": "li",
+     "t": "- **Every day:** 10 to 20 minutes. Ten practice questions, or a stack of flashcards."
+    },
+    {
+     "k": "li",
+     "t": "- **Twice a week:** a longer session, 45 minutes, on your weakest topic."
+    },
+    {
+     "k": "li",
+     "t": "- **Once a week:** a full practice test, timed, like the real thing."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Five: The Twenty-Five-Minute Fight"
+    },
+    {
+     "k": "p",
+     "t": "When you sit down, set a timer for 25 minutes. Phone in another room. Not face down on the desk: in another room."
+    },
+    {
+     "k": "p",
+     "t": "Work until the timer rings. Then take five minutes to stand up, drink water, look out of the window. Then go again, or stop. Even one round counts."
+    },
+    {
+     "k": "p",
+     "t": "The timer is a promise to yourself: \"I only have to focus until it rings.\" Promises that small are easy to keep. Kept promises become habits."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Six: Teach It"
+    },
+    {
+     "k": "p",
+     "t": "When I didn't understand something, I explained it to Goten. He was five. He didn't understand a word. It didn't matter."
+    },
+    {
+     "k": "p",
+     "t": "The moment you try to explain something simply, you find the exact spot where your understanding breaks. That's the spot to study."
+    },
+    {
+     "k": "p",
+     "t": "Explain your topic to your partner, your kids, your dog, the bathroom mirror. If you can't explain it simply, you don't know it yet."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Seven: Sleep Is Part of Studying"
+    },
+    {
+     "k": "p",
+     "t": "Your brain files away what you learned while you sleep. Stay up all night cramming and you are filling a bucket with a hole in it."
+    },
+    {
+     "k": "p",
+     "t": "The night before an exam: a light review, a good dinner, bed at a normal time. Do not learn anything new. Trust the work you already did."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Conclusion: You Don't Have to Choose"
+    },
+    {
+     "k": "p",
+     "t": "People told me I had to choose: scholar or fighter. I didn't, in the end. I was both, badly at first, then better."
+    },
+    {
+     "k": "p",
+     "t": "You don't need perfect conditions. You need twenty minutes and a closed book. Do the questions. Keep the mistakes list. Sleep."
+    },
+    {
+     "k": "p",
+     "t": "Then walk into that exam like you walked into every fight you trained for."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "pride_hard_things",
+  "title": "Pride",
+  "subtitle": "The Prince's Manual for Doing Hard Things",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Prince Vegeta",
+  "genre": "Training manual",
+  "blurb": "No excuses, no shortcuts, no sympathy. How a prince trains, and how you will, if you have any pride at all.",
+  "words": 543,
+  "images": [],
+  "piccolo": {
+   "start": "Vegeta's training manual. He'll shout at you for a hundred pages. Under the shouting, every rule is right.",
+   "mid": "\"Do the hardest thing first.\" He's right. I hate that he's right. I do it every morning.",
+   "end": "Standards, not moods. He lives it. Whatever else he is, he never skips a day. Learn that from him.",
+   "grade": "A",
+   "higher": "An S. He'll want it framed. He'll never know. Good.",
+   "lower": "Lower? The shouting got to you. Look past it. The rules are sound.",
+   "same": "An A. Hard book for hard days. Keep it for those."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Foreword: You Are Not Special"
+    },
+    {
+     "k": "p",
+     "t": "You think your situation is difficult. You are tired. You are busy. You have obligations."
+    },
+    {
+     "k": "p",
+     "t": "I lost my entire planet. I trained anyway."
+    },
+    {
+     "k": "p",
+     "t": "There. That is the foreword. Stop looking for permission to quit. You will not find it in this book."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule One: Standards, Not Moods"
+    },
+    {
+     "k": "p",
+     "t": "Weaklings ask themselves, every morning, \"Do I feel like training today?\""
+    },
+    {
+     "k": "p",
+     "t": "The answer is always no. Nobody feels like it. Feeling like it is not a requirement."
+    },
+    {
+     "k": "p",
+     "t": "A prince does not have moods. He has standards. A standard is a line you do not go below, no matter how you feel. Mine is simple: I train every day. Tired, injured, angry, bored. Every day."
+    },
+    {
+     "k": "p",
+     "t": "Set one standard. Make it so clear a child could check it. Then hold it like your life depends on it, because your pride does."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Two: Do the Hardest Thing First"
+    },
+    {
+     "k": "p",
+     "t": "Every day has one task you are dreading. You know which one."
+    },
+    {
+     "k": "p",
+     "t": "Do it first. Before anything else. Before your food goes cold, before your messages, before your excuses wake up."
+    },
+    {
+     "k": "p",
+     "t": "When the hardest thing is done by nine in the morning, the rest of the day bows to you."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Three: Discomfort Is the Point"
+    },
+    {
+     "k": "p",
+     "t": "When the gravity room reaches three hundred times Earth's gravity, every cell in my body begs me to stop. I stay."
+    },
+    {
+     "k": "p",
+     "t": "Discomfort is not a warning sign. It is the sign that you have reached the edge of what you are, and are about to become more. Comfortable training produces comfortable warriors. Comfortable warriors die."
+    },
+    {
+     "k": "p",
+     "t": "Learn to tell pain from damage. Pain is the price. Damage is a mistake. Pay the price; avoid the mistake."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Four: Have a Rival"
+    },
+    {
+     "k": "p",
+     "t": "I have Kakarot. You need someone too."
+    },
+    {
+     "k": "p",
+     "t": "It doesn't have to be a person you hate. It can be the person you were last month. Write down what he did, and beat it. Every week. Be insulted that he was ever that weak."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Five: Lose Properly"
+    },
+    {
+     "k": "p",
+     "t": "I have lost many fights. I have been beaten, humiliated, killed. Once I cried in front of the enemy. I will not discuss it."
+    },
+    {
+     "k": "p",
+     "t": "A proud man is not someone who never loses. That man doesn't exist, or he's never fought anyone worth fighting. A proud man is someone who loses, gets up, and works out exactly why."
+    },
+    {
+     "k": "p",
+     "t": "After every failure, ask: what broke? Then fix that, and only that. Do not burn the whole plan down because one part failed."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Six: Rest Like a Weapon"
+    },
+    {
+     "k": "p",
+     "t": "Even I sleep. Even I eat. Rest is not weakness: it is maintenance on a weapon."
+    },
+    {
+     "k": "p",
+     "t": "A blade that is never sharpened goes dull. Sleep properly. Eat properly. Take the rest day your body needs, and then come back to training like you're being chased."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Rule Seven: Do It for Them"
+    },
+    {
+     "k": "p",
+     "t": "I trained for years for my pride alone. It made me strong, and lonely, and it was not enough."
+    },
+    {
+     "k": "p",
+     "t": "Now I have a family. I will not say more about it. I will only say this: pride is a good engine. Something to protect is a better one."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Afterword"
+    },
+    {
+     "k": "p",
+     "t": "You have finished my book. You are no stronger than when you started. Reading is not training."
+    },
+    {
+     "k": "p",
+     "t": "Close it. Go and do the hardest thing."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "vegeta_journal",
+  "title": "Training Journal",
+  "subtitle": "DO NOT READ",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Prince Vegeta",
+  "genre": "Diary",
+  "blurb": "A battered notebook found under the gravity room console. The cover says DO NOT READ in very large letters. Three times.",
+  "words": 473,
+  "images": [],
+  "piccolo": {
+   "start": "You're reading his diary. I'm not going to stop you. I'm going to pretend I didn't know.",
+   "mid": "The entry about the cake. I didn't need to know that. Now I do.",
+   "end": "He's harder on himself than he's ever been on anyone. Even Goku. Don't tell him we read it.",
+   "grade": "A",
+   "higher": "An S. For a diary. You enjoyed the snooping. Me too.",
+   "lower": "Lower? It's a diary. It isn't trying to be good. That's why it is.",
+   "same": "An A. Now put it back exactly where you found it."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "DO NOT READ"
+    },
+    {
+     "k": "p",
+     "t": "This journal is the private property of Prince Vegeta. If you are reading this, stop. If you are Bulma, especially stop. If you are Kakarot, you cannot read, so this warning is wasted on you."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 1"
+    },
+    {
+     "k": "p",
+     "t": "New gravity room. 300x. Bulma says it is the best she has ever built. It is adequate."
+    },
+    {
+     "k": "p",
+     "t": "Trained 9 hours. Ate. Trained 3 more. Kakarot is probably sleeping right now. Good."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 2"
+    },
+    {
+     "k": "p",
+     "t": "Woke at 4. Trained. The robot attacked me. I destroyed the robot. Bulma was angry about the robot. I said the robot started it. She said it was programmed to. I said that's no excuse."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 9"
+    },
+    {
+     "k": "p",
+     "t": "Trunks walked into the gravity room today. Three years old. The gravity was at 50x. He stood up. He STOOD UP."
+    },
+    {
+     "k": "p",
+     "t": "I turned it off immediately and told him to never come in again. Then I went outside where nobody could see me."
+    },
+    {
+     "k": "p",
+     "t": "I am not writing what I did outside."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 14"
+    },
+    {
+     "k": "p",
+     "t": "Rest day. Bulma forced it. \"Your body needs it.\" I sat on the sofa for an entire afternoon. It was the hardest training I have ever done."
+    },
+    {
+     "k": "p",
+     "t": "Ate an entire cake. The cake was for her mother's birthday. This journal is private."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 31"
+    },
+    {
+     "k": "p",
+     "t": "Skipped training today. First time in years. Did not feel like it."
+    },
+    {
+     "k": "p",
+     "t": "There is no excuse. Writing it here so I can never pretend it didn't happen."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 32"
+    },
+    {
+     "k": "p",
+     "t": "Trained twice as long. Not to make up for yesterday. You cannot make up for yesterday. I trained because today is today."
+    },
+    {
+     "k": "p",
+     "t": "Note to self: missing one day is a mistake. Missing two is a choice. I will not make the choice."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 47"
+    },
+    {
+     "k": "p",
+     "t": "Kakarot visited. Wanted to spar. I won the first round. He won the next six. He laughed the whole time. I hate that he laughs. I hate more that I was laughing at the end too."
+    },
+    {
+     "k": "p",
+     "t": "Do not tell anyone I was laughing."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 60"
+    },
+    {
+     "k": "p",
+     "t": "Trunks asked me to teach him to fly. I said I was busy. He looked at the floor."
+    },
+    {
+     "k": "p",
+     "t": "I was not busy."
+    },
+    {
+     "k": "p",
+     "t": "I taught him to fly. It took all afternoon. He fell into the pond four times. He did not cry once. I told him \"acceptable.\" He smiled like I had given him a planet."
+    },
+    {
+     "k": "p",
+     "t": "That is the best training I have done this year. I am not sure what it trained."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 61"
+    },
+    {
+     "k": "p",
+     "t": "Bulma found this journal. She has not said anything. She made my favourite dinner."
+    },
+    {
+     "k": "p",
+     "t": "This journal is now hidden somewhere else."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Day 100"
+    },
+    {
+     "k": "p",
+     "t": "One hundred days of entries. Ninety-eight days trained. Two missed: one stupid, one rest."
+    },
+    {
+     "k": "p",
+     "t": "I am stronger than on day one. I am not as strong as Kakarot. Yet."
+    },
+    {
+     "k": "p",
+     "t": "The word \"yet\" is doing a lot of work in that sentence. That is what the next hundred days are for."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "i_am_champion",
+  "title": "I Am the Champion!",
+  "subtitle": "The Secrets of the World's Strongest Man",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Mr. Satan (with a ghostwriter)",
+  "genre": "Self-help",
+  "blurb": "The man who defeated Cell shares his secrets of strength, success and charisma. The ghostwriter's notes were supposed to be removed before printing.",
+  "words": 554,
+  "images": [],
+  "piccolo": {
+   "start": "Mr. Satan's self-help book. He didn't defeat Cell. Everyone knows. Read the notes in brackets; the ghostwriter's the real author.",
+   "mid": "The ghostwriter is giving genuinely good advice and Mr. Satan keeps interrupting it. It's the funniest thing I've read.",
+   "end": "The last chapter, about the hospital visits, is real. He's a fraud and a good man. Both. It's in the book.",
+   "grade": "B",
+   "higher": "You liked it more. The bracket jokes are good. I laughed. Once. Quietly.",
+   "lower": "Lower? Fair. It's a mess. A useful mess.",
+   "same": "A B. Half nonsense, half wisdom. Like most self-help."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Foreword by the Champion"
+    },
+    {
+     "k": "p",
+     "t": "HELLO, WORLD! It is I, MR. SATAN, the CHAMPION OF THE WORLD, the man who DEFEATED CELL with my bare HANDS!"
+    },
+    {
+     "k": "p",
+     "t": "You are holding the most important book ever written. Read it, and you too can be strong! Maybe not as strong as me. Nobody is as strong as me. But STRONGER!"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: Mr. Satan asked me to \"just write what a champion would say.\" I've done my best. Some of it is actually useful. I've tried to sneak that bit in.]"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter One: Believe in Yourself!"
+    },
+    {
+     "k": "p",
+     "t": "The first secret of the champion is CONFIDENCE! When I walked into the ring against Cell, did I doubt myself? NO! I knew I would win!"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: He was knocked out of the ring in one hit. But he did walk in. That counts for something. Most people never walk in.]"
+    },
+    {
+     "k": "p",
+     "t": "The truth is this: confidence isn't feeling sure. It's acting before you feel sure. Walk into the ring. The feeling can catch up later."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Two: The Champion's Training Routine"
+    },
+    {
+     "k": "p",
+     "t": "Every morning I wake at dawn and do ONE THOUSAND push-ups!"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: He does twenty. Every single day, for thirty years. Never missed. Honestly, that's more impressive than a thousand once. Twenty push-ups a day for thirty years is over two hundred thousand push-ups.]"
+    },
+    {
+     "k": "p",
+     "t": "Then I run TEN MILES!"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: Two. Every day. See above.]"
+    },
+    {
+     "k": "p",
+     "t": "Then I meditate on my GREATNESS!"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: He takes a nap. Also every day. Also, it turns out, good for you.]"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Three: Never Give Up!"
+    },
+    {
+     "k": "p",
+     "t": "When things get hard, the champion NEVER gives up! He PRETENDS he is fine! He says \"I was only warming up!\" or \"I have a stomach ache!\" and then he WINS!"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: Please don't pretend you're fine. Tell someone when you're struggling. But the core idea, keep going after a bad moment and don't let one failure define you, is right. He's survived being humiliated on live television about forty times and he still shows up. That's real.]"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Four: Charisma!"
+    },
+    {
+     "k": "p",
+     "t": "The champion is always smiling! Always waving! Always making the crowd love him!"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: This one he's genuinely brilliant at. Here's what I've seen: he learns people's names. He remembers their kids. He asks how they are and actually waits for the answer. That's all charisma is: paying attention to people.]"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Five: The Secret Technique"
+    },
+    {
+     "k": "p",
+     "t": "I will now reveal my secret technique, the DYNAMITE KICK!"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: I've removed this chapter for legal reasons. A reader tried it on a sofa.]"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Chapter Six: The Real Champion"
+    },
+    {
+     "k": "p",
+     "t": "[Ghostwriter's note: Mr. Satan asked me to leave this chapter blank, so I'm writing it myself."
+    },
+    {
+     "k": "p",
+     "t": "Every Saturday morning, without cameras, without his manager, this man drives to the children's hospital and spends the whole day there. He signs things, he does the poses, he lets them punch him in the stomach and falls over every time like it hurt."
+    },
+    {
+     "k": "p",
+     "t": "He's not the strongest man in the world. Everyone in the trade knows it. But he's the one the kids want to see."
+    },
+    {
+     "k": "p",
+     "t": "He told me once, \"I'm not strong. But I can make people feel strong. That's a kind of strength, isn't it?\""
+    },
+    {
+     "k": "p",
+     "t": "Yes, Mr. Satan. It is.]"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Afterword"
+    },
+    {
+     "k": "p",
+     "t": "THANK YOU FOR READING! Now go out there and be a CHAMPION! HA HA HA HA!"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "afterlife_jokes",
+  "title": "101 Jokes for the Afterlife",
+  "subtitle": "",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "King Kai",
+  "genre": "Comedy",
+  "blurb": "The galaxy's funniest deity presents his greatest jokes. All one hundred and one of them. Mostly.",
+  "words": 703,
+  "images": [],
+  "piccolo": {
+   "start": "King Kai's joke book. I trained on his planet. I've heard these. Prepare yourself.",
+   "mid": "I laughed at the one about the potato. I don't know why. I'm not proud of it.",
+   "end": "The last page. The ending. I'm not saying anything else.",
+   "grade": "D",
+   "higher": "Higher than a D?! You... laughed at these? I'm calling him. No. Don't let me call him.",
+   "lower": "Lower than D? There isn't lower. You've broken the scale. Respect.",
+   "same": "A D. We agree. Never send him this score."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Welcome, Dead Friends!"
+    },
+    {
+     "k": "p",
+     "t": "Hello, and welcome to the afterlife! If you're reading this, you've died, or you're very lost. Either way, you need cheering up, and who better to do it than the funniest god in the North Galaxy? That's me, King Kai! There are only four of us, so I'm at least in the top four!"
+    },
+    {
+     "k": "p",
+     "t": "Here are my one hundred and one best jokes. Laugh, and you can train with me. Don't laugh, and... well, you're already dead, so there's not much I can do."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Jokes"
+    },
+    {
+     "k": "p",
+     "t": "**1.** Why did the scarecrow win an award? Because he was outstanding in his field! *(Classic.)*"
+    },
+    {
+     "k": "p",
+     "t": "**2.** What do you call a fake noodle? An impasta!"
+    },
+    {
+     "k": "p",
+     "t": "**3.** I told Goku a joke about gravity. He fell for it. Literally. My gravity is ten times Earth's."
+    },
+    {
+     "k": "p",
+     "t": "**4.** Why don't skeletons fight each other? They don't have the guts!"
+    },
+    {
+     "k": "p",
+     "t": "**5.** What's a ghost's favourite fruit? Boo-berries!"
+    },
+    {
+     "k": "p",
+     "t": "**6.** Why did the Saiyan cross the road? To fight whatever was on the other side."
+    },
+    {
+     "k": "p",
+     "t": "**7.** How do you make a tissue dance? Put a little boogie in it! *(Bubbles loved this one.)*"
+    },
+    {
+     "k": "p",
+     "t": "**8.** What do you call a dinosaur with an extensive vocabulary? A thesaurus!"
+    },
+    {
+     "k": "p",
+     "t": "**9.** Why are halos so cheap here? Everyone gets one for nothing!"
+    },
+    {
+     "k": "p",
+     "t": "**10.** What's Vegeta's favourite type of music? Heavy metal. Also anything his rival doesn't like."
+    },
+    {
+     "k": "p",
+     "t": "**11.** Why did the potato cry? Because his friend got mashed! *(Piccolo laughed at this. He will deny it.)*"
+    },
+    {
+     "k": "p",
+     "t": "**12.** Why can't you trust atoms? They make up everything!"
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "**13.** What did one wall say to the other? I'll meet you at the corner!"
+    },
+    {
+     "k": "p",
+     "t": "**14.** How does Snake Way end? Eventually! Very, very eventually!"
+    },
+    {
+     "k": "p",
+     "t": "**15.** Why don't Namekians tell secrets in the garden? The plants might be listening. Actually, on Namek, they might be."
+    },
+    {
+     "k": "p",
+     "t": "**16.** What do you call a sleeping bull? A bulldozer!"
+    },
+    {
+     "k": "p",
+     "t": "**17.** Why did the cookie go to the doctor? It felt crummy!"
+    },
+    {
+     "k": "p",
+     "t": "**18.** Why do Kais make terrible poker players? Everyone can read our antennae!"
+    },
+    {
+     "k": "p",
+     "t": "**19.** What do you call cheese that isn't yours? Nacho cheese!"
+    },
+    {
+     "k": "p",
+     "t": "**20.** Why did the golfer bring two pairs of trousers? In case he got a hole in one!"
+    },
+    {
+     "k": "p",
+     "t": "**21.** What's orange and sounds like a parrot? A carrot!"
+    },
+    {
+     "k": "p",
+     "t": "**22.** Why don't eggs tell jokes? They'd crack each other up!"
+    },
+    {
+     "k": "p",
+     "t": "**23.** I tried to write a joke about Frieza. It was in poor taste. Like Frieza."
+    },
+    {
+     "k": "p",
+     "t": "**24.** What do you call a fish with no eyes? A fsh!"
+    },
+    {
+     "k": "p",
+     "t": "**25.** Why did the bicycle fall over? It was two tired!"
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "**26.** How does the moon cut his hair? Eclipse it! *(Saiyans don't find this one funny for some reason.)*"
+    },
+    {
+     "k": "p",
+     "t": "**27.** What did the zero say to the eight? Nice belt!"
+    },
+    {
+     "k": "p",
+     "t": "**28.** Why did the cloud bring an umbrella? Just in case it rained on itself!"
+    },
+    {
+     "k": "p",
+     "t": "**29.** What do you get when you cross a snowman and a vampire? Frostbite!"
+    },
+    {
+     "k": "p",
+     "t": "**30.** Why is the afterlife so organised? Everything's been laid to rest!"
+    },
+    {
+     "k": "p",
+     "t": "**31.** What do you call a monkey in a minefield? A ba-BOOM-boon! *(I'm sorry. I'm not sorry.)*"
+    },
+    {
+     "k": "p",
+     "t": "**32.** Why do bees have sticky hair? They use honeycombs!"
+    },
+    {
+     "k": "p",
+     "t": "**33.** What's a Saiyan's favourite day of the week? Fry-day. They like fried food. And fighting. Mostly fighting."
+    },
+    {
+     "k": "p",
+     "t": "**34.** I had a joke about the Spirit Bomb, but it takes too long to set up."
+    },
+    {
+     "k": "p",
+     "t": "**35.** Why did the math book look sad? It had too many problems!"
+    },
+    {
+     "k": "p",
+     "t": "**36.** How do you organise a space party? You planet!"
+    },
+    {
+     "k": "p",
+     "t": "**37.** What did the ocean say to the beach? Nothing, it just waved!"
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "**38.** Why did Goku bring a ladder to the tournament? He heard the competition was on another level!"
+    },
+    {
+     "k": "p",
+     "t": "**39.** What do you call a belt made of watches? A waist of time!"
+    },
+    {
+     "k": "p",
+     "t": "**40.** Why did the chicken join a band? Because it had the drumsticks!"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "A Note from the Publisher"
+    },
+    {
+     "k": "p",
+     "t": "Jokes 41 to 101 were in the second half of the manuscript, which King Kai left on the table next to Bubbles. Bubbles is a monkey. Bubbles ate the second half of the manuscript."
+    },
+    {
+     "k": "p",
+     "t": "King Kai has asked us to tell you that jokes 41 to 101 \"were the really good ones.\""
+    },
+    {
+     "k": "p",
+     "t": "We have no way of checking this."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "red_ribbon_pamphlet",
+  "title": "Join the Red Ribbon Army!",
+  "subtitle": "An Exciting Career Opportunity",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Commander Red, Red Ribbon Army HQ",
+  "genre": "Propaganda pamphlet",
+  "blurb": "A glossy recruitment pamphlet from the world's most ambitious (and least successful) private army. Found in a drawer at a closed-down base.",
+  "words": 394,
+  "images": [
+   "red_ribbon_poster"
+  ],
+  "piccolo": {
+   "start": "A recruitment pamphlet for the Red Ribbon Army. Goku destroyed them by himself, as a child. On foot. Keep that in mind.",
+   "mid": "The benefits page. \"Generous holiday allowance.\" They were all defeated before anyone took a holiday.",
+   "end": "It's a joke. It's also how bad organisations really talk. Learn to spot it.",
+   "grade": "C",
+   "higher": "Higher? You liked the job titles. \"Senior Henchman.\" I'll admit that's good.",
+   "lower": "Lower? It's a pamphlet. You expected literature?",
+   "same": "A C. Short. Funny. Read it twice and you'll recognise it in real life."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Are YOU Ready for a Career in WORLD DOMINATION?"
+    },
+    {
+     "k": "img",
+     "t": "A Red Ribbon Army recruitment poster",
+     "n": "red_ribbon_poster"
+    },
+    {
+     "k": "p",
+     "t": "The Red Ribbon Army is the world's **largest**, **most successful** and **most dynamic** private military organisation!*"
+    },
+    {
+     "k": "p",
+     "t": "We are looking for talented, motivated individuals to join our growing team and help us achieve our mission: to collect all seven Dragon Balls and make Commander Red taller.**"
+    },
+    {
+     "k": "p",
+     "t": "*Size, success and dynamism not guaranteed.\n**Mission objective subject to change. Do not mention height to Commander Red."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Why Choose Red Ribbon?"
+    },
+    {
+     "k": "p",
+     "t": "✔ **Competitive salary**, paid monthly, in cash, from a suitcase.\n✔ **Generous holiday allowance** of up to three days per year.***\n✔ **Free uniform!** Comes in one size and one colour (red).\n✔ **Exciting travel** to deserts, snowy mountains, underwater bases and a muscle tower.\n✔ **Rapid promotion!** Our senior staff turnover is the fastest in the industry."
+    },
+    {
+     "k": "p",
+     "t": "***No employee has yet survived long enough to take holiday."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Career Paths"
+    },
+    {
+     "k": "p",
+     "t": "**Henchman:** the backbone of our organisation. Duties include standing in corridors, guarding doors and shouting \"Who's there?!\""
+    },
+    {
+     "k": "p",
+     "t": "**Senior Henchman:** all the duties of a Henchman, plus a slightly bigger hat."
+    },
+    {
+     "k": "p",
+     "t": "**Colonel:** command your own base! Bases may be destroyed by small children with sticks."
+    },
+    {
+     "k": "p",
+     "t": "**Android Engineer:** work with our brilliant Dr. Gero on next-generation robots! (Do not ask what happened to the last generation.)"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "What Our Staff Say"
+    },
+    {
+     "k": "p",
+     "t": "*\"I joined Red Ribbon right out of school. Two weeks later a boy with a monkey tail threw me into a lake. Best fortnight of my life.\"*\n**Former Sergeant, Muscle Tower**"
+    },
+    {
+     "k": "p",
+     "t": "*\"The pay's good. The uniform's itchy. The boss is very, very short and if you say that he will have you fired. From a cannon.\"*\n**Name withheld**"
+    },
+    {
+     "k": "p",
+     "t": "*\"I am a robot. I am very happy here. Please help me.\"*\n**Android No. 8**"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Our Values"
+    },
+    {
+     "k": "p",
+     "t": "**Loyalty.** We expect total loyalty from our staff, and offer none in return."
+    },
+    {
+     "k": "p",
+     "t": "**Ambition.** We aim high. Not as high as Commander Red would like, but high."
+    },
+    {
+     "k": "p",
+     "t": "**Teamwork.** Together, we are strong. Separately, we are knocked out in one punch."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Apply Today!"
+    },
+    {
+     "k": "p",
+     "t": "Fill in the form below and post it to Red Ribbon Army Headquarters. Do not include a return address. We will find you."
+    },
+    {
+     "k": "p",
+     "t": "*Red Ribbon Army HQ closed permanently following \"a small incident with a boy.\" All applications will be forwarded to Dr. Gero's lab, which is also closed. Please do not go to Dr. Gero's lab.*"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "rich_quick",
+  "title": "How to Get Rich Quick",
+  "subtitle": "Foolproof Schemes from a Master",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Oolong",
+  "genre": "Satire",
+  "blurb": "The shapeshifting pig shares the money-making schemes that made him the moderately comfortable pig he is today. Warning: every scheme failed.",
+  "words": 523,
+  "images": [],
+  "piccolo": {
+   "start": "Oolong wants to teach you to get rich. Every scheme in it failed. That's the lesson. He doesn't know that's the lesson.",
+   "mid": "The one where he turned into a gold statue and tried to sell himself. I've met him. That tracks.",
+   "end": "The last chapter is his only real money: slowly, from a job, saved. He hated writing it. That's how you know it's true.",
+   "grade": "B",
+   "higher": "Higher? You laughed. Good. Laughing at bad ideas is how you avoid them.",
+   "lower": "Lower? It's a joke book with one serious page. Grade the page.",
+   "same": "A B. Read the last chapter twice. Ignore every other one."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Introduction: I Am a Genius"
+    },
+    {
+     "k": "p",
+     "t": "My name is Oolong. I am a pig, a shapeshifter, a former kidnapper (retired), and a financial genius."
+    },
+    {
+     "k": "p",
+     "t": "In this book I will share the schemes that brought me fame, fortune and a modest flat in West City with a bit of a damp problem."
+    },
+    {
+     "k": "p",
+     "t": "Each scheme has been carefully tested. By me. With mixed results."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Scheme One: Sell Yourself"
+    },
+    {
+     "k": "p",
+     "t": "I can turn into anything for five minutes. So, I reasoned, I could turn into a gold statue, sell myself to a rich collector, and walk out of the door."
+    },
+    {
+     "k": "p",
+     "t": "**Result:** I sold myself for a fortune. The collector put me in a safe. Five minutes passed. I turned back into a pig, inside a locked safe, with a very angry collector outside."
+    },
+    {
+     "k": "p",
+     "t": "I was there for two days."
+    },
+    {
+     "k": "p",
+     "t": "**Lesson:** always check the five-minute rule. Also, the money is no good if you're in a safe."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Scheme Two: The Wish"
+    },
+    {
+     "k": "p",
+     "t": "Seven Dragon Balls. One wish. Anything you want. I could be the richest pig in the world!"
+    },
+    {
+     "k": "p",
+     "t": "**Result:** I wished for a pair of underwear."
+    },
+    {
+     "k": "p",
+     "t": "It's a long story. There was pressure. Someone else was about to wish for world domination. I panicked. The underwear was very nice, to be fair."
+    },
+    {
+     "k": "p",
+     "t": "**Lesson:** decide what you actually want *before* the dragon is staring at you."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Scheme Three: Fake Tournament Fighter"
+    },
+    {
+     "k": "p",
+     "t": "Mr. Satan earns millions. I can turn into anyone. So I turned into a fearsome warrior and entered the World Tournament."
+    },
+    {
+     "k": "p",
+     "t": "**Result:** my first opponent was a small bald monk who punched me so hard I turned back into a pig in the air."
+    },
+    {
+     "k": "p",
+     "t": "**Lesson:** looking strong and being strong are different. Very, very different. I have the scar."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Scheme Four: Capsule Reselling"
+    },
+    {
+     "k": "p",
+     "t": "I bought capsules from Capsule Corp's discount bin, painted them gold and sold them as \"limited edition.\""
+    },
+    {
+     "k": "p",
+     "t": "**Result:** I made money for one week. Then Bulma found out. I now owe Capsule Corporation a sum of money that I am not allowed to write down."
+    },
+    {
+     "k": "p",
+     "t": "**Lesson:** never cheat the person who made the thing you're selling. They will always find out."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Scheme Five: The Get-Rich-Quick Book"
+    },
+    {
+     "k": "p",
+     "t": "Write a book about getting rich quick. Sell it to people who want to get rich quick. Get rich quick."
+    },
+    {
+     "k": "p",
+     "t": "**Result:** you're holding it. We'll see."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Last Chapter, Which I Did Not Want to Write"
+    },
+    {
+     "k": "p",
+     "t": "My editor says this book \"needs some real advice.\" I said there wasn't any. She said, \"What actually paid for your flat?\""
+    },
+    {
+     "k": "p",
+     "t": "Fine. Here it is."
+    },
+    {
+     "k": "p",
+     "t": "I got a job. At a noodle shop. I worked there for six years. Every week I put a little bit of my pay in a jar and did not touch it. Not for schemes. Not for gold paint. Not for wishes."
+    },
+    {
+     "k": "p",
+     "t": "After six years, the jar paid for the flat."
+    },
+    {
+     "k": "p",
+     "t": "That's it. That's the only thing that ever worked. Earn a bit. Spend less than you earn. Save the rest, slowly, every week. Don't fall for anyone selling you \"quick,\" including me."
+    },
+    {
+     "k": "p",
+     "t": "It's the most boring advice in the world. I hate it. It's true."
+    },
+    {
+     "k": "p",
+     "t": "Now please buy a second copy of this book for a friend."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "postcards_1",
+  "title": "Postcards from Snake Way",
+  "subtitle": "Volume I: The Road",
+  "series": "Postcards from Snake Way",
+  "volume": 1,
+  "of": 2,
+  "author": "Son Goku",
+  "genre": "Letters",
+  "blurb": "Postcards Goku sent home while running a road a million kilometres long in the afterlife. Spelling uncorrected, at his wife's request.",
+  "words": 459,
+  "images": [
+   "postcards_snake_way"
+  ],
+  "piccolo": {
+   "start": "Postcards from Goku while he was dead. Chi-Chi kept every one. I didn't know that. It's... nice.",
+   "mid": "Eleven postcards about food. One about the road. That's Goku.",
+   "end": "He was dead, alone on an endless road, and every card is cheerful. I used to think he was simple. He's not. He's brave in a way I'm still learning.",
+   "grade": "A",
+   "higher": "An S. Fine. I'd give it one too, if I didn't have a reputation.",
+   "lower": "Lower? Read them as if you're Chi-Chi, waiting at home. Then grade it.",
+   "same": "An A. Good. Read the second volume."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "A Note from Chi-Chi"
+    },
+    {
+     "k": "p",
+     "t": "When Goku died the first time, he went straight to the afterlife, and then, because he is Goku, he decided to keep training there."
+    },
+    {
+     "k": "p",
+     "t": "To do that he had to run along Snake Way, a road a million kilometres long, to reach King Kai's planet. It took him months."
+    },
+    {
+     "k": "p",
+     "t": "He sent postcards. I have no idea how. Nobody does. I have kept all of them. I have not corrected the spelling, because if I start, I'll never stop."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 1"
+    },
+    {
+     "k": "img",
+     "t": "Snake Way, stretching into the clouds",
+     "n": "postcards_snake_way"
+    },
+    {
+     "k": "p",
+     "t": "Hi Chi-Chi!!"
+    },
+    {
+     "k": "p",
+     "t": "I'm dead but don't worry, its fine. There's a big red guy at a desk called King Yemma and he said I can go train with King Kai if I run down a really long road. So I'm doing that!"
+    },
+    {
+     "k": "p",
+     "t": "The road is shaped like a snake. Thats why its called Snake Way. I worked that out myself."
+    },
+    {
+     "k": "p",
+     "t": "Tell Gohan to do his homework (you'll like that I said that)."
+    },
+    {
+     "k": "p",
+     "t": "Love, Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 2"
+    },
+    {
+     "k": "p",
+     "t": "Hi Chi-Chi!"
+    },
+    {
+     "k": "p",
+     "t": "Day 3 on the road. It's REALLY long. I can't see the end. There's clouds on both sides and if you fall off you go to Hell. I nearly fell off twice. Hell looks kind of interesting actually but I'm not going."
+    },
+    {
+     "k": "p",
+     "t": "I'm hungry. There is no food on Snake Way. Who designed this road?"
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 3"
+    },
+    {
+     "k": "p",
+     "t": "Chi-Chi!!"
+    },
+    {
+     "k": "p",
+     "t": "Found a lady at a palace halfway along. Princess Snake. She gave me a GIANT lunch. Like a whole table. I ate all of it. She wanted me to stay but I said I have to train, and she got really upset, and turned into a big snake, and I ran away."
+    },
+    {
+     "k": "p",
+     "t": "Best lunch so far though."
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 4"
+    },
+    {
+     "k": "p",
+     "t": "Hi Chi-Chi."
+    },
+    {
+     "k": "p",
+     "t": "Still running. Some days I feel like I'm not getting anywhere at all. The road looks exactly the same as yesterday. And the day before."
+    },
+    {
+     "k": "p",
+     "t": "But then I look back and I can't see where I started any more. So I must be getting somewhere."
+    },
+    {
+     "k": "p",
+     "t": "I think that's how training works too."
+    },
+    {
+     "k": "p",
+     "t": "Miss you. Miss your food. Mostly you. (And the food.)"
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 5"
+    },
+    {
+     "k": "p",
+     "t": "Chi-Chi!"
+    },
+    {
+     "k": "p",
+     "t": "Fell off the road. Went to Hell. It's mostly just two big guys doing chores. I helped with the chores and they showed me the way back up."
+    },
+    {
+     "k": "p",
+     "t": "Lost a whole day. Started running again. Not a big deal. You fall off, you climb back up, you keep going. Right?"
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 6"
+    },
+    {
+     "k": "p",
+     "t": "Hi!!"
+    },
+    {
+     "k": "p",
+     "t": "I can see something at the end of the road!! It's a tiny planet sitting on top of a cloud! It's so small! I bet I can run round it in like four seconds!"
+    },
+    {
+     "k": "p",
+     "t": "Gonna go meet King Kai now. Will write soon."
+    },
+    {
+     "k": "p",
+     "t": "Tell Gohan I'm proud of him."
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "postcards_2",
+  "title": "Postcards from Snake Way",
+  "subtitle": "Volume II: King Kai's Planet",
+  "series": "Postcards from Snake Way",
+  "volume": 2,
+  "of": 2,
+  "author": "Son Goku",
+  "genre": "Letters",
+  "blurb": "The rest of Goku's postcards home, sent from a tiny planet with enormous gravity, a monkey, a cricket and a god who loves puns.",
+  "words": 435,
+  "images": [
+   "postcards_king_kai_planet"
+  ],
+  "piccolo": {
+   "start": "The second batch. He's training with King Kai now. Brace yourself for the jokes.",
+   "mid": "Catching a monkey to get stronger. It sounds stupid. It's the best training there is: something small and impossible, every day.",
+   "end": "The last card's the one. He comes home. I won't spoil it. I'll just say: he didn't come back for the fight. He came back for them.",
+   "grade": "S",
+   "higher": "Nothing higher than S. You and Vegeta should start a club.",
+   "lower": "Lower than S? Read the last card again. Out loud. I'll wait.",
+   "same": "An S. Good. Now go and call your family."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "Postcard 7"
+    },
+    {
+     "k": "p",
+     "t": "Hi Chi-Chi!!"
+    },
+    {
+     "k": "img",
+     "t": "King Kai's planet",
+     "n": "postcards_king_kai_planet"
+    },
+    {
+     "k": "p",
+     "t": "Made it to King Kai's planet! It's TINY. Like, I can see all of it from one spot. There's a house, a car, a tree, a monkey called Bubbles and a cricket called Gregory."
+    },
+    {
+     "k": "p",
+     "t": "The gravity is ten times Earth's. I fell over when I landed and couldn't get up for an hour. King Kai laughed so much he fell over too."
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "To train with him, I had to make him laugh. I told him a joke about a tree. He LOVED it. I don't even know why. Anyway, now I'm his student."
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 8"
+    },
+    {
+     "k": "p",
+     "t": "Chi-Chi!"
+    },
+    {
+     "k": "p",
+     "t": "First lesson: catch Bubbles the monkey."
+    },
+    {
+     "k": "p",
+     "t": "That's it. That's the whole lesson. Catch a monkey."
+    },
+    {
+     "k": "p",
+     "t": "I can't catch the monkey. It's really heavy here and he's really fast. I've been chasing him for three days. My legs are like noodles. Speaking of noodles, I miss noodles."
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 9"
+    },
+    {
+     "k": "p",
+     "t": "Hi Chi-Chi."
+    },
+    {
+     "k": "p",
+     "t": "Still can't catch Bubbles. Got closer today though. Like a finger away."
+    },
+    {
+     "k": "p",
+     "t": "King Kai says the point isn't the monkey. The point is that every day I chase him, my body gets used to the gravity a little bit more. So even on the days I don't catch him, I'm winning."
+    },
+    {
+     "k": "p",
+     "t": "That's kind of a nice way to think about it."
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 10"
+    },
+    {
+     "k": "p",
+     "t": "CHI-CHI I CAUGHT THE MONKEY!!!!!"
+    },
+    {
+     "k": "p",
+     "t": "Bubbles was so surprised. King Kai was so surprised. I was so surprised I let go and Bubbles ran away again. But I CAUGHT him!"
+    },
+    {
+     "k": "p",
+     "t": "Next lesson: hit Gregory the cricket with a hammer. He's even faster. Can't wait!"
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 11"
+    },
+    {
+     "k": "p",
+     "t": "Hi Chi-Chi."
+    },
+    {
+     "k": "p",
+     "t": "King Kai is teaching me something called the Spirit Bomb. You gather energy from everything alive: trees, animals, people, the whole planet, and you throw it."
+    },
+    {
+     "k": "p",
+     "t": "The trick is you have to ask nicely. Everything has to agree to give you a little bit."
+    },
+    {
+     "k": "p",
+     "t": "I think that's the strongest technique there is. Not because it's big. Because you can't do it alone."
+    },
+    {
+     "k": "p",
+     "t": "Goku"
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "Postcard 12"
+    },
+    {
+     "k": "p",
+     "t": "Chi-Chi,"
+    },
+    {
+     "k": "p",
+     "t": "They're going to wish me back with the Dragon Balls tomorrow. I'm coming home!"
+    },
+    {
+     "k": "p",
+     "t": "I've been thinking about it a lot, out here on this little planet. I trained harder than I ever have. I got so much stronger. But the whole time, the thing I kept thinking about wasn't fighting."
+    },
+    {
+     "k": "p",
+     "t": "It was the smell of your kitchen in the morning. Gohan reading at the table. The sound of the river."
+    },
+    {
+     "k": "p",
+     "t": "Fighting is fun. You know I love it. But home is the reason any of it matters."
+    },
+    {
+     "k": "p",
+     "t": "Put the rice on. A lot of rice."
+    },
+    {
+     "k": "p",
+     "t": "See you soon."
+    },
+    {
+     "k": "p",
+     "t": "Love, Goku"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "seventh_ball",
+  "title": "The Seventh Ball",
+  "subtitle": "",
+  "series": "",
+  "volume": 0,
+  "of": 0,
+  "author": "Unknown",
+  "genre": "Lost text",
+  "blurb": "A water-stained notebook with no name on it, found in a cave on an island that isn't on any map. The handwriting gets shakier towards the end.",
+  "words": 587,
+  "images": [
+   "seventh_ball_map"
+  ],
+  "piccolo": {
+   "start": "An old notebook, no author. I don't know who wrote this. I've lived a long time and I don't know. That bothers me.",
+   "mid": "The searcher found six balls in a year, then spent twenty looking for the seventh. Hm.",
+   "end": "I think I know who wrote it now. I'm not going to tell you. Read the last page again and work it out.",
+   "grade": "A",
+   "higher": "An S. You worked it out, then. Good.",
+   "lower": "Lower? It's strange. It's meant to be. Sit with it.",
+   "same": "An A. A good mystery leaves something for you to finish. This one does."
+  },
+  "pages": [
+   [
+    {
+     "k": "h",
+     "t": "The First Page"
+    },
+    {
+     "k": "p",
+     "t": "If you are reading this, you have found my cave, and I am either long gone or very, very old."
+    },
+    {
+     "k": "p",
+     "t": "I am writing down the story of my search, because I have learned something at the end of it, and I would like someone to know."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The First Six"
+    },
+    {
+     "k": "p",
+     "t": "When I was young, I heard the legend of the seven balls and the dragon who would grant one wish. I wanted a wish more than I had ever wanted anything."
+    },
+    {
+     "k": "p",
+     "t": "I found the first ball in a market, being sold as a paperweight. The second at the bottom of a river. The third in a bird's nest at the top of a tree so tall it took me a week to climb."
+    },
+    {
+     "k": "img",
+     "t": "A page from the notebook: a hand-drawn map",
+     "n": "seventh_ball_map"
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "Four, five and six came faster. I was good at searching by then. I had learned to read old maps, to ask the right questions, to listen to rumours in taverns."
+    },
+    {
+     "k": "p",
+     "t": "Six balls in a single year. I was certain I would have my wish before the next spring."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Seventh"
+    },
+    {
+     "k": "p",
+     "t": "The seventh ball was not where any map said it would be."
+    },
+    {
+     "k": "p",
+     "t": "I searched the mountains. The deserts. The frozen north. I sailed to islands with no names. I asked every traveller I met. Years passed. Then more years."
+    },
+    {
+     "k": "p",
+     "t": "I made friends along the way, because you cannot travel that long alone. I helped a village rebuild after a flood. I taught a boy to fish. I fell in love, and stayed in one town for a while, and then the itch came back and I went on searching."
+    },
+    {
+     "k": "p",
+     "t": "I did not find the seventh ball."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Years"
+    },
+    {
+     "k": "p",
+     "t": "My hair turned grey. My knees began to ache. I wrote less in this notebook, because there was less to say: another island, another empty cave."
+    },
+    {
+     "k": "p",
+     "t": "Sometimes I took the six balls out of my bag and laid them in a circle on the ground, with a gap where the seventh should be, and I stared at the gap until it was dark."
+    },
+    {
+     "k": "p",
+     "t": "I wondered what I would even wish for now. When I started, I knew. It was something to do with being rich, or famous, or being someone who mattered. I could no longer remember why it had seemed so important."
+    }
+   ],
+   [
+    {
+     "k": "h",
+     "t": "The Last Page"
+    },
+    {
+     "k": "p",
+     "t": "The handwriting here is very unsteady."
+    },
+    {
+     "k": "p",
+     "t": "*I found it today.*"
+    },
+    {
+     "k": "p",
+     "t": "*It was in my own bag. It had been there for twenty years.*"
+    },
+    {
+     "k": "p",
+     "t": "*The day I found the sixth ball, a little girl in a village gave me a present for helping her family: an orange stone she'd found in the river. I put it in the bottom of my bag and forgot about it. I never looked. I was too busy looking everywhere else.*"
+    },
+    {
+     "k": "p",
+     "t": "*Seven stars.*"
+    },
+    {
+     "k": "p",
+     "t": "*I laid all seven out in a circle on the floor of this cave. The sky went dark. The dragon rose up and filled the whole sky and asked me what I wanted.*"
+    },
+    {
+     "k": "p",
+     "t": "*And I found I didn't want anything.*"
+    },
+    {
+     "k": "p",
+     "t": "*I had the village I'd rebuilt. The boy who learned to fish, who sends me letters now. The town where I fell in love. Twenty years of roads and friends and stories.*"
+    }
+   ],
+   [
+    {
+     "k": "p",
+     "t": "*I told the dragon thank you, and that he could go back to sleep. I think he was surprised. I think, perhaps, he smiled.*"
+    },
+    {
+     "k": "p",
+     "t": "*The balls have scattered again. Someone else will find them. I hope they look in their own bag first.*"
+    },
+    {
+     "k": "p",
+     "t": "*I hope they don't.*"
+    },
+    {
+     "k": "p",
+     "t": "*— a traveller*"
+    }
+   ]
+  ]
+ }
+]

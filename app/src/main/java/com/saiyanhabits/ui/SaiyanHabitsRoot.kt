@@ -112,6 +112,10 @@ private object Routes {
     const val ROUTINES = "routines"
     const val TODO = "todo"
     const val KIDS = "kids"
+    const val LIBRARY = "library"
+    const val BOOK_ARG = "bookId"
+    const val BOOK = "book/{$BOOK_ARG}"
+    fun book(id: String) = "book/$id"
     const val CARDS = "cards"
     const val SHOP = "shop"
     const val CALL_LOG = "calls"
@@ -355,6 +359,7 @@ fun SaiyanHabitsRoot() {
                         onOpenJournal = { navController.navigate(Routes.JOURNAL) },
                         onOpenTodos = { navController.navigate(Routes.TODO) },
                         onOpenKids = { navController.navigate(Routes.KIDS) },
+                        onOpenBook = { navController.navigate(Routes.book(it)) },
                         onOpenMeditation = { navController.navigate(Routes.game(com.saiyanhabits.domain.MiniGame.MEDITATION)) },
                         onOpenRoutines = { navController.navigate(Routes.ROUTINES) },
                         onOpenCards = { navController.navigate(Routes.CARDS) },
@@ -478,7 +483,17 @@ fun SaiyanHabitsRoot() {
                     )
                 }
                 composable(Routes.SHOP) {
-                    com.saiyanhabits.ui.shop.ShopScreen()
+                    com.saiyanhabits.ui.shop.ShopScreen(onOpenLibrary = { navController.navigate(Routes.LIBRARY) })
+                }
+                composable(Routes.LIBRARY) {
+                    com.saiyanhabits.ui.books.LibraryScreen(
+                        onOpen = { navController.navigate(Routes.book(it)) },
+                        onBack = { navController.popBackStack(Routes.LIBRARY, inclusive = true) },
+                    )
+                }
+                composable(Routes.BOOK) { entry ->
+                    val id = entry.arguments?.getString(Routes.BOOK_ARG) ?: return@composable
+                    com.saiyanhabits.ui.books.ReaderScreen(bookId = id, onBack = { navController.popBackStack() })
                 }
                 composable(Routes.KIDS) {
                     com.saiyanhabits.ui.kids.KidsScreen(
@@ -579,6 +594,7 @@ fun SaiyanHabitsRoot() {
                             onCall = { navController.navigate(Routes.call(mentor)) },
                             onCallLog = { navController.navigate(Routes.CALL_LOG) },
                             onKids = { navController.navigate(Routes.KIDS) },
+                            onLibrary = { navController.navigate(Routes.LIBRARY) },
                             onBack = { navController.popBackStack(Routes.MENTOR, inclusive = true) },
                         )
                     }

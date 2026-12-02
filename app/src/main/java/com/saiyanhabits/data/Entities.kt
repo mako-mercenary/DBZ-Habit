@@ -155,6 +155,23 @@ data class KidMomentEntity(
     val createdAtMillis: Long,
 )
 
+/** A book you own: where you're up to, whether you finished, your grade, and which of Piccolo's takes you've heard. */
+@Entity(tableName = "book_owned")
+data class BookOwnedEntity(
+    @PrimaryKey val bookId: String,
+    val boughtEpochDay: Long,
+    /** The page you're on, and the furthest page reached (-1 before opening it). */
+    val page: Int,
+    val furthestPage: Int,
+    val finishedAtMillis: Long?,
+    /** Your grade (S to D) once you've told Piccolo, or "". */
+    val grade: String,
+    /** Piccolo's takes heard: bit 0 start, bit 1 midway, bit 2 end. */
+    val heard: Int,
+    /** Bond XP with Piccolo from finishing it. */
+    val bondXp: Int,
+)
+
 /** How many of one card you own. */
 @Entity(tableName = "card_collection")
 data class CardOwnedEntity(

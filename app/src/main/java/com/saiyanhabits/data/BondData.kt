@@ -79,7 +79,8 @@ private const val BOND_XP =
         "SELECT mentor, bondXp AS xp FROM completions WHERE mentor IS NOT NULL " +
         "UNION ALL SELECT mentor, bondXp AS xp FROM minigame_plays " +
         "UNION ALL SELECT 'BULMA' AS mentor, bondXp AS xp FROM journal_entries " +
-        "UNION ALL SELECT mentor, bondXp AS xp FROM mentor_calls) GROUP BY mentor"
+        "UNION ALL SELECT mentor, bondXp AS xp FROM mentor_calls " +
+        "UNION ALL SELECT 'PICCOLO' AS mentor, bondXp AS xp FROM book_owned) GROUP BY mentor"
 
 internal fun List<MentorXp>.toLevels(): Map<Mentor, Int> =
     Mentor.entries.associateWith { mentor -> BondRules.levelForXp(firstOrNull { it.mentor == mentor }?.xp ?: 0) }

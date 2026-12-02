@@ -135,6 +135,7 @@ fun MentorScreen(
     onCallLog: () -> Unit,
     onBack: () -> Unit,
     onKids: () -> Unit = {},
+    onLibrary: () -> Unit = {},
 ) {
     val bond = state.bond(mentor)
     var confirming by rememberSaveable { mutableStateOf<Technique?>(null) }
@@ -165,6 +166,9 @@ fun MentorScreen(
             color = SaiyanColors.TextDim,
         )
 
+        if (mentor == Mentor.PICCOLO) {
+            DbzSecondaryButton(onClick = onLibrary, modifier = Modifier.fillMaxWidth()) { Text("Library: talk books with Piccolo") }
+        }
         if (mentor == Mentor.BULMA) {
             DbzPrimaryButton(onClick = onKids, modifier = Modifier.fillMaxWidth()) { Text("Kids & projects") }
         }

@@ -442,6 +442,34 @@ week, later and anytime; the home card shows what's due today or overdue,
 with tick boxes. Each finished to-do pays 5 Zeni (taken back if you untick
 it).
 
+## Books
+
+Twenty titles (26 books, counting the volumes of a series) written by people
+in the game, in every genre: Vegeta's four-volume history of his planet,
+Roshi's dragon myth and training manual, Yamcha's romance novel (under a
+pen name) and his comeback memoir, Krillin's three detective cases,
+Piccolo's poems and philosophy, Chi-Chi's cookbook, Bulma's travel guide,
+Gohan's childhood field guide and grown-up study guide, Vegeta's training
+manual and secret diary, Mr. Satan's ghostwritten self-help, King Kai's
+jokes, a Red Ribbon Army pamphlet, Oolong's get-rich schemes, Goku's
+postcards from Snake Way, and an anonymous lost notebook.
+
+- **Buying:** the shop's Books section offers three random books a day, 50
+  Zeni each. Books you own never come back; tomorrow brings three more.
+- **Reading:** the Library (from the shop, or Piccolo's page) holds your
+  shelf. Pages turn with a swipe or the buttons; the app remembers your
+  page, and a home card shows what you're reading.
+- **Finishing** a book pays 50 Zeni and 15 bond XP with Piccolo.
+- **Calling Piccolo** (the Call button while reading) gets his take on the
+  book: one at the start, one from halfway, and one once you've finished,
+  when he asks for your grade (S to D) and compares it with his own.
+
+The books are written in `tools/books/src/*.md` and built with
+`python3 tools/books/build_books.py` into `app/src/main/assets/books/books.json`.
+Covers and illustrations (see `docs/BOOK_ART_BRIEF.md`) go in
+`app/src/main/assets/books/art/` as `cover_<id>` and the illustration names;
+until then books get plain cloth covers and pages skip the pictures.
+
 ## Background music
 
 Off by default. In Settings, under Music: switch it on, set its volume, and

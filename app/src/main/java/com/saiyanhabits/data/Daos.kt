@@ -592,3 +592,19 @@ interface KidMomentDao {
     @Query("DELETE FROM kid_moment WHERE id = :id")
     suspend fun delete(id: Long)
 }
+
+@Dao
+interface BookDao {
+
+    @Query("SELECT * FROM book_owned")
+    fun observeOwned(): Flow<List<BookOwnedEntity>>
+
+    @Query("SELECT * FROM book_owned")
+    suspend fun owned(): List<BookOwnedEntity>
+
+    @Query("SELECT * FROM book_owned WHERE bookId = :id")
+    suspend fun get(id: String): BookOwnedEntity?
+
+    @Upsert
+    suspend fun save(book: BookOwnedEntity)
+}
