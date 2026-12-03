@@ -216,7 +216,7 @@ fun CardBattleScreen(onBack: () -> Unit) {
             FriendlyWin(s.setup, onDone = {
                 scope.launch {
                     val zeni = repo.recordWin(s.setup, null)
-                    android.widget.Toast.makeText(context, if (zeni > 0) "+$zeni Zeni" else "Win! Finish today's habits and wins pay Zeni.", android.widget.Toast.LENGTH_LONG).show()
+                    android.widget.Toast.makeText(context, "+$zeni Zeni", android.widget.Toast.LENGTH_LONG).show()
                     refresh++
                     screen = CardScreen.Hub
                 }
@@ -224,7 +224,7 @@ fun CardBattleScreen(onBack: () -> Unit) {
         } else WonScreen(s.setup, onPick = { card ->
             scope.launch {
                 val zeni = repo.recordWin(s.setup, card)
-                    android.widget.Toast.makeText(context, if (zeni > 0) "+$zeni Zeni" else "Win! Finish today's habits and wins pay Zeni.", android.widget.Toast.LENGTH_LONG).show()
+                    android.widget.Toast.makeText(context, "+$zeni Zeni", android.widget.Toast.LENGTH_LONG).show()
                 refresh++
                 screen = CardScreen.Hub
             }
@@ -365,13 +365,6 @@ private fun CardHub(
                     }
                 }
             }
-        }
-        if (!todayComplete) {
-            Text(
-                "Habits first: card wins pay Zeni once today's habits are done. You can still play and win cards.",
-                style = MaterialTheme.typography.bodySmall,
-                color = SaiyanColors.Gold,
-            )
         }
         TournamentHubPanel(enabled = collectionSize >= CardCollecting.HAND_SIZE, onOpen = onTournament)
         DbzSecondaryButton(onClick = onCollection, modifier = Modifier.fillMaxWidth()) { Text("Your collection ($collectionSize cards)") }

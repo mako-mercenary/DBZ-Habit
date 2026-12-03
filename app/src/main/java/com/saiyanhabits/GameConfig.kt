@@ -357,6 +357,9 @@ object GameConfig {
     const val TRADE_IN_SIGNATURE = 500
     const val TRADE_IN_BOND = 1500
 
+    /** A one-time gift of Zeni, paid the first time the app opens with it. */
+    const val ZENI_WELCOME_GIFT = 100
+
     /** Zeni for finishing a to-do. */
     const val ZENI_PER_TODO = 5
 

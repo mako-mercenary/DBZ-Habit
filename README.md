@@ -388,9 +388,6 @@ The mentors' lines during their games are in the dialogue files under `game`,
 - **Minimum version.** Give a habit a small version for bad days ("put on gym
   clothes, one set"). When checking off, pick "Minimum version": it counts
   for the streak, for half the points and Zeni.
-- **Habits first.** Card battle and tournament wins only pay Zeni once
-  today's habits (the core ones, if set) are done. You can still play and win
-  cards before that.
 
 ## Zeni
 
@@ -402,7 +399,8 @@ official run pays 40 plus an accuracy bonus, and Piccolo's morning
 meditation 15. Spare cards trade for Zeni in Card Battle's collection (tap a
 card marked x2 or more): common 40, rare 100, epic 300, legendary 1,000,
 signature 500, bond 1,500. You always keep one of each, and never go below the
-five cards a hand needs. The amounts are in `GameConfig.kt`.
+five cards a hand needs. A one-time gift of 100 Zeni arrives the first time
+the app opens with it. The amounts are in `GameConfig.kt`.
 
 ## Kids & projects with Bulma
 

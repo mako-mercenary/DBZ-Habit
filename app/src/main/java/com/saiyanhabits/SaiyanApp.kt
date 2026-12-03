@@ -105,6 +105,12 @@ class SaiyanApp : Application() {
             timeChamber.restore()
             reminders.scheduleNextCall(callRepository)
             reminders.scheduleMeditation(java.time.LocalDateTime.now(), androidx.work.ExistingWorkPolicy.KEEP)
+            // A one-time gift.
+            if (zeniRepository.payOnce(com.saiyanhabits.GameConfig.ZENI_WELCOME_GIFT, "GIFT", "Welcome gift")) {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    android.widget.Toast.makeText(this@SaiyanApp, "A gift: +${com.saiyanhabits.GameConfig.ZENI_WELCOME_GIFT} Zeni!", android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
         }
         // Keep the home-screen widget in step with the app.
         appScope.launch {

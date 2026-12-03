@@ -1,5 +1,6 @@
 package com.saiyanhabits.data
 
+import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
@@ -19,6 +20,13 @@ class ZeniRepository(
     suspend fun add(amount: Int, source: String, note: String = "") {
         if (amount == 0) return
         dao.insert(ZeniEntryEntity(0, today().toEpochDay(), amount, source, note, nowMillis()))
+    }
+
+    /** Pays [amount] once ever under [source]. Returns true if it paid now. */
+    suspend fun payOnce(amount: Int, source: String, note: String = ""): Boolean = db.withTransaction {
+        if (dao.countSource(source) > 0) return@withTransaction false
+        add(amount, source, note)
+        true
     }
 
     /** True if [source] has paid out already today. */

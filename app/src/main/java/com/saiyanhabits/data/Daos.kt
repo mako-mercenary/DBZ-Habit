@@ -491,6 +491,9 @@ interface ZeniDao {
     @Query("DELETE FROM zeni_ledger WHERE source = :source AND epochDay = :epochDay AND note = :note")
     suspend fun deleteOn(source: String, epochDay: Long, note: String)
 
+    @Query("SELECT COUNT(*) FROM zeni_ledger WHERE source = :source")
+    suspend fun countSource(source: String): Int
+
     @Query("DELETE FROM zeni_ledger WHERE source = :source AND note = :note")
     suspend fun deleteBySourceNote(source: String, note: String)
 

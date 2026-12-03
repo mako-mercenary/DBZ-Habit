@@ -91,11 +91,7 @@ class TournamentRepository(
     }
 
     /** You won the round: pay it, move the bracket on, and crown you if it was the final. */
-    suspend fun winRound(id: Long): RoundReward? {
-        // Habits first: rounds only pay Zeni once today's habits are done (cards are still won).
-        val paid = cards.todayComplete()
-        return winRoundPaying(id, paid)
-    }
+    suspend fun winRound(id: Long): RoundReward? = winRoundPaying(id, paid = true)
 
     private suspend fun winRoundPaying(id: Long, paid: Boolean): RoundReward? = db.withTransaction {
         val entity = dao.active()?.takeIf { it.id == id } ?: return@withTransaction null
