@@ -200,10 +200,10 @@ your facing number is higher. Most cards owned when the board is full wins.
 
 - **Rules.** Open (both hands face up) and Elemental for everyone: up to two
   squares are charged with an element, +1 to a matching card's numbers there,
-  -1 to any other. Medium challengers add Same and Combo; hard ones Plus too.
-  Same: if two or more of your card's sides equal the sides they touch, those
-  cards flip. Plus: if two or more touching pairs add up to the same total.
-  Combo: cards flipped by Same or Plus flip their own weaker neighbours.
+  -1 to any other. Medium challengers and above add Same and Combo (the Plus
+  rule is switched off). Same: if two or more of your card's sides equal the
+  sides they touch, those cards flip. Combo: cards flipped by Same flip their
+  own weaker neighbours.
 - **Cards.** 161 in all (`app/src/main/assets/cards/cards.json`, built by
   `tools/build_cards.py`): 135 found in packs and challengers' decks, 15
   signature cards (one per challenger, only won by beating them), and 11 bond

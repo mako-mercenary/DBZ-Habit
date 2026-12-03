@@ -105,6 +105,19 @@ class SaiyanApp : Application() {
             timeChamber.restore()
             reminders.scheduleNextCall(callRepository)
             reminders.scheduleMeditation(java.time.LocalDateTime.now(), androidx.work.ExistingWorkPolicy.KEEP)
+            // One-time fixes the owner asked for: a fresh go at today's tournament entries and daily challenger, and a second gift.
+            if (zeniRepository.payOnce(com.saiyanhabits.GameConfig.ZENI_SECOND_GIFT, "GIFT_2", "Gift and a fresh start")) {
+                val day = java.time.LocalDate.now().toEpochDay()
+                database.tournamentDao().deleteOn(day)
+                database.cardDao().deleteMatchesOn(day)
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    android.widget.Toast.makeText(
+                        this@SaiyanApp,
+                        "+${com.saiyanhabits.GameConfig.ZENI_SECOND_GIFT} Zeni! Today's tournament entries and challenger are reset.",
+                        android.widget.Toast.LENGTH_LONG,
+                    ).show()
+                }
+            }
             // A one-time gift.
             if (zeniRepository.payOnce(com.saiyanhabits.GameConfig.ZENI_WELCOME_GIFT, "GIFT", "Welcome gift")) {
                 kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {

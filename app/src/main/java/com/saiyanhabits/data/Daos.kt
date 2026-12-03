@@ -445,6 +445,9 @@ interface CardDao {
     @Query("SELECT * FROM card_matches WHERE epochDay = :epochDay")
     suspend fun matchesOn(epochDay: Long): List<CardMatchEntity>
 
+    @Query("DELETE FROM card_matches WHERE epochDay = :epochDay")
+    suspend fun deleteMatchesOn(epochDay: Long)
+
     @Query("SELECT * FROM card_matches ORDER BY createdAtMillis DESC")
     fun observeMatches(): Flow<List<CardMatchEntity>>
 
@@ -520,6 +523,9 @@ interface TournamentDao {
 
     @Query("SELECT COUNT(*) FROM card_tournament WHERE epochDay = :epochDay")
     suspend fun countOn(epochDay: Long): Int
+
+    @Query("DELETE FROM card_tournament WHERE epochDay = :epochDay")
+    suspend fun deleteOn(epochDay: Long)
 
     @Query("SELECT COUNT(*) FROM card_tournament WHERE epochDay = :epochDay")
     fun observeCountOn(epochDay: Long): Flow<Int>

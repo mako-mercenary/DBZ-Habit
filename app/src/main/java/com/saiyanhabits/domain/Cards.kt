@@ -85,7 +85,8 @@ data class CardRules(val same: Boolean, val plus: Boolean, val combo: Boolean, v
         fun forDifficulty(d: Difficulty): CardRules = when (d) {
             Difficulty.EASY -> CardRules(same = false, plus = false, combo = false, elemental = true)
             Difficulty.MEDIUM -> CardRules(same = true, plus = false, combo = true, elemental = true)
-            Difficulty.HARD, Difficulty.VERY_HARD -> CardRules(same = true, plus = true, combo = true, elemental = true)
+            // Plus is switched off for every challenger (the owner's call); the engine still supports it.
+            Difficulty.HARD, Difficulty.VERY_HARD -> CardRules(same = true, plus = false, combo = true, elemental = true)
         }
     }
 }
