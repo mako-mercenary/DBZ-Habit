@@ -57,10 +57,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.saiyanhabits.R
 import com.saiyanhabits.domain.duel.CapsuleFind
-import com.saiyanhabits.domain.duel.DuelCard
-import com.saiyanhabits.domain.duel.DuelDecks
-import com.saiyanhabits.domain.duel.DuelKind
-import com.saiyanhabits.domain.duel.DuelRules
+import com.saiyanhabits.domain.dd.CardType
+import com.saiyanhabits.domain.dd.DCard
+import com.saiyanhabits.domain.dd.DdCards
+import com.saiyanhabits.domain.dd.DdDecks
+import com.saiyanhabits.domain.dd.DdEngine
+import com.saiyanhabits.domain.dd.SubKind
 import com.saiyanhabits.domain.duel.NodeKind
 import com.saiyanhabits.domain.duel.Rival
 import com.saiyanhabits.domain.duel.RoadEvent
@@ -84,8 +86,8 @@ object RoadSession {
 private sealed interface RoadStep {
     data object Map : RoadStep
     data class Duel(val kind: NodeKind, val enemy: String, val art: String, val rival: Rival? = null, val prize: Int? = null) : RoadStep
-    data class Reward(val zeni: Int, val choices: List<DuelCard>, val note: String) : RoadStep
-    data class Shop(val offers: List<DuelCard>) : RoadStep
+    data class Reward(val zeni: Int, val choices: List<DCard>, val note: String) : RoadStep
+    data class Shop(val offers: List<DCard>) : RoadStep
     data object Rest : RoadStep
     data class Event(val event: RoadEvent) : RoadStep
     data class Message(val title: String, val text: String) : RoadStep
@@ -145,12 +147,12 @@ private fun Token(art: String, ring: Color, size: Int) {
 @Composable
 fun RoadScreen(onBack: () -> Unit) {
     val context = LocalContext.current
-    val pool by produceState<List<DuelCard>?>(null) {
-        value = withContext(Dispatchers.IO) { DuelDecks.parse(context.assets.open("duel/duel_cards.json").bufferedReader().use { it.readText() }) }
+    val pool by produceState<List<DCard>?>(null) {
+        value = withContext(Dispatchers.IO) { DdCards.parse(context.assets.open("duel/dd_cards.json").bufferedReader().use { it.readText() }) }
     }
     val p = pool ?: return
     val random = remember { Random(System.nanoTime()) }
-    var run by remember { mutableStateOf(RoadSession.run ?: RoadRules.newRun(DuelDecks.random(p, random), random)) }
+    var run by remember { mutableStateOf(RoadSession.run ?: RoadRules.newRun(DdDecks.random(p, random), random)) }
     fun update(r: RoadRun) {
         run = r
         RoadSession.run = r
@@ -189,8 +191,8 @@ fun RoadScreen(onBack: () -> Unit) {
                 step = when (val f = RoadRules.openCapsule(p, random)) {
                     is CapsuleFind.Zeni -> { update(done.copy(zeni = done.zeni + f.amount)); RoadStep.Message("Capsule!", "${f.amount} Zeni inside.") }
                     is CapsuleFind.Card -> { update(done.copy(deck = done.deck + f.card)); RoadStep.Message("Capsule!", "A card: ${f.card.name}. It joins your deck.") }
-                    is CapsuleFind.Heal -> { update(RoadRules.heal(done, f.amount)); RoadStep.Message("Capsule!", "A first-aid kit: +${f.amount} life.") }
-                    is CapsuleFind.Trap -> { update(done.copy(life = maxOf(1, done.life - f.damage))); RoadStep.Message("It's a trap!", "The capsule explodes: -${f.damage} life.") }
+                    is CapsuleFind.Heal -> { update(RoadRules.heal(done, f.amount)); RoadStep.Message("Capsule!", "A first-aid kit: +${f.amount} LP.") }
+                    is CapsuleFind.Trap -> { update(done.copy(life = maxOf(1, done.life - f.damage))); RoadStep.Message("It's a trap!", "The capsule explodes: -${f.damage} LP.") }
                 }
             }
             NodeKind.SHOP -> { update(done); step = RoadStep.Shop(p.shuffled(random).take(3)) }
@@ -214,12 +216,12 @@ fun RoadScreen(onBack: () -> Unit) {
     when (val s = step) {
         is RoadStep.Duel -> {
             val start = remember(s) {
-                DuelRules.start(
+                DdEngine.start(
                     run.deck, RoadRules.enemyDeck(p, s.kind, random), if (random.nextBoolean()) 0 else 1, random,
-                    lifeA = run.life, lifeB = if (s.rival != null) 22 else RoadRules.enemyLife(s.kind),
+                    lpA = run.life, lpB = if (s.rival != null) RoadRules.RIVAL_LIFE else RoadRules.enemyLife(s.kind),
                 )
             }
-            DuelBoard(
+            DdBoard(
                 initial = start,
                 title = when {
                     s.kind == NodeKind.BOSS -> "BOSS"
@@ -235,13 +237,13 @@ fun RoadScreen(onBack: () -> Unit) {
                         update(run.copy(life = 0, lost = true))
                         step = RoadStep.Message("Defeated", "${s.enemy} wins. The run is over: ${run.cleared.size - 1} spots cleared, ${run.dragonBalls} Dragon Balls found.")
                     } else {
-                        val life = maxOf(1, end.sides[0].life)
+                        val life = maxOf(1, end.p[0].lp)
                         var r = run.copy(life = minOf(run.maxLife, life), cleared = run.cleared + run.at)
                         if (s.rival != null) r = r.copy(rivals = r.rivals - s.rival)
                         update(r)
                         if (s.kind == NodeKind.BOSS) {
                             update(r.copy(won = true))
-                            step = RoadStep.Message("Region cleared!", "${s.enemy} is beaten. You cleared the region with ${r.life} life, ${r.zeni} Zeni and ${r.dragonBalls} Dragon Balls. (Full runs, with three regions, come next.)")
+                            step = RoadStep.Message("Region cleared!", "${s.enemy} is beaten. You cleared the region with ${r.life} LP, ${r.zeni} Zeni and ${r.dragonBalls} Dragon Balls. (Full runs, with three regions, come next.)")
                         } else {
                             val zeni = s.prize ?: RoadRules.zeniFor(s.kind, random)
                             step = RoadStep.Reward(zeni, RoadRules.rewardChoices(p, rare = s.kind == NodeKind.ELITE || s.rival != null, random), "You beat ${s.enemy}.")
@@ -269,7 +271,7 @@ fun RoadScreen(onBack: () -> Unit) {
             TextButton(onClick = { step = RoadStep.Deck }) { Text("Deck ${run.deck.size}", color = Color.White) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-            Text("♥ ${run.life}/${run.maxLife}", style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color(0xFFFF8A80)))
+            Text("LP ${run.life}", style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color(0xFFFF8A80)))
             Text("Z ${run.zeni}", style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE082)))
             Text("★ ${run.dragonBalls}/7", style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFB74D)))
             Spacer(Modifier.weight(1f))
@@ -369,7 +371,7 @@ fun RoadScreen(onBack: () -> Unit) {
                         DbzSecondaryButton(onClick = {
                             update(run.copy(zeni = run.zeni + s.zeni, deck = run.deck + c))
                             step = RoadStep.Map
-                        }, modifier = Modifier.fillMaxWidth()) { Text("${c.name} (${c.cost} ki) · ${cardSummary(c)}") }
+                        }, modifier = Modifier.fillMaxWidth()) { Text("${c.name} · ${cardSummary(c)}") }
                     }
                 }
             },
@@ -396,7 +398,7 @@ fun RoadScreen(onBack: () -> Unit) {
                     ) { Text("Heal ${RoadRules.HEAL_AMOUNT} · ${RoadRules.HEAL_PRICE} Z") }
                     DbzSecondaryButton(
                         onClick = { step = RoadStep.Deck; removing = true },
-                        enabled = run.zeni >= RoadRules.REMOVE_PRICE && run.deck.size > DuelRules.START_HAND + 6,
+                        enabled = run.zeni >= RoadRules.REMOVE_PRICE && run.deck.count { it.sub != SubKind.FUSION } > 30,
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Drop a card from your deck · ${RoadRules.REMOVE_PRICE} Z") }
                 }
@@ -406,7 +408,7 @@ fun RoadScreen(onBack: () -> Unit) {
         RoadStep.Rest -> AlertDialog(
             onDismissRequest = {},
             title = { Text("A quiet camp") },
-            text = { Text("Rest to heal ${RoadRules.REST_HEAL}, or train one fighter: +1 power and +1 health for the rest of the run.") },
+            text = { Text("Rest to recover ${RoadRules.REST_HEAL} LP, or train one monster: +300 ATK and DEF for the rest of the run.") },
             confirmButton = { TextButton(onClick = { update(RoadRules.heal(run, RoadRules.REST_HEAL)); step = RoadStep.Map }) { Text("Rest") } },
             dismissButton = { TextButton(onClick = { training = true; step = RoadStep.Deck }) { Text("Train") } },
         )
@@ -473,28 +475,28 @@ fun RoadScreen(onBack: () -> Unit) {
     }
 }
 
-private fun cardSummary(c: DuelCard): String = when (c.kind) {
-    DuelKind.FIGHTER -> "⚔${c.power} ♥${c.hp}" + if (c.keywords.isNotEmpty()) " " + c.keywords.joinToString { it.label } else ""
-    else -> duelText(c)
+private fun cardSummary(c: DCard): String = when (c.type) {
+    CardType.MONSTER -> "Level ${c.level} · ${c.atk}/${c.def}" + if (c.sub == SubKind.EFFECT) " · effect" else ""
+    else -> c.typeLine
 }
 
-private fun eventYes(e: RoadEvent, run: RoadRun, pool: List<DuelCard>, random: Random, update: (RoadRun) -> Unit): RoadStep = when (e.id) {
+private fun eventYes(e: RoadEvent, run: RoadRun, pool: List<DCard>, random: Random, update: (RoadRun) -> Unit): RoadStep = when (e.id) {
     "oolong" -> if (run.zeni < 20) RoadStep.Message("Oolong", "\"No Zeni, no capsule.\" He wanders off.") else {
-        val card = pool.filter { it.cost >= 4 }.random(random)
+        val card = pool.filter { it.sub != SubKind.FUSION && (it.type != CardType.MONSTER || it.level >= 5) }.random(random)
         update(run.copy(zeni = run.zeni - 20, deck = run.deck + card))
         RoadStep.Message("Oolong", "Inside: ${card.name}! It joins your deck.")
     }
     "korin" -> {
         val bean = pool.first { it.id == "senzu_bean" }
-        update(run.copy(life = maxOf(1, run.life - 4), deck = run.deck + bean))
-        RoadStep.Message("Korin", "A long climb (-4 life). Korin hands you a Senzu Bean card.")
+        update(run.copy(life = maxOf(1, run.life - 1000), deck = run.deck + bean))
+        RoadStep.Message("Korin", "A long climb (-1000 LP). Korin hands you a Senzu Bean card.")
     }
     "roshi" -> {
-        val fighters = run.deck.withIndex().filter { it.value.kind == DuelKind.FIGHTER }
+        val fighters = run.deck.withIndex().filter { it.value.type == CardType.MONSTER && it.value.sub != SubKind.FUSION }
         if (fighters.isEmpty()) RoadStep.Message("Master Roshi", "\"No fighters to train? Then nap.\"") else {
             val pick = fighters.random(random)
-            update(run.copy(life = maxOf(1, run.life - 2), deck = run.deck.toMutableList().also { it[pick.index] = RoadRules.train(pick.value) }))
-            RoadStep.Message("Master Roshi", "Gruelling training (-2 life). ${pick.value.name} is stronger: +1 power, +1 health.")
+            update(run.copy(life = maxOf(1, run.life - 500), deck = run.deck.toMutableList().also { it[pick.index] = RoadRules.train(pick.value) }))
+            RoadStep.Message("Master Roshi", "Gruelling training (-500 LP). ${pick.value.name} is stronger: +300 ATK and DEF.")
         }
     }
     "baba" -> if (run.zeni < 15) RoadStep.Message("Fortuneteller Baba", "\"No payment, no prophecy.\"") else {
@@ -511,8 +513,8 @@ private fun eventYes(e: RoadEvent, run: RoadRun, pool: List<DuelCard>, random: R
 
 private fun eventNo(e: RoadEvent, run: RoadRun, update: (RoadRun) -> Unit): RoadStep = when (e.id) {
     "roshi" -> {
-        update(RoadRules.heal(run, 4))
-        RoadStep.Message("Master Roshi", "A long nap under the palm tree. +4 life.")
+        update(RoadRules.heal(run, 1500))
+        RoadStep.Message("Master Roshi", "A long nap under the palm tree. +1500 LP.")
     }
     "yamcha" -> {
         update(run.copy(zeni = maxOf(0, run.zeni - 10)))
@@ -522,7 +524,7 @@ private fun eventNo(e: RoadEvent, run: RoadRun, update: (RoadRun) -> Unit): Road
 }
 
 @Composable
-private fun DeckDialog(deck: List<DuelCard>, mode: String, onPick: (Int) -> Unit, onClose: () -> Unit) {
+private fun DeckDialog(deck: List<DCard>, mode: String, onPick: (Int) -> Unit, onClose: () -> Unit) {
     AlertDialog(
         onDismissRequest = onClose,
         title = {
@@ -536,8 +538,8 @@ private fun DeckDialog(deck: List<DuelCard>, mode: String, onPick: (Int) -> Unit
         },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                deck.withIndex().sortedBy { it.value.cost }.forEach { (i, c) ->
-                    val can = mode == "remove" || (mode == "train" && c.kind == DuelKind.FIGHTER)
+                deck.withIndex().sortedWith(compareBy({ it.value.type }, { it.value.level })).forEach { (i, c) ->
+                    val can = (mode == "remove" && c.sub != SubKind.FUSION) || (mode == "train" && c.type == CardType.MONSTER && c.sub != SubKind.FUSION)
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
@@ -547,7 +549,7 @@ private fun DeckDialog(deck: List<DuelCard>, mode: String, onPick: (Int) -> Unit
                             .padding(vertical = 4.dp),
                     ) {
                         Box(Modifier.size(22.dp).background(Color(0xFF1565C0), CircleShape), contentAlignment = Alignment.Center) {
-                            Text("${c.cost}", style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Black, color = Color.White))
+                            Text(if (c.type == CardType.MONSTER) "${c.level}" else if (c.type == CardType.SPELL) "S" else "T", style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Black, color = Color.White))
                         }
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {

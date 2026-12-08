@@ -230,16 +230,17 @@ your facing number is higher. Most cards owned when the board is full wins.
   initials.
 
 
-### Dragon Road (preview)
+### Dragon Duel and the Dragon Road
 
-A separate card game, in progress: fighters in three lanes, ki that grows
-every turn, techniques, face-down counters and transformations. From the Card
-Battle hub: "Start a run" crosses a board-game map of one region to its boss
-(movement cards, fights, capsules, shop, rest, events, Dragon Balls, rivals),
-with your duel life and deck carried from fight to fight; "Quick duel" is a
-single practice duel with random decks. Nothing outside the run is won or
-lost yet.
-The plan and rules are in `docs/DRAGON_ROAD.md`.
+A separate card game: the classic monster / spell / trap duel with DBZ
+characters. 8000 LP, five monster and five Spell/Trap zones, Normal Summons
+with Tributes for Level 5+, face-down Sets and Flip Summons, Attack and Defense
+Positions, Normal, Quick-Play, Continuous, Equip and Field Spells, Normal,
+Continuous and Counter Traps, and Fusion monsters (Gotenks, Gogeta, Vegito,
+Piccolo fused with Kami) from the Extra Deck. 95 cards, each with its own
+text. From the Card Battle hub: "Start a run" crosses the Dragon Road map to
+its boss with your LP and deck carried from duel to duel; "Quick duel" is a
+practice duel with random decks. Rules, plan and files: `docs/DRAGON_ROAD.md`.
 
 ### Favourite hand
 

@@ -1,6 +1,7 @@
 package com.saiyanhabits.domain
 
-import com.saiyanhabits.domain.duel.DuelDecks
+import com.saiyanhabits.domain.dd.DdCards
+import com.saiyanhabits.domain.dd.DdDecks
 import com.saiyanhabits.domain.duel.NodeKind
 import com.saiyanhabits.domain.duel.RoadRules
 import org.junit.Assert.assertEquals
@@ -11,7 +12,7 @@ import kotlin.random.Random
 
 class RoadTest {
 
-    private val pool = DuelDecks.parse(File("src/main/assets/duel/duel_cards.json").readText())
+    private val pool = DdCards.parse(File("src/main/assets/duel/dd_cards.json").readText())
 
     @Test
     fun mapsAreConnectedFromStartToBoss() {
@@ -29,7 +30,7 @@ class RoadTest {
 
     @Test
     fun movementCardsGoExactlyThatFarWhenTheyCan() {
-        val run = RoadRules.newRun(DuelDecks.random(pool, Random(1)), Random(1))
+        val run = RoadRules.newRun(DdDecks.random(pool, Random(1)), Random(1))
         val dist = run.map.distances(run.at)
         for (steps in 1..6) {
             val dests = RoadRules.destinations(run, steps)
@@ -41,7 +42,7 @@ class RoadTest {
     @Test
     fun movingUsesATurnAndDealsANewCard() {
         val r = Random(3)
-        val run = RoadRules.newRun(DuelDecks.random(pool, r), r)
+        val run = RoadRules.newRun(DdDecks.random(pool, r), r)
         val to = RoadRules.destinations(run, run.moves[0]).first()
         val after = RoadRules.move(run, 0, to, r)
         assertEquals(to, after.at)
@@ -53,7 +54,7 @@ class RoadTest {
     @Test
     fun rivalsCloseIn() {
         val r = Random(5)
-        var run = RoadRules.newRun(DuelDecks.random(pool, r), r)
+        var run = RoadRules.newRun(DdDecks.random(pool, r), r)
         val before = run.rivals.sumOf { run.map.distances(run.at).getValue(it.at) }
         repeat(6) { run = RoadRules.moveRivals(run, r) }
         val after = run.rivals.sumOf { run.map.distances(run.at).getValue(it.at) }
@@ -64,7 +65,7 @@ class RoadTest {
     fun trainingAndHealing() {
         val goku = pool.first { it.id == "goku" }
         val trained = RoadRules.train(goku)
-        assertEquals(goku.power + 1, trained.power)
+        assertEquals(goku.atk + 300, trained.atk)
         assertEquals("Goku+", trained.name)
         assertEquals("Goku+", RoadRules.train(trained).name)
         val run = RoadRules.newRun(listOf(goku), Random(1))
@@ -74,7 +75,7 @@ class RoadTest {
     @Test
     fun enemyDecksAreFullDecks() {
         for (kind in listOf(NodeKind.FIGHT, NodeKind.ELITE, NodeKind.BOSS)) {
-            assertEquals(kind.name, 20, RoadRules.enemyDeck(pool, kind, Random(2)).size)
+            assertEquals(kind.name, 40, RoadRules.enemyDeck(pool, kind, Random(2)).count { it.sub != com.saiyanhabits.domain.dd.SubKind.FUSION })
         }
     }
 }

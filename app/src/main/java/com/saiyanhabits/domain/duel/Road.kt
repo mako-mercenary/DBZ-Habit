@@ -1,5 +1,9 @@
 package com.saiyanhabits.domain.duel
 
+import com.saiyanhabits.domain.dd.CardType
+import com.saiyanhabits.domain.dd.DCard
+import com.saiyanhabits.domain.dd.DdDecks
+import com.saiyanhabits.domain.dd.SubKind
 import kotlin.random.Random
 
 /** What waits on a spot of the map. */
@@ -9,7 +13,7 @@ enum class NodeKind(val label: String, val help: String) {
     ELITE("Elite", "A tough duel. Bigger rewards."),
     CAPSULE("Capsule", "Something inside: Zeni, a card, a heal... or a trap."),
     SHOP("Shop", "Bulma's travelling shop: buy cards, heal, or drop a card."),
-    REST("Rest", "Heal up, or train a fighter (+1 power, +1 health)."),
+    REST("Rest", "Recover LP, or train a monster (+300 ATK and DEF)."),
     EVENT("Event", "Someone on the road wants something."),
     DRAGON_BALL("Dragon Ball", "One of the seven."),
     BOSS("Boss", "The region's boss. Beat them to clear it."),
@@ -55,7 +59,7 @@ data class RoadRun(
     val life: Int,
     val maxLife: Int,
     val zeni: Int,
-    val deck: List<DuelCard>,
+    val deck: List<DCard>,
     /** Movement cards in hand, 1 to 6. */
     val moves: List<Int>,
     val turnsLeft: Int,
@@ -72,20 +76,21 @@ data class RoadEvent(val id: String, val who: String, val art: String, val text:
 /** What a capsule held. */
 sealed interface CapsuleFind {
     data class Zeni(val amount: Int) : CapsuleFind
-    data class Card(val card: DuelCard) : CapsuleFind
+    data class Card(val card: DCard) : CapsuleFind
     data class Heal(val amount: Int) : CapsuleFind
     data class Trap(val damage: Int) : CapsuleFind
 }
 
 object RoadRules {
     const val ROWS = 9
-    const val START_LIFE = 25
-    const val MAX_LIFE = 30
+    const val START_LIFE = 8000
+    const val MAX_LIFE = 8000
     const val TURNS = 15
     const val HAND_MOVES = 3
-    const val BOSS_LIFE = 30
-    const val ELITE_LIFE = 24
-    const val FIGHT_LIFE = 16
+    const val BOSS_LIFE = 8000
+    const val ELITE_LIFE = 6000
+    const val FIGHT_LIFE = 4000
+    const val RIVAL_LIFE = 6000
 
     /**
      * A region map: rows from the start (bottom) to the boss (top), three
@@ -149,7 +154,7 @@ object RoadRules {
         return RoadMap(typed, edges.toList(), start, boss)
     }
 
-    fun newRun(deck: List<DuelCard>, random: Random): RoadRun {
+    fun newRun(deck: List<DCard>, random: Random): RoadRun {
         val map = generate(random)
         val rivalSpots = map.nodes.filter { it.kind == NodeKind.FIGHT && it.y < 0.6f }.shuffled(random).take(2)
         val rivals = rivalSpots.mapIndexed { i, n -> RIVALS[i % RIVALS.size].copy(at = n.id) }
@@ -202,19 +207,13 @@ object RoadRules {
     }
 
     /** Three cards to choose one from after a win: pricier picks after elites and rivals. */
-    fun rewardChoices(pool: List<DuelCard>, rare: Boolean, random: Random): List<DuelCard> =
-        pool.filter { !rare || it.cost >= 3 }.shuffled(random).take(3)
+    fun rewardChoices(pool: List<DCard>, rare: Boolean, random: Random): List<DCard> =
+        pool.filter { it.sub != SubKind.FUSION && (!rare || it.type != CardType.MONSTER || it.level >= 5) }.shuffled(random).take(3)
 
-    /** An enemy deck: cheap for fights, heavier for elites and rivals, the boss's own for bosses. */
-    fun enemyDeck(pool: List<DuelCard>, kind: NodeKind, random: Random): List<DuelCard> = when (kind) {
-        NodeKind.BOSS -> {
-            val villains = pool.filter { it.kind == DuelKind.FIGHTER && "villain" in it.tags }
-            val fighters = (villains + villains.filter { it.cost >= 4 }).shuffled(random).take(13)
-            fighters + pool.filter { it.kind == DuelKind.TECHNIQUE }.shuffled(random).take(5) +
-                pool.filter { it.kind == DuelKind.COUNTER }.shuffled(random).take(2)
-        }
-        NodeKind.ELITE -> DuelDecks.random(pool.filter { it.kind != DuelKind.FIGHTER || it.cost >= 2 }, random)
-        else -> DuelDecks.random(pool.filter { it.kind != DuelKind.FIGHTER || it.cost <= 5 }, random)
+    /** An enemy deck: a random deck, leaning on villains for elites and bosses. */
+    fun enemyDeck(pool: List<DCard>, kind: NodeKind, random: Random): List<DCard> = when (kind) {
+        NodeKind.BOSS, NodeKind.ELITE -> DdDecks.random(pool, random, prefer = setOf("Alien", "Saiyan", "Android", "Majin", "Demon"))
+        else -> DdDecks.random(pool, random)
     }
 
     fun enemyLife(kind: NodeKind): Int = when (kind) {
@@ -223,23 +222,23 @@ object RoadRules {
         else -> FIGHT_LIFE
     }
 
-    fun openCapsule(pool: List<DuelCard>, random: Random): CapsuleFind = when (random.nextInt(100)) {
+    fun openCapsule(pool: List<DCard>, random: Random): CapsuleFind = when (random.nextInt(100)) {
         in 0 until 40 -> CapsuleFind.Zeni(random.nextInt(15, 31))
-        in 40 until 65 -> CapsuleFind.Card(pool.random(random))
-        in 65 until 85 -> CapsuleFind.Heal(5)
-        else -> CapsuleFind.Trap(3)
+        in 40 until 65 -> CapsuleFind.Card(pool.filter { it.sub != SubKind.FUSION }.random(random))
+        in 65 until 85 -> CapsuleFind.Heal(1500)
+        else -> CapsuleFind.Trap(1000)
     }
 
-    /** A fighter trained at a rest stop: +1 power and +1 health, marked with a +. */
-    fun train(card: DuelCard): DuelCard = card.copy(id = card.id + "+", name = card.name.removeSuffix("+") + "+", power = card.power + 1, hp = card.hp + 1)
+    /** A monster trained at a rest stop: +300 ATK and DEF, marked with a +. */
+    fun train(card: DCard): DCard = card.copy(id = card.id.removeSuffix("+") + "+", name = card.name.removeSuffix("+") + "+", atk = card.atk + 300, def = card.def + 300)
 
     fun heal(run: RoadRun, amount: Int): RoadRun = run.copy(life = minOf(run.maxLife, run.life + amount))
 
-    fun cardPrice(card: DuelCard): Int = 15 + card.cost * 5
+    fun cardPrice(card: DCard): Int = if (card.type == CardType.MONSTER) 10 + card.level * 5 else 30
     const val HEAL_PRICE = 15
-    const val HEAL_AMOUNT = 6
+    const val HEAL_AMOUNT = 2000
     const val REMOVE_PRICE = 25
-    const val REST_HEAL = 8
+    const val REST_HEAL = 3000
 
     val RIVALS = listOf(
         Rival("Raditz", "raditz", 0),
@@ -251,8 +250,8 @@ object RoadRules {
 
     val EVENTS = listOf(
         RoadEvent("oolong", "Oolong", "oolong", "Oolong waves a capsule at you. \"Mystery capsule, twenty Zeni. Could be anything! Probably something good!\"", "Buy it (20 Zeni)", "No thanks"),
-        RoadEvent("korin", "Korin", "korin", "Korin's tower rises into the clouds. \"Climb it if you want a bean. It's a long way up.\"", "Climb (lose 4 life, gain a Senzu Bean card)", "Leave it"),
-        RoadEvent("roshi", "Master Roshi", "master_roshi_max_power", "Master Roshi looks up from his magazine. \"Training, or a nap? Both build character.\"", "Train (lose 2 life, train a random fighter)", "Nap (heal 4)"),
+        RoadEvent("korin", "Korin", "korin", "Korin's tower rises into the clouds. \"Climb it if you want a bean. It's a long way up.\"", "Climb (lose 1000 LP, gain a Senzu Bean card)", "Leave it"),
+        RoadEvent("roshi", "Master Roshi", "master_roshi_max_power", "Master Roshi looks up from his magazine. \"Training, or a nap? Both build character.\"", "Train (lose 500 LP, train a random monster)", "Nap (gain 1500 LP)"),
         RoadEvent("baba", "Fortuneteller Baba", "fortuneteller_baba", "Baba's crystal ball glows. \"For fifteen Zeni, I'll find you a shortcut through time.\"", "Pay 15 Zeni (+2 turns)", "No thanks"),
         RoadEvent("yamcha", "Yamcha", "yamcha_wolf_fang_fist", "A desert bandit blocks the road. \"Toll's ten Zeni. Or we fight for it.\"", "Fight him (win 40 Zeni)", "Pay 10 Zeni"),
         RoadEvent("bulma", "Bulma", "bulma_capsule_corp", "Bulma's car has broken down. \"Help me fix it? I'll make it worth your while.\"", "Help (lose a turn, get 30 Zeni)", "Walk on"),

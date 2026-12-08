@@ -427,10 +427,10 @@ private fun CardHub(
         }
         DbzPanel(style = PanelStyle.Selected, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                TabLabel("Dragon Road (preview)")
+                TabLabel("Dragon Duel")
                 Text(
-                    "A new card game: fighters in three lanes, ki that grows every turn, techniques, counters and transformations. " +
-                        "Take a run across the map to the boss, or play a quick practice duel.",
+                    "The classic monster, spell and trap card duel, with your DBZ heroes: 8000 LP, tributes, fusions, traps. " +
+                        "Take a run across the Dragon Road map to the boss, or play a quick practice duel.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White,
                 )

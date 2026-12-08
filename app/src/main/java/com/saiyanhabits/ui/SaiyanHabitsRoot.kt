@@ -490,7 +490,7 @@ fun SaiyanHabitsRoot() {
                     com.saiyanhabits.ui.duel.RoadScreen(onBack = { navController.popBackStack(Routes.ROAD, inclusive = true) })
                 }
                 composable(Routes.DUEL) {
-                    com.saiyanhabits.ui.duel.QuickDuelScreen(onBack = { navController.popBackStack(Routes.DUEL, inclusive = true) })
+                    com.saiyanhabits.ui.duel.DdQuickScreen(onBack = { navController.popBackStack(Routes.DUEL, inclusive = true) })
                 }
                 composable(Routes.SHOP) {
                     com.saiyanhabits.ui.shop.ShopScreen(onOpenLibrary = { navController.navigate(Routes.LIBRARY) })
