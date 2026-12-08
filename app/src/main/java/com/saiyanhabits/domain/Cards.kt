@@ -421,3 +421,48 @@ object CardCollecting {
     /** True if losing would take a card: only with stakes, and only if you'd still have enough to play. */
     fun loses(collectionSize: Int, stakes: Boolean): Boolean = stakes && collectionSize > MIN_COLLECTION
 }
+
+/**
+ * Random Battle: five of your cards drawn at random against a random
+ * opponent's five. Win and you keep all five of theirs; lose and they take
+ * all five of yours, unless you paid to protect them. Free to play, again and
+ * again, until you win once that day.
+ */
+object RandomBattleRules {
+
+    /**
+     * Five cards drawn from your collection (each copy counts once), leaving
+     * out copies still at stake. Empty if you don't have five to draw.
+     */
+    fun drawHand(owned: Map<String, Int>, atStake: Map<String, Int>, book: CardBook, random: kotlin.random.Random): List<CardDef> {
+        val copies = owned.flatMap { (id, n) ->
+            val free = (n - (atStake[id] ?: 0)).coerceAtLeast(0)
+            val card = book.card(id) ?: return@flatMap emptyList()
+            List(free) { card }
+        }
+        if (copies.size < CardCollecting.HAND_SIZE) return emptyList()
+        return copies.shuffled(random).take(CardCollecting.HAND_SIZE)
+    }
+
+    /** The opponent's five: random pack cards at the odds of a random difficulty. */
+    fun opponentHand(book: CardBook, difficulty: Difficulty, random: kotlin.random.Random): List<CardDef> {
+        val odds = CardCollecting.deckOdds(difficulty)
+        return List(CardCollecting.HAND_SIZE) {
+            var r = random.nextInt(odds.sum())
+            var rarity = CardRarity.COMMON
+            for ((i, w) in odds.withIndex()) {
+                if (r < w) {
+                    rarity = CardRarity.entries[i]
+                    break
+                }
+                r -= w
+            }
+            val pool = book.packCards.filter { it.rarity == rarity }.ifEmpty { book.packCards }
+            pool[random.nextInt(pool.size)]
+        }
+    }
+
+    /** How many of your five a loss can take without leaving you under a playable collection. */
+    fun losable(collectionSize: Int): Int =
+        (collectionSize - CardCollecting.MIN_COLLECTION).coerceIn(0, CardCollecting.HAND_SIZE)
+}

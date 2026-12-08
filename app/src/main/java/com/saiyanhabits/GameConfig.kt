@@ -335,14 +335,16 @@ object GameConfig {
 
     // ---- Zeni ----
 
-    /** Zeni for checking off a habit, per point of its difficulty (so 10 / 20 / 30). */
-    const val ZENI_PER_HABIT_DIFFICULTY = 10
+    /** Zeni for checking off a habit, whatever its difficulty; more while that habit is on a streak. */
+    const val ZENI_PER_HABIT = 25
+    const val ZENI_PER_HABIT_ON_STREAK = 50
 
     /** A habit's minimum version earns this share of the points and Zeni (it still counts for the streak). */
     const val MINIMUM_VERSION_SHARE = 0.5
 
-    /** Extra Zeni once a day when every habit that counts today is done. */
-    const val ZENI_PERFECT_DAY = 50
+    /** Extra Zeni once a day when every habit that counts today (the core ones, if set) is done; more while the overall streak is going. */
+    const val ZENI_PERFECT_DAY = 100
+    const val ZENI_PERFECT_DAY_ON_STREAK = 200
 
     /** Zeni for beating a card challenger with cards at stake: easy, medium, hard, very hard. */
     val ZENI_CARD_WIN = listOf(50, 100, 150, 250)
@@ -363,6 +365,11 @@ object GameConfig {
 
     /** Zeni for finishing a to-do. */
     const val ZENI_PER_TODO = 5
+
+    // ---- Random Battle ----
+
+    /** Zeni to protect your five cards in a Random Battle (paid per battle). */
+    const val RANDOM_BATTLE_PROTECT_ZENI = 100
 
     // ---- Card tournament ----
 
@@ -394,7 +401,7 @@ object GameConfig {
     const val SHOP_PACK_STANDARD = 500
 
     /** An Epic pack: one epic you don't own yet (or two unowned lower cards once every epic is yours). */
-    const val SHOP_PACK_EPIC = 1500
+    const val SHOP_PACK_EPIC = 1000
 
     /** A random song you don't own yet, for Vegeta's game. */
     const val SHOP_SONG = 200

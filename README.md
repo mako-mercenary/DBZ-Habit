@@ -230,6 +230,16 @@ your facing number is higher. Most cards owned when the board is full wins.
   initials.
 
 
+### Random Battle
+
+From the Card Battle hub, free to play: five of your cards, drawn at random,
+against a random opponent with five random cards (at a random difficulty).
+Win and you keep all five of theirs; lose and they take all five of yours,
+unless you paid 100 Zeni to protect them before the fight. Leaving the match
+early counts as a loss. A draw changes nothing. Play as many as you like
+until you win one; then it's done for the day. Cards still at stake from a
+challenger are never drawn, and a loss never leaves you under five cards.
+
 ### Tournament
 
 From the Card Battle hub: eight fighters (you and seven random character
@@ -391,16 +401,23 @@ The mentors' lines during their games are in the dialogue files under `game`,
 
 ## Zeni
 
-Zeni is the shop's money, kept as a ledger in the database. Checking off a
-habit pays 10 Zeni per point of difficulty (taken back if you undo it), a
-perfect day adds 50, card battle wins pay 50 / 100 / 150 / 250 by the
-challenger's difficulty (10 for a friendly rematch), and Vegeta's daily
-official run pays 40 plus an accuracy bonus, and Piccolo's morning
-meditation 15. Spare cards trade for Zeni in Card Battle's collection (tap a
-card marked x2 or more): common 40, rare 100, epic 300, legendary 1,000,
-signature 500, bond 1,500. You always keep one of each, and never go below the
-five cards a hand needs. A one-time gift of 100 Zeni arrives the first time
-the app opens with it. The amounts are in `GameConfig.kt`.
+Zeni is the shop's money, kept as a ledger in the database.
+
+- **Habits:** every check-off pays 25 Zeni, or 50 when that habit is on a
+  streak (done on its last scheduled day too). A minimum version pays half.
+  Undoing a check-off takes it back.
+- **All core habits done** (every habit that counts today, if none are
+  core): +100 Zeni, or +200 while your overall streak is going.
+- **Card battles:** challenger wins pay 50 / 100 / 150 / 250 by difficulty
+  (10 for a friendly rematch); tournaments pay as described below.
+- **Vegeta's daily run** pays 40 plus an accuracy bonus, **Piccolo's
+  meditation** 15, a **to-do** 5, a **finished book** 50.
+- **Trade-ins:** spare cards trade for Zeni in Card Battle's collection (tap a
+  card marked x2 or more): common 40, rare 100, epic 300, legendary 1,000,
+  signature 500, bond 1,500. You always keep one of each, and never go below
+  the five cards a hand needs.
+
+The amounts are in `GameConfig.kt`.
 
 ## Kids & projects with Bulma
 
@@ -483,7 +500,7 @@ The Shop tab (the bottom bar slides sideways for it) spends Zeni. Bulma runs
 the counter; her lines are in `app/src/main/assets/dialogue/shop.json`.
 
 - **Card packs:** a Standard pack (5 cards at the daily pack's odds) and an
-  Epic pack (5 cards including an epic you don't own yet; once you own every
+  Epic pack, 1,000 Zeni (5 cards including an epic you don't own yet; once you own every
   epic, two lower cards you don't own instead).
 - **Songs:** bought blind: a random song you don't own yet, for Vegeta's
   game. Three songs are free from the start (`"free": true` in

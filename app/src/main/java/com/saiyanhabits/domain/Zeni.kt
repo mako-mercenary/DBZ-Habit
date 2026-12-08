@@ -5,8 +5,11 @@ import com.saiyanhabits.GameConfig
 /** How much Zeni each thing pays. No app state, so it can be tested. */
 object ZeniRules {
 
-    /** A habit checked off: 10 Zeni per point of difficulty. */
-    fun habit(difficulty: Int): Int = GameConfig.ZENI_PER_HABIT_DIFFICULTY * difficulty.coerceAtLeast(1)
+    /** A habit checked off: 25 Zeni, or 50 while that habit is on a streak (done on its last scheduled day too). */
+    fun habit(onStreak: Boolean): Int = if (onStreak) GameConfig.ZENI_PER_HABIT_ON_STREAK else GameConfig.ZENI_PER_HABIT
+
+    /** Every habit that counts today done: 100 Zeni, or 200 while the overall streak is going (yesterday counted too). */
+    fun perfectDay(onStreak: Boolean): Int = if (onStreak) GameConfig.ZENI_PERFECT_DAY_ON_STREAK else GameConfig.ZENI_PERFECT_DAY
 
     /** A card battle won: by the challenger's difficulty, or a little for a friendly rematch. */
     fun cardWin(difficulty: Difficulty, friendly: Boolean): Int =

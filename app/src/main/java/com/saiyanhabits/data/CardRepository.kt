@@ -32,6 +32,12 @@ data class ChallengerToday(
 )
 
 /** A match ready to play: the challenger's deck (to pick from if you win) and the five they'll play. */
+/** A Random Battle: the opponent, your five drawn cards and their five. */
+data class RandomBattle(val setup: CardMatchSetup, val mine: List<CardDef>)
+
+/** How a Random Battle ended for your cards. */
+data class RandomOutcome(val won: List<CardDef>, val lost: List<CardDef>, val protected: Boolean)
+
 data class CardMatchSetup(val challenger: Challenger, val deck: List<CardDef>, val hand: List<CardDef>, val stakes: Boolean)
 
 /** A habit you could redo to keep a card. */
@@ -130,6 +136,67 @@ class CardRepository(
             total += tradeIn(card, n)
         }
         return total
+    }
+
+    /** True once you've won a Random Battle today (it can be replayed until then). */
+    suspend fun randomWonToday(): Boolean =
+        dao.matchesOn(today().toEpochDay()).any { it.challengerId.startsWith(RANDOM) && it.result == WIN }
+
+    /** Draws a Random Battle: five of your cards, a random opponent and five random cards for them. Null without five to draw. */
+    suspend fun drawRandomBattle(): RandomBattle? {
+        val book = book()
+        val atStake = dao.openPending().groupingBy { it.cardId }.eachCount()
+        val mine = com.saiyanhabits.domain.RandomBattleRules.drawHand(ownedNow(), atStake, book, random)
+        if (mine.isEmpty()) return null
+        val who = book.cards.filter { it.source != com.saiyanhabits.domain.CardSource.BOND }.random(random)
+        val difficulty = com.saiyanhabits.domain.Difficulty.entries.random(random)
+        val theirs = com.saiyanhabits.domain.RandomBattleRules.opponentHand(book, difficulty, random)
+        val challenger = Challenger(
+            id = RANDOM + who.id,
+            name = who.name,
+            difficulty = difficulty,
+            signature = who.id,
+            mentor = null,
+            intro = listOf("Five random cards each. Winner takes all. Ready?"),
+            win = listOf("All five of mine... take them. You earned it."),
+            lose = listOf("Winner takes all. Those five are mine now."),
+        )
+        return RandomBattle(CardMatchSetup(challenger, theirs, theirs, stakes = true), mine)
+    }
+
+    /** Pays to protect your five from a loss. False if you can't afford it. */
+    suspend fun protectRandomBattle(): Boolean = db.withTransaction {
+        val price = com.saiyanhabits.GameConfig.RANDOM_BATTLE_PROTECT_ZENI
+        if (db.zeniDao().balance() < price) return@withTransaction false
+        db.zeniDao().insert(ZeniEntryEntity(0, today().toEpochDay(), -price, "RANDOM_PROTECT", "", nowMillis()))
+        true
+    }
+
+    /** Settles a Random Battle: a win keeps their five, a loss gives up yours unless protected, a draw changes nothing. */
+    suspend fun settleRandomBattle(battle: RandomBattle, result: String, protected: Boolean): RandomOutcome = db.withTransaction {
+        val day = today().toEpochDay()
+        val id = battle.setup.challenger.id
+        when (result) {
+            WIN -> {
+                battle.setup.hand.forEach { add(it.id) }
+                dao.insertMatch(CardMatchEntity(0, day, id, WIN, true, battle.setup.hand.joinToString(",") { it.id }, null, nowMillis()))
+                RandomOutcome(battle.setup.hand, emptyList(), protected)
+            }
+            LOSE -> {
+                val taken = if (protected) {
+                    emptyList()
+                } else {
+                    battle.mine.take(com.saiyanhabits.domain.RandomBattleRules.losable(collectionSize()))
+                }
+                taken.forEach { remove(it.id) }
+                dao.insertMatch(CardMatchEntity(0, day, id, LOSE, !protected, null, taken.joinToString(",") { it.id }.ifEmpty { null }, nowMillis()))
+                RandomOutcome(emptyList(), taken, protected)
+            }
+            else -> {
+                dao.insertMatch(CardMatchEntity(0, day, id, DRAW, false, null, null, nowMillis()))
+                RandomOutcome(emptyList(), emptyList(), protected)
+            }
+        }
     }
 
     /** Card id to how many you own, read now. */
@@ -306,9 +373,10 @@ class CardRepository(
         return LossOutcome.Taken(card)
     }
 
-    private companion object {
+    companion object {
         const val TRADE_IN = "TRADE_IN"
         const val STARTER = "starter"
+        const val RANDOM = "random:"
         const val WIN = "WIN"
         const val LOSE = "LOSE"
         const val DRAW = "DRAW"

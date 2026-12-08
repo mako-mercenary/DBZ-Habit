@@ -122,6 +122,9 @@ private sealed interface CardScreen {
     data class PickHand(val challenger: Challenger, val tournamentId: Long? = null) : CardScreen
     data class Playing(val setup: CardMatchSetup, val hand: List<CardDef>, val tournamentId: Long? = null) : CardScreen
     data object Tournament : CardScreen
+    data class RandomIntro(val battle: com.saiyanhabits.data.RandomBattle) : CardScreen
+    data class RandomPlaying(val battle: com.saiyanhabits.data.RandomBattle, val protected: Boolean) : CardScreen
+    data class RandomDone(val battle: com.saiyanhabits.data.RandomBattle, val outcome: com.saiyanhabits.data.RandomOutcome) : CardScreen
     data class TournamentWon(val challenger: Challenger, val reward: com.saiyanhabits.domain.RoundReward) : CardScreen
     data class TournamentLost(val challenger: Challenger) : CardScreen
     data class Won(val setup: CardMatchSetup) : CardScreen
@@ -158,6 +161,16 @@ fun CardBattleScreen(onBack: () -> Unit) {
             onChallenge = { screen = CardScreen.PickHand(it) },
             onCollection = { screen = CardScreen.Collection },
             onTournament = { screen = CardScreen.Tournament },
+            onRandom = {
+                scope.launch {
+                    val battle = repo.drawRandomBattle()
+                    if (battle != null) {
+                        screen = CardScreen.RandomIntro(battle)
+                    } else {
+                        android.widget.Toast.makeText(context, "You need at least five cards free to play.", android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }
+            },
             onOpenPack = {
                 scope.launch {
                     repo.openPack()?.let { newCards = "Today's pack" to it }
@@ -229,6 +242,47 @@ fun CardBattleScreen(onBack: () -> Unit) {
                 screen = CardScreen.Hub
             }
         })
+        is CardScreen.RandomIntro -> RandomBattleIntro(
+            battle = s.battle,
+            onFight = { protect ->
+                scope.launch {
+                    val paid = protect && repo.protectRandomBattle()
+                    if (protect && !paid) {
+                        android.widget.Toast.makeText(context, "Not enough Zeni to protect them.", android.widget.Toast.LENGTH_SHORT).show()
+                    } else {
+                        screen = CardScreen.RandomPlaying(s.battle, paid)
+                    }
+                }
+            },
+            onBack = { screen = CardScreen.Hub },
+        )
+        is CardScreen.RandomPlaying -> MatchScreen(
+            setup = s.battle.setup,
+            playerHand = s.battle.mine,
+            quitWarning = if (s.protected) "Leaving counts as a loss. Your cards are protected, so you keep them." else "Leaving counts as a loss: they take all five of your cards.",
+            onQuit = {
+                scope.launch {
+                    val outcome = repo.settleRandomBattle(s.battle, "LOSE", s.protected)
+                    refresh++
+                    screen = CardScreen.RandomDone(s.battle, outcome)
+                }
+            },
+            onEnd = { state ->
+                val mine = state.score(Side.PLAYER)
+                val theirs = state.score(Side.OPPONENT)
+                val result = when {
+                    mine > theirs -> "WIN"
+                    mine < theirs -> "LOSE"
+                    else -> "DRAW"
+                }
+                scope.launch {
+                    val outcome = repo.settleRandomBattle(s.battle, result, s.protected)
+                    refresh++
+                    screen = CardScreen.RandomDone(s.battle, outcome)
+                }
+            },
+        )
+        is CardScreen.RandomDone -> RandomBattleResult(s.battle, s.outcome, collection, onDone = { screen = CardScreen.Hub })
         CardScreen.Tournament -> TournamentScreen(
             book = b,
             onFight = { challenger, id -> screen = CardScreen.PickHand(challenger, id) },
@@ -276,6 +330,7 @@ private fun CardHub(
     onOpenPack: () -> Unit,
     onBack: () -> Unit,
     onTournament: () -> Unit = {},
+    onRandom: () -> Unit = {},
 ) {
     val app = LocalContext.current.applicationContext as SaiyanApp
     val repo = app.cardRepository
@@ -366,6 +421,7 @@ private fun CardHub(
                 }
             }
         }
+        RandomBattlePanel(refresh = refresh, enabled = collectionSize >= CardCollecting.HAND_SIZE, onDraw = onRandom)
         TournamentHubPanel(enabled = collectionSize >= CardCollecting.HAND_SIZE, onOpen = onTournament)
         DbzSecondaryButton(onClick = onCollection, modifier = Modifier.fillMaxWidth()) { Text("Your collection ($collectionSize cards)") }
         Spacer(Modifier.height(8.dp))
@@ -538,7 +594,14 @@ private fun CollectionScreen(book: com.saiyanhabits.domain.CardBook, collection:
 
 /** The match: the board picture with the cards on it, the challenger on the left, your hand below. */
 @Composable
-private fun MatchScreen(setup: CardMatchSetup, playerHand: List<CardDef>, onQuit: () -> Unit, onEnd: (MatchState) -> Unit) {
+private fun MatchScreen(
+    setup: CardMatchSetup,
+    playerHand: List<CardDef>,
+    onQuit: () -> Unit,
+    onEnd: (MatchState) -> Unit,
+    /** What leaving early means, for the confirm dialog. */
+    quitWarning: String = "Nothing is won or lost if you leave now.",
+) {
     val app = LocalContext.current.applicationContext as SaiyanApp
     val sounds = LocalSoundPlayer.current
     val random = remember { Random(System.nanoTime()) }
@@ -626,7 +689,7 @@ private fun MatchScreen(setup: CardMatchSetup, playerHand: List<CardDef>, onQuit
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmQuit = false },
             title = { Text("Leave the match?") },
-            text = { Text("Nothing is won or lost if you leave now.") },
+            text = { Text(quitWarning) },
             confirmButton = { TextButton(onClick = onQuit) { Text("Leave") } },
             dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text("Keep playing") } },
         )

@@ -82,6 +82,16 @@ interface CompletionDao {
     )
     fun observeHabitStreaks(): Flow<List<HabitStreak>>
 
+    /** A habit's streak going into [epochDay]: its check-offs before that day since it was last missed. */
+    @Query(
+        """
+        SELECT COUNT(*) FROM completions c
+        WHERE c.habitId = :habitId AND c.epochDay < :epochDay AND c.epochDay > COALESCE(
+            (SELECT MAX(m.epochDay) FROM habit_misses m WHERE m.habitId = :habitId), -1)
+        """,
+    )
+    suspend fun streakBefore(habitId: Long, epochDay: Long): Int
+
     /** Returns the new row id, or -1 if that habit was already checked off that day. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(completion: CompletionEntity): Long

@@ -88,10 +88,12 @@ class ShopTest {
 class ZeniRulesTest {
 
     @Test
-    fun habitsPayTenPerDifficulty() {
-        assertEquals(10, ZeniRules.habit(1))
-        assertEquals(20, ZeniRules.habit(2))
-        assertEquals(30, ZeniRules.habit(3))
+    fun habitsPay25And50OnAStreak() {
+        assertEquals(25, ZeniRules.habit(onStreak = false))
+        assertEquals(50, ZeniRules.habit(onStreak = true))
+        assertEquals(100, ZeniRules.perfectDay(onStreak = false))
+        assertEquals(200, ZeniRules.perfectDay(onStreak = true))
+        assertEquals(12, MinimumVersion.zeni(25))
     }
 
     @Test

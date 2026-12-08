@@ -393,7 +393,7 @@ class HabitRepository(
             ZeniEntryEntity(
                 0,
                 epochDay,
-                ZeniRules.habit(habit.difficulty).let { if (minimum) MinimumVersion.zeni(it) else it },
+                ZeniRules.habit(onStreak = completionDao.streakBefore(habit.id, epochDay) > 0).let { if (minimum) MinimumVersion.zeni(it) else it },
                 ZeniRules.HABIT,
                 ZeniRules.habitNote(habit.id),
                 nowMillis(),
@@ -483,7 +483,9 @@ class HabitRepository(
     private suspend fun checkMilestones(todayDay: Long): List<GameEvent> {
         if (!isPerfect(todayDay)) return emptyList()
         if (db.zeniDao().countOn(ZeniRules.PERFECT_DAY, todayDay) == 0) {
-            db.zeniDao().insert(ZeniEntryEntity(0, todayDay, GameConfig.ZENI_PERFECT_DAY, ZeniRules.PERFECT_DAY, "", nowMillis()))
+            // On a streak when the days before today already count towards it.
+            val streakGoing = StreakRules.streak(streakDao.getOpenRecords().map { it.outcome }, todayPerfect = false) > 0
+            db.zeniDao().insert(ZeniEntryEntity(0, todayDay, ZeniRules.perfectDay(streakGoing), ZeniRules.PERFECT_DAY, "", nowMillis()))
         }
 
         val streak = StreakRules.streak(streakDao.getOpenRecords().map { it.outcome }, todayPerfect = true)
