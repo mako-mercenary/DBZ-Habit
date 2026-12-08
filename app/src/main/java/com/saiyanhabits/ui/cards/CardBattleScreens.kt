@@ -444,9 +444,40 @@ private fun PickHand(
     BackHandler(onBack = onBack)
     // One entry per copy owned, strongest first.
     val copies = collection.flatMap { (id, n) -> List(n) { book.card(id) } }.filterNotNull().sortedByDescending { it.strength }
-    val chosen = remember { mutableStateListOf<Int>() }
+    val prefs = (LocalContext.current.applicationContext as SaiyanApp).prefs
+    val favourite by prefs.favouriteHand.collectAsStateWithLifecycle()
+    val favouriteHere = remember(copies, favourite) { CardCollecting.favouriteIndices(copies, favourite) }
+    // Your favourite five start selected, so you can go straight to Fight!
+    val chosen = remember { mutableStateListOf<Int>().also { it.addAll(CardCollecting.favouriteIndices(copies, prefs.favouriteHand.value)) } }
     SubScreen(title = "Pick 5 cards", onBack = onBack) {
         Text("Against ${challenger.name}. Tap five cards to take into the match.", style = MaterialTheme.typography.bodyMedium, color = SaiyanColors.TextDim)
+        if (favourite.isNotEmpty() && favouriteHere.size < favourite.size) {
+            Text(
+                "${favourite.size - favouriteHere.size} of your favourite five ${if (favourite.size - favouriteHere.size == 1) "isn't" else "aren't"} in your collection any more.",
+                style = MaterialTheme.typography.bodySmall,
+                color = SaiyanColors.Gold,
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            DbzSecondaryButton(
+                onClick = {
+                    prefs.setFavouriteHand(chosen.map { copies[it].id })
+                },
+                enabled = chosen.size == CardCollecting.HAND_SIZE,
+                modifier = Modifier.weight(1f),
+            ) {
+                val saved = chosen.size == CardCollecting.HAND_SIZE && chosen.map { copies[it].id }.sorted() == favourite.sorted()
+                Text(if (saved) "\u2605 Favourite" else "Save as favourite")
+            }
+            DbzSecondaryButton(
+                onClick = {
+                    chosen.clear()
+                    chosen.addAll(favouriteHere)
+                },
+                enabled = favouriteHere.isNotEmpty(),
+                modifier = Modifier.weight(1f),
+            ) { Text("Use favourite") }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DbzSecondaryButton(onClick = {
                 chosen.clear()

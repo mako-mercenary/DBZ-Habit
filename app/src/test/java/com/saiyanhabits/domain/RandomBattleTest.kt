@@ -56,3 +56,20 @@ class RandomBattleTest {
         assertTrue(Difficulty.entries.none { CardRules.forDifficulty(it).plus })
     }
 }
+
+class FavouriteHandTest {
+
+    private val book = CardParser.parse(File("src/main/assets/cards/cards.json").readText())
+
+    @Test
+    fun picksYourFavouritesFromWhatYouOwn() {
+        val a = book.packCards[0]
+        val b = book.packCards[1]
+        val c = book.packCards[2]
+        val copies = listOf(c, a, b, a, c)
+        assertEquals(listOf(1, 3, 2), CardCollecting.favouriteIndices(copies, listOf(a.id, a.id, b.id)))
+        // A favourite you no longer own is skipped; a third copy you don't have isn't invented.
+        assertEquals(listOf(1, 3), CardCollecting.favouriteIndices(copies, listOf(a.id, a.id, a.id, "gone")))
+        assertEquals(emptyList<Int>(), CardCollecting.favouriteIndices(copies, emptyList()))
+    }
+}

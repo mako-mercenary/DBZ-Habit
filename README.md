@@ -230,6 +230,14 @@ your facing number is higher. Most cards owned when the board is full wins.
   initials.
 
 
+### Favourite hand
+
+When picking five cards, choose them and tap "Save as favourite". From then
+on your favourite five are already selected each time you pick a hand, so you
+can go straight to Fight!; "Use favourite" brings them back after changing
+the selection. If you've traded or lost one of them, the rest are still
+picked and the hand picker says how many are missing.
+
 ### Random Battle
 
 From the Card Battle hub, free to play: five of your cards, drawn at random,

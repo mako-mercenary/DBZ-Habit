@@ -49,6 +49,16 @@ class AppPrefs(context: Context) {
         return text
     }
 
+    private val _favouriteHand = MutableStateFlow(prefs.getString(KEY_FAVOURITE_HAND, "").orEmpty().split(",").filter { it.isNotBlank() })
+
+    /** Your favourite five cards (ids, a repeat for each copy), picked for you when choosing a hand. */
+    val favouriteHand: StateFlow<List<String>> = _favouriteHand
+
+    fun setFavouriteHand(ids: List<String>) {
+        prefs.edit { putString(KEY_FAVOURITE_HAND, ids.joinToString(",")) }
+        _favouriteHand.value = ids
+    }
+
     private val _rhythmOffset = MutableStateFlow(prefs.getInt(KEY_RHYTHM_OFFSET, 0))
 
     /** The rhythm game's audio delay from calibration, in ms: how late the phone's sound reaches you. */
@@ -110,6 +120,7 @@ class AppPrefs(context: Context) {
         const val KEY_SOUND_ON = "sound"
         const val KEY_CALLS_RING = "calls_ring"
         const val KEY_KIDS = "kids"
+        const val KEY_FAVOURITE_HAND = "favourite_hand"
         const val KEY_RHYTHM_OFFSET = "rhythm_offset_ms"
         const val KEY_MUSIC_ON = "music_on"
         const val KEY_MUSIC_VOLUME = "music_volume"

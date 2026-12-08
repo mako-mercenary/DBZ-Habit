@@ -362,6 +362,17 @@ object CardCollecting {
     /** A daily pack: five random pack cards, rarer ones less likely. */
     fun openPack(book: CardBook, random: Random): List<CardDef> = List(PACK_SIZE) { pick(book, rollRarity(PACK_ODDS, random), random) }
 
+    /**
+     * Your saved favourite hand among [copies] (one entry per copy owned): the
+     * index of a copy for each favourite card you still own, each copy used once.
+     */
+    fun favouriteIndices(copies: List<CardDef>, favourite: List<String>): List<Int> {
+        val used = HashSet<Int>()
+        return favourite.mapNotNull { id ->
+            copies.indices.firstOrNull { it !in used && copies[it].id == id }?.also { used += it }
+        }.take(HAND_SIZE)
+    }
+
     /** The first cards you get: seven commons and three rares. */
     fun starterDeck(book: CardBook, random: Random): List<CardDef> =
         List(7) { pick(book, CardRarity.COMMON, random) } + List(3) { pick(book, CardRarity.RARE, random) }
