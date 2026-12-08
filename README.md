@@ -233,9 +233,12 @@ your facing number is higher. Most cards owned when the board is full wins.
 ### Dragon Road (preview)
 
 A separate card game, in progress: fighters in three lanes, ki that grows
-every turn, techniques, face-down counters and transformations. For now it's
-a "Quick duel" from the Card Battle hub against the computer, with two random
-20-card decks from 40 starter cards. Practice only: nothing is won or lost.
+every turn, techniques, face-down counters and transformations. From the Card
+Battle hub: "Start a run" crosses a board-game map of one region to its boss
+(movement cards, fights, capsules, shop, rest, events, Dragon Balls, rivals),
+with your duel life and deck carried from fight to fight; "Quick duel" is a
+single practice duel with random decks. Nothing outside the run is won or
+lost yet.
 The plan and rules are in `docs/DRAGON_ROAD.md`.
 
 ### Favourite hand

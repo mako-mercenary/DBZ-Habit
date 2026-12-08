@@ -114,6 +114,7 @@ private object Routes {
     const val KIDS = "kids"
     const val LIBRARY = "library"
     const val DUEL = "duel"
+    const val ROAD = "road"
     const val BOOK_ARG = "bookId"
     const val BOOK = "book/{$BOOK_ARG}"
     fun book(id: String) = "book/$id"
@@ -482,7 +483,11 @@ fun SaiyanHabitsRoot() {
                     com.saiyanhabits.ui.cards.CardBattleScreen(
                         onBack = { navController.navigate(Routes.HOME) { popUpTo(Routes.HOME) { inclusive = true } } },
                         onOpenDuel = { navController.navigate(Routes.DUEL) },
+                        onOpenRoad = { navController.navigate(Routes.ROAD) },
                     )
+                }
+                composable(Routes.ROAD) {
+                    com.saiyanhabits.ui.duel.RoadScreen(onBack = { navController.popBackStack(Routes.ROAD, inclusive = true) })
                 }
                 composable(Routes.DUEL) {
                     com.saiyanhabits.ui.duel.QuickDuelScreen(onBack = { navController.popBackStack(Routes.DUEL, inclusive = true) })

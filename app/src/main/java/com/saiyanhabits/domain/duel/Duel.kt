@@ -101,14 +101,21 @@ object DuelRules {
     const val MAX_BANKED = 4
     const val ROUND_LIMIT = 40
 
-    fun start(deckA: List<DuelCard>, deckB: List<DuelCard>, first: Int, random: Random): DuelState {
-        fun side(deck: List<DuelCard>, extra: Int): Side {
+    fun start(
+        deckA: List<DuelCard>,
+        deckB: List<DuelCard>,
+        first: Int,
+        random: Random,
+        lifeA: Int = LIFE,
+        lifeB: Int = LIFE,
+    ): DuelState {
+        fun side(deck: List<DuelCard>, extra: Int, life: Int): Side {
             val shuffled = deck.shuffled(random)
             val n = START_HAND + extra
-            return Side(LIFE, 0, 0, 0, shuffled.drop(n), shuffled.take(n), List(LANES) { null }, List(COUNTER_SLOTS) { null })
+            return Side(life, 0, 0, 0, shuffled.drop(n), shuffled.take(n), List(LANES) { null }, List(COUNTER_SLOTS) { null })
         }
         // Whoever goes second starts with one card more.
-        val sides = listOf(side(deckA, if (first == 0) 0 else 1), side(deckB, if (first == 1) 0 else 1))
+        val sides = listOf(side(deckA, if (first == 0) 0 else 1, lifeA), side(deckB, if (first == 1) 0 else 1, lifeB))
         return beginTurn(DuelState(sides, first, 1), draw = false)
     }
 

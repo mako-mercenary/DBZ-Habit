@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -62,6 +63,7 @@ import com.saiyanhabits.domain.duel.DuelCard
 import com.saiyanhabits.domain.duel.DuelDecks
 import com.saiyanhabits.domain.duel.DuelKind
 import com.saiyanhabits.domain.duel.DuelRules
+import com.saiyanhabits.domain.duel.DuelState
 import com.saiyanhabits.domain.duel.Keyword
 import com.saiyanhabits.domain.duel.Unit as Fighter
 import com.saiyanhabits.ui.components.DbzPrimaryButton
@@ -228,16 +230,51 @@ fun QuickDuelScreen(onBack: () -> Unit) {
     }
     val p = pool ?: return
     var game by remember { mutableIntStateOf(0) }
+    var ended by remember { mutableStateOf<Boolean?>(null) }
     androidx.compose.runtime.key(game) {
-        DuelBoard(p, onAgain = { game++ }, onBack = onBack)
+        val random = remember { Random(System.nanoTime()) }
+        val start = remember {
+            DuelRules.start(DuelDecks.random(p, random), DuelDecks.random(p, random), if (random.nextBoolean()) 0 else 1, random)
+        }
+        DuelBoard(
+            initial = start,
+            title = "QUICK DUEL",
+            quitText = "Quick duels are practice: nothing is won or lost.",
+            onQuit = onBack,
+            onEnd = { ended = it.winner == 0 },
+        )
+    }
+    ended?.let { won ->
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(if (won) "You win!" else "Defeated") },
+            text = { Text(if (won) "The opponent is down. Well fought." else "Your life hit zero. Shuffle up and go again.") },
+            confirmButton = { TextButton(onClick = { ended = null; game++ }) { Text("New duel") } },
+            dismissButton = { TextButton(onClick = onBack) { Text("Back") } },
+        )
     }
 }
 
+/**
+ * A duel on screen, from [initial] to the end. You are side 0. [onEnd] gets
+ * the finished duel; [onQuit] runs if you leave (after [quitText] warns what that means).
+ */
 @Composable
-private fun DuelBoard(pool: List<DuelCard>, onAgain: () -> Unit, onBack: () -> Unit) {
+fun DuelBoard(
+    initial: DuelState,
+    title: String,
+    quitText: String,
+    onQuit: () -> Unit,
+    onEnd: (DuelState) -> Unit,
+    opponentName: String = "Opponent",
+) {
     val random = remember { Random(System.nanoTime()) }
-    var state by remember {
-        mutableStateOf(DuelRules.start(DuelDecks.random(pool, random), DuelDecks.random(pool, random), if (random.nextBoolean()) 0 else 1, random))
+    var state by remember { mutableStateOf(initial) }
+    LaunchedEffect(state.over) {
+        if (state.over) {
+            delay(900)
+            onEnd(state)
+        }
     }
     var selected by remember { mutableStateOf<Int?>(null) }
     var detail by remember { mutableStateOf<DuelCard?>(null) }
@@ -273,16 +310,17 @@ private fun DuelBoard(pool: List<DuelCard>, onAgain: () -> Unit, onBack: () -> U
             .fillMaxSize()
             .background(Brush.verticalGradient(listOf(Color(0xFF3A0D0D), Color(0xFF1B1030), Color(0xFF0D1B3A))))
             .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(horizontal = 8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             IconButton(onClick = { quitting = true }) { Icon(painterResource(R.drawable.ic_back), contentDescription = "Back", tint = Color.White) }
-            OutlinedText("DRAGON ROAD", TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Black), fill = GoldLettering, outlineWidth = 3.dp, modifier = Modifier.weight(1f))
+            OutlinedText(title, TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Black), fill = GoldLettering, outlineWidth = 3.dp, modifier = Modifier.weight(1f))
             TextButton(onClick = { help = true }) { Text("Rules", color = Color.White) }
         }
         // Opponent.
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text("Opponent  ♥${foe.life}", style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color(0xFFFF8A80)))
+            Text("$opponentName  ♥${foe.life}", style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color(0xFFFF8A80)))
             Spacer(Modifier.width(10.dp))
             Text("Hand ${foe.hand.size} · Deck ${foe.deck.size} · Ki ${foe.maxKi}", style = TextStyle(fontSize = 11.sp, color = Color.White.copy(alpha = 0.8f)))
             Spacer(Modifier.weight(1f))
@@ -400,18 +438,9 @@ private fun DuelBoard(pool: List<DuelCard>, onAgain: () -> Unit, onBack: () -> U
         AlertDialog(
             onDismissRequest = { quitting = false },
             title = { Text("Leave the duel?") },
-            text = { Text("Quick duels are practice: nothing is won or lost.") },
-            confirmButton = { TextButton(onClick = onBack) { Text("Leave") } },
+            text = { Text(quitText) },
+            confirmButton = { TextButton(onClick = onQuit) { Text("Leave") } },
             dismissButton = { TextButton(onClick = { quitting = false }) { Text("Keep playing") } },
-        )
-    }
-    if (state.over) {
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text(if (state.winner == 0) "You win!" else "Defeated") },
-            text = { Text(if (state.winner == 0) "The opponent is down. Well fought." else "Your life hit zero. Shuffle up and go again.") },
-            confirmButton = { TextButton(onClick = onAgain) { Text("New duel") } },
-            dismissButton = { TextButton(onClick = onBack) { Text("Back") } },
         )
     }
 }

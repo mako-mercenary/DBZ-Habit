@@ -133,7 +133,7 @@ private sealed interface CardScreen {
 
 /** The card battle section: today's challenger, the daily pack, your collection, and matches. */
 @Composable
-fun CardBattleScreen(onBack: () -> Unit, onOpenDuel: () -> Unit = {}) {
+fun CardBattleScreen(onBack: () -> Unit, onOpenDuel: () -> Unit = {}, onOpenRoad: () -> Unit = {}) {
     val context = LocalContext.current
     val app = context.applicationContext as SaiyanApp
     val repo = app.cardRepository
@@ -162,6 +162,7 @@ fun CardBattleScreen(onBack: () -> Unit, onOpenDuel: () -> Unit = {}) {
             onCollection = { screen = CardScreen.Collection },
             onTournament = { screen = CardScreen.Tournament },
             onDuel = onOpenDuel,
+            onRoad = onOpenRoad,
             onRandom = {
                 scope.launch {
                     val battle = repo.drawRandomBattle()
@@ -333,6 +334,7 @@ private fun CardHub(
     onTournament: () -> Unit = {},
     onRandom: () -> Unit = {},
     onDuel: () -> Unit = {},
+    onRoad: () -> Unit = {},
 ) {
     val app = LocalContext.current.applicationContext as SaiyanApp
     val repo = app.cardRepository
@@ -428,11 +430,11 @@ private fun CardHub(
                 TabLabel("Dragon Road (preview)")
                 Text(
                     "A new card game: fighters in three lanes, ki that grows every turn, techniques, counters and transformations. " +
-                        "Quick duels against the computer with random decks, for practice.",
+                        "Take a run across the map to the boss, or play a quick practice duel.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White,
                 )
-                DbzPrimaryButton(onClick = onDuel, modifier = Modifier.fillMaxWidth()) { Text("Quick duel") }
+                com.saiyanhabits.ui.duel.RoadEntryButtons(onRun = onRoad, onQuick = onDuel)
             }
         }
         RandomBattlePanel(refresh = refresh, enabled = collectionSize >= CardCollecting.HAND_SIZE, onDraw = onRandom)

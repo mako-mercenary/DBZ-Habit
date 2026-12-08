@@ -8,9 +8,14 @@ card duel, later played across a roguelike board-game map.
 1. **Duel engine and Quick Duel (built, 2.3.0).** Rules, the computer
    opponent, 40 starter cards, quick duels with random decks from the Card
    Battle hub.
-2. **The board map.** A random web of nodes for each region; movement cards
-   (1 to 6 spaces); fight, elite, capsule, shop, rest, event, Dragon Ball and
-   boss nodes; rivals and bosses roaming the map.
+2. **The board map (built, 2.4.0).** One region per run for now: a random
+   map of 23 spots from the start (bottom) to the boss (top); three movement
+   cards (1 to 6) in hand, moving exactly that many steps; 15 turns before the
+   boss comes for you; fights, elites, capsules, Bulma's shop, rest stops, six
+   events, two Dragon Balls and the boss (Vegeta); two rivals (Raditz, Nappa)
+   who close in on you. Your duel life carries over between fights (25 to
+   start, 30 at most); wins pay run Zeni and a card for your deck. The run is
+   kept while the app is open.
 3. **The run.** Three regions with bosses, a deck that grows during the run,
    run rewards (Zeni, sometimes a Triple Triad pack), unlocks that carry over,
    and the link to habits (energy or bonuses: to decide).
