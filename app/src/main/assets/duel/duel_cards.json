@@ -1,0 +1,552 @@
+[
+ {
+  "id": "saibaman",
+  "name": "Saibaman",
+  "kind": "fighter",
+  "cost": 1,
+  "power": 2,
+  "hp": 1,
+  "tags": [],
+  "keywords": [
+   "RUSH"
+  ],
+  "art": "saibaman",
+  "flavour": "Grown from a seed. Explodes on contact."
+ },
+ {
+  "id": "krillin",
+  "name": "Krillin",
+  "kind": "fighter",
+  "cost": 1,
+  "power": 1,
+  "hp": 3,
+  "tags": [
+   "human"
+  ],
+  "keywords": [],
+  "art": "krillin_destructo_disc",
+  "flavour": "Always first in, never quits."
+ },
+ {
+  "id": "yamcha",
+  "name": "Yamcha",
+  "kind": "fighter",
+  "cost": 1,
+  "power": 2,
+  "hp": 2,
+  "tags": [
+   "human"
+  ],
+  "keywords": [],
+  "art": "yamcha_wolf_fang_fist",
+  "flavour": "Wolf Fang Fist!"
+ },
+ {
+  "id": "frieza_soldier",
+  "name": "Frieza Soldier",
+  "kind": "fighter",
+  "cost": 1,
+  "power": 2,
+  "hp": 2,
+  "tags": [
+   "villain"
+  ],
+  "keywords": [],
+  "art": "frieza_soldier",
+  "flavour": "Replaceable. Knows it."
+ },
+ {
+  "id": "tien",
+  "name": "Tien",
+  "kind": "fighter",
+  "cost": 2,
+  "power": 3,
+  "hp": 2,
+  "tags": [
+   "human"
+  ],
+  "keywords": [],
+  "art": "tien_tri_beam",
+  "flavour": "Three eyes, no blind spots."
+ },
+ {
+  "id": "raditz",
+  "name": "Raditz",
+  "kind": "fighter",
+  "cost": 2,
+  "power": 3,
+  "hp": 3,
+  "tags": [
+   "saiyan",
+   "villain"
+  ],
+  "keywords": [],
+  "art": "raditz",
+  "flavour": "The disappointing brother."
+ },
+ {
+  "id": "kid_gohan",
+  "name": "Kid Gohan",
+  "kind": "fighter",
+  "cost": 2,
+  "power": 2,
+  "hp": 3,
+  "tags": [
+   "saiyan"
+  ],
+  "keywords": [
+   "RAGE"
+  ],
+  "art": "kid_gohan_namek",
+  "flavour": "Hidden power, released by anger."
+ },
+ {
+  "id": "mercenary_tao",
+  "name": "Mercenary Tao",
+  "kind": "fighter",
+  "cost": 2,
+  "power": 4,
+  "hp": 1,
+  "tags": [
+   "human",
+   "villain"
+  ],
+  "keywords": [
+   "RUSH"
+  ],
+  "art": "mercenary_tao",
+  "flavour": "The world's greatest assassin. Allegedly."
+ },
+ {
+  "id": "goku",
+  "name": "Goku",
+  "kind": "fighter",
+  "cost": 3,
+  "power": 3,
+  "hp": 4,
+  "tags": [
+   "saiyan"
+  ],
+  "keywords": [],
+  "art": "goku_saiyan_saga",
+  "flavour": "Raised on Earth. Fights for fun."
+ },
+ {
+  "id": "vegeta",
+  "name": "Vegeta",
+  "kind": "fighter",
+  "cost": 3,
+  "power": 4,
+  "hp": 3,
+  "tags": [
+   "saiyan",
+   "villain"
+  ],
+  "keywords": [
+   "RAGE"
+  ],
+  "art": "vegeta_saiyan_saga",
+  "flavour": "The Prince of all Saiyans."
+ },
+ {
+  "id": "piccolo",
+  "name": "Piccolo",
+  "kind": "fighter",
+  "cost": 3,
+  "power": 2,
+  "hp": 5,
+  "tags": [
+   "namek"
+  ],
+  "keywords": [
+   "REGEN"
+  ],
+  "art": "piccolo_saiyan_saga",
+  "flavour": "Regrows an arm before breakfast."
+ },
+ {
+  "id": "android_18",
+  "name": "Android 18",
+  "kind": "fighter",
+  "cost": 3,
+  "power": 3,
+  "hp": 3,
+  "tags": [
+   "android"
+  ],
+  "keywords": [
+   "BARRIER"
+  ],
+  "art": "android_18_infinite_energy",
+  "flavour": "Infinite energy. Finite patience."
+ },
+ {
+  "id": "recoome",
+  "name": "Recoome",
+  "kind": "fighter",
+  "cost": 3,
+  "power": 2,
+  "hp": 6,
+  "tags": [
+   "villain"
+  ],
+  "keywords": [],
+  "art": "recoome",
+  "flavour": "Strikes a pose first. Always."
+ },
+ {
+  "id": "chiaotzu",
+  "name": "Chiaotzu",
+  "kind": "fighter",
+  "cost": 2,
+  "power": 1,
+  "hp": 2,
+  "tags": [
+   "human"
+  ],
+  "keywords": [
+   "FLY"
+  ],
+  "art": "chiaotzu_telekinesis",
+  "flavour": "Small, floaty, surprisingly dangerous."
+ },
+ {
+  "id": "nappa",
+  "name": "Nappa",
+  "kind": "fighter",
+  "cost": 4,
+  "power": 5,
+  "hp": 4,
+  "tags": [
+   "saiyan",
+   "villain"
+  ],
+  "keywords": [],
+  "art": "nappa",
+  "flavour": "Big, bald, and very loud."
+ },
+ {
+  "id": "ginyu",
+  "name": "Captain Ginyu",
+  "kind": "fighter",
+  "cost": 4,
+  "power": 4,
+  "hp": 5,
+  "tags": [
+   "villain"
+  ],
+  "keywords": [],
+  "art": "captain_ginyu",
+  "flavour": "Leader of the special force. Poses included."
+ },
+ {
+  "id": "android_17",
+  "name": "Android 17",
+  "kind": "fighter",
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "tags": [
+   "android"
+  ],
+  "keywords": [
+   "BARRIER"
+  ],
+  "art": "android_17",
+  "flavour": "Bored, brilliant, untiring."
+ },
+ {
+  "id": "future_trunks",
+  "name": "Future Trunks",
+  "kind": "fighter",
+  "cost": 4,
+  "power": 5,
+  "hp": 3,
+  "tags": [
+   "saiyan"
+  ],
+  "keywords": [
+   "PIERCE"
+  ],
+  "art": "future_trunks_sword_of_hope",
+  "flavour": "Came back in time with a sword."
+ },
+ {
+  "id": "teen_gohan",
+  "name": "Teen Gohan",
+  "kind": "fighter",
+  "cost": 4,
+  "power": 4,
+  "hp": 4,
+  "tags": [
+   "saiyan"
+  ],
+  "keywords": [
+   "RAGE"
+  ],
+  "art": "teen_gohan",
+  "flavour": "The strongest, when pushed too far."
+ },
+ {
+  "id": "frieza",
+  "name": "Frieza",
+  "kind": "fighter",
+  "cost": 5,
+  "power": 6,
+  "hp": 5,
+  "tags": [
+   "villain"
+  ],
+  "keywords": [
+   "FLY"
+  ],
+  "art": "frieza_final_form",
+  "flavour": "Emperor of the universe, in his own words."
+ },
+ {
+  "id": "perfect_cell",
+  "name": "Perfect Cell",
+  "kind": "fighter",
+  "cost": 5,
+  "power": 5,
+  "hp": 6,
+  "tags": [
+   "android",
+   "villain"
+  ],
+  "keywords": [
+   "REGEN"
+  ],
+  "art": "perfect_cell",
+  "flavour": "Perfect, and he'll tell you so."
+ },
+ {
+  "id": "android_16",
+  "name": "Android 16",
+  "kind": "fighter",
+  "cost": 5,
+  "power": 4,
+  "hp": 8,
+  "tags": [
+   "android"
+  ],
+  "keywords": [],
+  "art": "android_16",
+  "flavour": "Gentle giant. Loves birds."
+ },
+ {
+  "id": "majin_buu",
+  "name": "Majin Buu",
+  "kind": "fighter",
+  "cost": 6,
+  "power": 5,
+  "hp": 9,
+  "tags": [
+   "villain"
+  ],
+  "keywords": [
+   "REGEN"
+  ],
+  "art": "majin_buu",
+  "flavour": "Turns you into candy. Then eats you."
+ },
+ {
+  "id": "broly",
+  "name": "Broly",
+  "kind": "fighter",
+  "cost": 7,
+  "power": 7,
+  "hp": 8,
+  "tags": [
+   "saiyan",
+   "villain"
+  ],
+  "keywords": [
+   "RAGE"
+  ],
+  "art": "broly_legendary_super_saiyan",
+  "flavour": "The Legendary Super Saiyan."
+ },
+ {
+  "id": "vegito",
+  "name": "Vegito",
+  "kind": "fighter",
+  "cost": 8,
+  "power": 9,
+  "hp": 9,
+  "tags": [
+   "saiyan"
+  ],
+  "keywords": [
+   "PIERCE"
+  ],
+  "art": "vegito",
+  "flavour": "Two rivals, one unstoppable fighter."
+ },
+ {
+  "id": "kamehameha",
+  "name": "Kamehameha",
+  "kind": "technique",
+  "cost": 3,
+  "effect": "damage",
+  "amount": 4,
+  "art": "goku_frieza_saga",
+  "flavour": "Deal 4 damage to an enemy fighter."
+ },
+ {
+  "id": "destructo_disc",
+  "name": "Destructo Disc",
+  "kind": "technique",
+  "cost": 2,
+  "effect": "damage",
+  "amount": 3,
+  "art": "krillin_destructo_disc",
+  "flavour": "Deal 3 damage to an enemy fighter."
+ },
+ {
+  "id": "special_beam_cannon",
+  "name": "Special Beam Cannon",
+  "kind": "technique",
+  "cost": 4,
+  "effect": "damage",
+  "amount": 6,
+  "art": "piccolo_special_beam_cannon",
+  "flavour": "Deal 6 damage to an enemy fighter."
+ },
+ {
+  "id": "final_flash",
+  "name": "Final Flash",
+  "kind": "technique",
+  "cost": 6,
+  "effect": "blast",
+  "amount": 3,
+  "art": "vegeta_final_flash",
+  "flavour": "Deal 3 damage to every enemy fighter."
+ },
+ {
+  "id": "tri_beam",
+  "name": "Tri-Beam",
+  "kind": "technique",
+  "cost": 3,
+  "effect": "face",
+  "amount": 4,
+  "art": "tien_tri_beam",
+  "flavour": "Deal 4 damage straight to the opponent."
+ },
+ {
+  "id": "solar_flare",
+  "name": "Solar Flare",
+  "kind": "technique",
+  "cost": 1,
+  "effect": "stun",
+  "amount": 1,
+  "art": "master_roshi_max_power",
+  "flavour": "Stun an enemy fighter: it skips its next attack."
+ },
+ {
+  "id": "senzu_bean",
+  "name": "Senzu Bean",
+  "kind": "technique",
+  "cost": 2,
+  "effect": "heal",
+  "amount": 6,
+  "art": "yajirobe_senzu_courier",
+  "flavour": "Heal one of your fighters by 6."
+ },
+ {
+  "id": "capsule_supplies",
+  "name": "Capsule Supplies",
+  "kind": "technique",
+  "cost": 1,
+  "effect": "draw",
+  "amount": 2,
+  "art": "bulma_capsule_corp_president",
+  "flavour": "Draw 2 cards."
+ },
+ {
+  "id": "spirit_bomb",
+  "name": "Spirit Bomb",
+  "kind": "technique",
+  "cost": 7,
+  "effect": "face",
+  "amount": 8,
+  "art": "king_kai",
+  "flavour": "Deal 8 damage straight to the opponent."
+ },
+ {
+  "id": "afterimage",
+  "name": "Afterimage",
+  "kind": "counter",
+  "cost": 1,
+  "effect": "dodge",
+  "amount": 0,
+  "art": "jackie_chun",
+  "flavour": "Set face down. When an enemy fighter attacks, that attack misses."
+ },
+ {
+  "id": "ki_barrier",
+  "name": "Ki Barrier",
+  "kind": "counter",
+  "cost": 2,
+  "effect": "reflect",
+  "amount": 0,
+  "art": "piccolo_cell_saga",
+  "flavour": "Set face down. When the opponent plays a technique, cancel it."
+ },
+ {
+  "id": "last_stand",
+  "name": "Last Stand",
+  "kind": "counter",
+  "cost": 1,
+  "effect": "endure",
+  "amount": 0,
+  "art": "vegeta_namek_saga",
+  "flavour": "Set face down. When one of your fighters would be knocked out, it survives with 1 health."
+ },
+ {
+  "id": "super_saiyan",
+  "name": "Super Saiyan",
+  "kind": "transform",
+  "cost": 2,
+  "tags": [
+   "saiyan"
+  ],
+  "power": 2,
+  "hp": 2,
+  "keywords": [],
+  "art": "super_saiyan_goku_namek",
+  "flavour": "Golden hair, +2 power, +2 health."
+ },
+ {
+  "id": "super_saiyan_2",
+  "name": "Super Saiyan 2",
+  "kind": "transform",
+  "cost": 4,
+  "tags": [
+   "saiyan"
+  ],
+  "power": 3,
+  "hp": 3,
+  "keywords": [
+   "PIERCE"
+  ],
+  "art": "super_saiyan_2_gohan_cell_games",
+  "flavour": "+3 power, +3 health and Pierce."
+ },
+ {
+  "id": "fuse_with_kami",
+  "name": "Fuse with Kami",
+  "kind": "transform",
+  "cost": 3,
+  "tags": [
+   "namek"
+  ],
+  "power": 2,
+  "hp": 4,
+  "keywords": [
+   "REGEN"
+  ],
+  "art": "piccolo_fused_with_kami",
+  "flavour": "+2 power, +4 health and Regen."
+ }
+]

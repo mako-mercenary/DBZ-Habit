@@ -230,6 +230,14 @@ your facing number is higher. Most cards owned when the board is full wins.
   initials.
 
 
+### Dragon Road (preview)
+
+A separate card game, in progress: fighters in three lanes, ki that grows
+every turn, techniques, face-down counters and transformations. For now it's
+a "Quick duel" from the Card Battle hub against the computer, with two random
+20-card decks from 40 starter cards. Practice only: nothing is won or lost.
+The plan and rules are in `docs/DRAGON_ROAD.md`.
+
 ### Favourite hand
 
 When picking five cards, choose them and tap "Save as favourite". From then

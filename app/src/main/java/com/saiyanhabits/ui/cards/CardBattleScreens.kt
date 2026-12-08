@@ -133,7 +133,7 @@ private sealed interface CardScreen {
 
 /** The card battle section: today's challenger, the daily pack, your collection, and matches. */
 @Composable
-fun CardBattleScreen(onBack: () -> Unit) {
+fun CardBattleScreen(onBack: () -> Unit, onOpenDuel: () -> Unit = {}) {
     val context = LocalContext.current
     val app = context.applicationContext as SaiyanApp
     val repo = app.cardRepository
@@ -161,6 +161,7 @@ fun CardBattleScreen(onBack: () -> Unit) {
             onChallenge = { screen = CardScreen.PickHand(it) },
             onCollection = { screen = CardScreen.Collection },
             onTournament = { screen = CardScreen.Tournament },
+            onDuel = onOpenDuel,
             onRandom = {
                 scope.launch {
                     val battle = repo.drawRandomBattle()
@@ -331,6 +332,7 @@ private fun CardHub(
     onBack: () -> Unit,
     onTournament: () -> Unit = {},
     onRandom: () -> Unit = {},
+    onDuel: () -> Unit = {},
 ) {
     val app = LocalContext.current.applicationContext as SaiyanApp
     val repo = app.cardRepository
@@ -419,6 +421,18 @@ private fun CardHub(
                         )
                     }
                 }
+            }
+        }
+        DbzPanel(style = PanelStyle.Selected, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                TabLabel("Dragon Road (preview)")
+                Text(
+                    "A new card game: fighters in three lanes, ki that grows every turn, techniques, counters and transformations. " +
+                        "Quick duels against the computer with random decks, for practice.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White,
+                )
+                DbzPrimaryButton(onClick = onDuel, modifier = Modifier.fillMaxWidth()) { Text("Quick duel") }
             }
         }
         RandomBattlePanel(refresh = refresh, enabled = collectionSize >= CardCollecting.HAND_SIZE, onDraw = onRandom)
