@@ -240,6 +240,7 @@ fun DdBoard(
     var quitting by remember { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
     var readCard by remember { mutableStateOf<DCard?>(null) }
+    var showLog by remember { mutableStateOf(false) }
     /** Tribute Summons waiting for you to tap the monsters to tribute. */
     var tributing by remember { mutableStateOf<List<Move.Summon>?>(null) }
     var tributes by remember { mutableStateOf(setOf<Int>()) }
@@ -372,7 +373,12 @@ fun DdBoard(
                     },
                     style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Black, color = SaiyanColors.Gold),
                 )
-                Text(g.log.takeLast(2).joinToString("  ·  "), style = TextStyle(fontSize = 10.sp, color = Color.White.copy(alpha = 0.85f)), maxLines = 2)
+                Text(
+                    g.log.takeLast(2).joinToString("  ·  ") + "  (tap for the log)",
+                    style = TextStyle(fontSize = 10.sp, color = Color.White.copy(alpha = 0.85f)),
+                    maxLines = 2,
+                    modifier = Modifier.tap({ showLog = true }, { showLog = true }),
+                )
             }
         }
         // Your monsters, then your spell/trap row.
@@ -488,6 +494,18 @@ fun DdBoard(
         )
     }
     detail?.let { DdCardDetail(it) { detail = null } }
+    if (showLog) {
+        AlertDialog(
+            onDismissRequest = { showLog = false },
+            title = { Text("Duel log") },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    g.log.asReversed().forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showLog = false }) { Text("Close") } },
+        )
+    }
     if (help) DdHelp { help = false }
     if (quitting) {
         AlertDialog(
