@@ -338,7 +338,11 @@ fun WeeklyChangeChart(weeks: List<Pair<Long, Double?>>, unit: WeightUnit, modifi
     val measurer = rememberTextMeasurer()
     var selected by remember(weeks) { mutableStateOf<Int?>(weeks.indexOfLast { it.second != null }.takeIf { it >= 0 }) }
     val values = weeks.mapNotNull { it.second?.let(unit::fromKg) }
-    val top = max(values.maxOfOrNull { abs(it) } ?: 1.0, if (unit == WeightUnit.LB) 1.0 else 0.5) * 1.15
+    // Room above and below the zero line in proportion to the biggest gain and loss, so an all-loss chart uses the whole height.
+    val floor = if (unit == WeightUnit.LB) 0.5 else 0.25
+    val up = max(values.maxOrNull()?.coerceAtLeast(0.0) ?: 0.0, floor * 0.2)
+    val down = max(-(values.minOrNull()?.coerceAtMost(0.0) ?: 0.0), floor * 0.2)
+    val total = max(up + down, floor) * 1.1
     Canvas(
         modifier
             .fillMaxWidth()
@@ -355,8 +359,9 @@ fun WeeklyChangeChart(weeks: List<Pair<Long, Double?>>, unit: WeightUnit, modifi
         val label = TextStyle(color = SaiyanColors.TextDim, fontSize = 11.sp)
         val labelH = 18 * d
         val plotTop = labelH
-        val plotBottom = size.height - labelH
-        val zero = (plotTop + plotBottom) / 2
+        val plotBottom = size.height - labelH * 2
+        val perUnit = ((plotBottom - plotTop) / total).toFloat()
+        val zero = plotTop + (up * 1.05 * perUnit).toFloat()
         val slot = size.width / weeks.size.coerceAtLeast(1)
         val barW = (slot - 4 * d).coerceAtMost(28 * d)
         drawLine(SaiyanColors.TextDim.copy(alpha = 0.5f), Offset(0f, zero), Offset(size.width, zero), strokeWidth = 1f * d)
@@ -364,7 +369,7 @@ fun WeeklyChangeChart(weeks: List<Pair<Long, Double?>>, unit: WeightUnit, modifi
             val cx = slot * i + slot / 2
             if (kg != null) {
                 val v = unit.fromKg(kg)
-                val hPx = ((plotBottom - plotTop) / 2 * abs(v) / top).toFloat().coerceAtLeast(2 * d)
+                val hPx = (abs(v) * perUnit).toFloat().coerceAtLeast(2 * d)
                 val y = if (v < 0) zero else zero - hPx
                 drawRoundRect(
                     if (selected == i || selected == null) WeightColors.Trend else WeightColors.Trend.copy(alpha = 0.55f),

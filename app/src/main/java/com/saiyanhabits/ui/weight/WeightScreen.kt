@@ -24,11 +24,14 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -61,6 +64,7 @@ import com.saiyanhabits.ui.components.SubScreen
 import com.saiyanhabits.ui.components.TabLabel
 import com.saiyanhabits.ui.theme.SaiyanColors
 import com.saiyanhabits.ui.theme.color
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -115,28 +119,32 @@ fun WeightScreen(onBack: () -> Unit) {
 
     val all = rows.orEmpty()
     val stats = remember(all, goalKg) { repo.statsOf(all, goalKg) }
+    // Click handlers and effects outlive a recomposition; they read the numbers through this.
+    val currentStats by rememberUpdatedState(stats)
+    val currentUnit by rememberUpdatedState(unit)
     val todayDay = LocalDate.now().toEpochDay()
 
     LaunchedEffect(Unit) {
         book = repo.book()
         pointsToday = repo.pointsToday()
     }
-    // Goku says hello, then how you're doing, once the readings are in.
-    LaunchedEffect(book, rows != null) {
-        if (rows != null && gokuSays.isEmpty() && book != GokuWeightBook.EMPTY) {
-            gokuSays = listOfNotNull(book.greetings.randomOrNull(random)) + book.status(stats, unit, random)
+    // Goku says hello, then how you're doing, from the readings as they are in the database.
+    LaunchedEffect(book) {
+        if (gokuSays.isEmpty() && book != GokuWeightBook.EMPTY) {
+            val fresh = repo.statsOf(repo.weighIns.first(), repo.goalKg.value)
+            gokuSays = listOfNotNull(book.greetings.randomOrNull(random)) + book.status(fresh, repo.unit.value, random)
         }
     }
 
     fun ask(topic: GokuTopic) {
         lastReward = null
         gokuSays = when (topic) {
-            GokuTopic.STATUS -> book.status(stats, unit, random)
+            GokuTopic.STATUS -> book.status(currentStats, currentUnit, random)
             GokuTopic.TIP -> book.tips.randomOrNull(random).orEmpty()
             GokuTopic.STRUGGLE -> book.struggle.randomOrNull(random).orEmpty()
             GokuTopic.WHY_UP -> book.fluctuation.randomOrNull(random).orEmpty()
             GokuTopic.STORY -> book.stories.randomOrNull(random).orEmpty()
-        }.map { GokuWeightBook.fill(it, stats, unit) }
+        }.map { GokuWeightBook.fill(it, currentStats, currentUnit) }
     }
 
     SubScreen(title = "Weight", onBack = onBack) {
@@ -147,7 +155,7 @@ fun WeightScreen(onBack: () -> Unit) {
             onLog = { editing = LogEdit(todayDay) },
         )
 
-        GokuPanel(lines = gokuSays, reward = lastReward, onAsk = ::ask)
+        GokuPanel(lines = gokuSays, reward = lastReward, onAsk = { ask(it) })
 
         SectionLabel("Your weight")
         DbzPanel(modifier = Modifier.fillMaxWidth()) {
@@ -238,15 +246,16 @@ fun WeightScreen(onBack: () -> Unit) {
             onSave = { day, kg, note ->
                 editing = null
                 scope.launch {
+                    val before = repo.weighIns.first()
                     val result = repo.log(day, kg, note)
                     if (result.paid) sounds?.play(SoundKey.CHECK_OFF)
                     lastReward = result.takeIf { it.paid }
                     val after = WeightRules.stats(
-                        WeightRepository.readings(all.filter { it.epochDay != day }) + com.saiyanhabits.domain.WeighIn(day, kg),
-                        goalKg,
+                        WeightRepository.readings(before.filter { it.epochDay != day }) + com.saiyanhabits.domain.WeighIn(day, kg),
+                        repo.goalKg.value,
                         todayDay,
                     )
-                    gokuSays = listOfNotNull(book.logged.randomOrNull(random)) + book.status(after, unit, random)
+                    gokuSays = listOfNotNull(book.logged.randomOrNull(random)) + book.status(after, repo.unit.value, random)
                     pointsToday = repo.pointsToday()
                 }
             },
@@ -425,7 +434,8 @@ private fun Milestones(stats: WeightStats, unit: WeightUnit) {
     DbzPanel(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             val step = if (unit == WeightUnit.LB) GameConfig.WEIGHT_MILESTONE_LB else GameConfig.WEIGHT_MILESTONE_KG
-            val stepText = "${if (step % 1.0 == 0.0) step.toInt().toString() else step.toString()} ${unit.label}"
+            fun amount(v: Double) = if (v % 1.0 == 0.0) v.toInt().toString() else String.format(Locale.US, "%.1f", v)
+            val stepText = "${amount(step)} ${unit.label}"
             if (list.isEmpty()) {
                 Text(
                     "Every $stepText ${if (stats.losing) "down" else "up"} on the trend gets a mark here. The first one's coming!",
@@ -439,7 +449,7 @@ private fun Milestones(stats: WeightStats, unit: WeightUnit) {
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
-                            "${m.stepsFromStart * step} ${unit.label} ${if (stats.losing) "down" else "up"} · ${unit.format(m.kg)} ${unit.label}",
+                            "${amount(m.stepsFromStart * step)} ${unit.label} ${if (stats.losing) "down" else "up"} · ${unit.format(m.kg)} ${unit.label}",
                             style = MaterialTheme.typography.titleSmall,
                             color = SaiyanColors.TextHigh,
                         )
@@ -512,6 +522,8 @@ private fun LogDialog(
     var note by remember(day) { mutableStateOf(existing?.note ?: "") }
     val value = WeightRules.parse(text)
     val valid = WeightRules.valid(value, unit)
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -540,7 +552,7 @@ private fun LogDialog(
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     isError = text.isNotEmpty() && !valid,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 )
                 OutlinedTextField(
                     value = note,
