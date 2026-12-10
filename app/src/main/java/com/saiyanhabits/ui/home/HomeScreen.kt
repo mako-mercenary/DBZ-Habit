@@ -128,6 +128,7 @@ fun HomeScreen(
     onOpenMeditation: () -> Unit = {},
     onOpenTodos: () -> Unit = {},
     onOpenKids: () -> Unit = {},
+    onOpenWeight: () -> Unit = {},
     onOpenBook: (String) -> Unit = {},
     onOpenRoutines: () -> Unit,
     onOpenCards: () -> Unit,
@@ -227,6 +228,9 @@ fun HomeScreen(
         }
         item(key = "reading") {
             com.saiyanhabits.ui.books.ReadingHomeCard(onOpen = onOpenBook)
+        }
+        item(key = "weight") {
+            com.saiyanhabits.ui.weight.WeightHomeCard(onClick = onOpenWeight)
         }
         item(key = "kids") {
             com.saiyanhabits.ui.kids.KidsHomeCard(onClick = onOpenKids)

@@ -627,3 +627,19 @@ interface BookDao {
     @Upsert
     suspend fun save(book: BookOwnedEntity)
 }
+
+@Dao
+interface WeighInDao {
+
+    @Query("SELECT * FROM weigh_ins ORDER BY epochDay")
+    fun observeAll(): Flow<List<WeighInEntity>>
+
+    @Query("SELECT * FROM weigh_ins WHERE epochDay = :epochDay")
+    suspend fun get(epochDay: Long): WeighInEntity?
+
+    @Upsert
+    suspend fun save(weighIn: WeighInEntity)
+
+    @Query("DELETE FROM weigh_ins WHERE epochDay = :epochDay")
+    suspend fun delete(epochDay: Long)
+}

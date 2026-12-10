@@ -408,4 +408,41 @@ object GameConfig {
 
     /** How long a song preview in the shop plays, in milliseconds. */
     const val SHOP_PREVIEW_MS = 15_000L
+
+    // ---- Weight (Goku) ----
+
+    /** The first weigh-in of a day pays what a difficulty-1 Workouts habit would (points, Goku bond XP and Zeni). */
+    const val WEIGHT_REWARD_DIFFICULTY = 1
+
+    /** How quickly the trend line follows the scale: 0.1 means each day moves it a tenth of the way. */
+    const val WEIGHT_TREND_SMOOTHING = 0.1
+
+    /** The weekly rate is fitted over the trend for this many days. */
+    const val WEIGHT_RATE_WINDOW_DAYS = 28
+
+    /** A trend moving less than this per week counts as holding steady. */
+    const val WEIGHT_FLAT_KG_PER_WEEK = 0.1
+
+    /** Losing more than this share of body weight a week, Goku suggests easing off. */
+    const val WEIGHT_TOO_FAST_PERCENT_PER_WEEK = 1.2
+
+    /** Within this of the goal, Goku says you're close. */
+    const val WEIGHT_CLOSE_KG = 2.5
+
+    /** A gap this long between weigh-ins makes the next one a return. */
+    const val WEIGHT_AWAY_DAYS = 7
+
+    /** A day-to-day jump this big gets Goku's "that's just water" talk. */
+    const val WEIGHT_DAILY_UP_KG = 0.4
+
+    /** Fewer weigh-ins than this, or less than a week of them, and it's too early to read the trend. */
+    const val WEIGHT_EARLY_COUNT = 5
+
+    /** Milestones are marked every this much lost (or gained) on the trend. */
+    const val WEIGHT_MILESTONE_LB = 5.0
+    const val WEIGHT_MILESTONE_KG = 2.0
+
+    /** The scale readings the log accepts, in kilograms. */
+    const val WEIGHT_MIN_KG = 25.0
+    const val WEIGHT_MAX_KG = 350.0
 }

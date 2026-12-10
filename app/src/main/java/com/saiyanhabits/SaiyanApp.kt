@@ -67,6 +67,9 @@ class SaiyanApp : Application() {
     val bookRepository: com.saiyanhabits.data.BookRepository by lazy {
         com.saiyanhabits.data.BookRepository(this, database, zeniRepository)
     }
+    val weightRepository: com.saiyanhabits.data.WeightRepository by lazy {
+        com.saiyanhabits.data.WeightRepository(this, database, zeniRepository)
+    }
     val music: com.saiyanhabits.data.MusicPlayer by lazy {
         com.saiyanhabits.data.MusicPlayer(this, kotlinx.coroutines.MainScope(), prefs, shopRepository)
     }

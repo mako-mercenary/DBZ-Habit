@@ -421,3 +421,16 @@ data class SourceCount(val source: com.saiyanhabits.domain.PowerSource, val coun
 
 /** Query result: a habit's current streak. */
 data class HabitStreak(val habitId: Long, val streak: Int)
+
+/** One day's weigh-in, for Goku's weight tracker. Stored in kilograms. */
+@Entity(tableName = "weigh_ins")
+data class WeighInEntity(
+    @PrimaryKey val epochDay: Long,
+    val kg: Double,
+    val note: String,
+    /** What logging it on the day paid: points, bond XP with Goku and Zeni (all 0 for a back-filled day). */
+    val points: Int,
+    val bondXp: Int,
+    val zeni: Int,
+    val createdAtMillis: Long,
+)

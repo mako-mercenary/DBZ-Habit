@@ -113,6 +113,7 @@ private object Routes {
     const val TODO = "todo"
     const val KIDS = "kids"
     const val LIBRARY = "library"
+    const val WEIGHT = "weight"
     const val DUEL = "duel"
     const val ROAD = "road"
     const val BOOK_ARG = "bookId"
@@ -249,7 +250,7 @@ fun SaiyanHabitsRoot() {
     }
 
     LaunchedEffect(app) {
-        kotlinx.coroutines.flow.merge(app.gameRepository.levelUps, app.journalRepository.levelUps, app.callRepository.levelUps).collect { event ->
+        kotlinx.coroutines.flow.merge(app.gameRepository.levelUps, app.journalRepository.levelUps, app.callRepository.levelUps, app.weightRepository.levelUps).collect { event ->
             bondLevelUp = BondLevelUpNotice(
                 mentor = event.mentor,
                 level = event.level,
@@ -361,6 +362,7 @@ fun SaiyanHabitsRoot() {
                         onOpenJournal = { navController.navigate(Routes.JOURNAL) },
                         onOpenTodos = { navController.navigate(Routes.TODO) },
                         onOpenKids = { navController.navigate(Routes.KIDS) },
+                        onOpenWeight = { navController.navigate(Routes.WEIGHT) },
                         onOpenBook = { navController.navigate(Routes.book(it)) },
                         onOpenMeditation = { navController.navigate(Routes.game(com.saiyanhabits.domain.MiniGame.MEDITATION)) },
                         onOpenRoutines = { navController.navigate(Routes.ROUTINES) },
@@ -519,6 +521,11 @@ fun SaiyanHabitsRoot() {
                         onBack = { navController.popBackStack(Routes.ROUTINES, inclusive = true) },
                     )
                 }
+                composable(Routes.WEIGHT) {
+                    com.saiyanhabits.ui.weight.WeightScreen(
+                        onBack = { navController.popBackStack(Routes.WEIGHT, inclusive = true) },
+                    )
+                }
                 composable(Routes.JOURNAL) {
                     com.saiyanhabits.ui.journal.JournalScreen(
                         onBack = { navController.popBackStack(Routes.JOURNAL, inclusive = true) },
@@ -605,6 +612,7 @@ fun SaiyanHabitsRoot() {
                             onCallLog = { navController.navigate(Routes.CALL_LOG) },
                             onKids = { navController.navigate(Routes.KIDS) },
                             onLibrary = { navController.navigate(Routes.LIBRARY) },
+                            onWeight = { navController.navigate(Routes.WEIGHT) },
                             onBack = { navController.popBackStack(Routes.MENTOR, inclusive = true) },
                         )
                     }

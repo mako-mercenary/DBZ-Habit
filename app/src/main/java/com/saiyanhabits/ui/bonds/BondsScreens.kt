@@ -136,6 +136,7 @@ fun MentorScreen(
     onBack: () -> Unit,
     onKids: () -> Unit = {},
     onLibrary: () -> Unit = {},
+    onWeight: () -> Unit = {},
 ) {
     val bond = state.bond(mentor)
     var confirming by rememberSaveable { mutableStateOf<Technique?>(null) }
@@ -168,6 +169,9 @@ fun MentorScreen(
 
         if (mentor == Mentor.PICCOLO) {
             DbzSecondaryButton(onClick = onLibrary, modifier = Modifier.fillMaxWidth()) { Text("Library: talk books with Piccolo") }
+        }
+        if (mentor == Mentor.GOKU) {
+            DbzPrimaryButton(onClick = onWeight, modifier = Modifier.fillMaxWidth()) { Text("Weigh-in with Goku") }
         }
         if (mentor == Mentor.BULMA) {
             DbzPrimaryButton(onClick = onKids, modifier = Modifier.fillMaxWidth()) { Text("Kids & projects") }

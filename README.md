@@ -20,6 +20,7 @@ Fully offline: no accounts, no backend, no ads, no analytics.
 | 11 | Journal with Bulma, daily mentor calls, dialogue-heavy cutscenes | Done |
 | 12 | Routines: day checklists and reusable templates | Done |
 | 13 | Card battles | Done |
+| 14 | Weight tracker with Goku | Done |
 
 ## Build
 
@@ -312,6 +313,36 @@ An entry of 50 words or more is finished. The day's first finished entry gives
 nothing extra. Bulma replies to each save. Entries can be searched, edited and
 deleted (deleting one takes back what it earned), and they're included in
 exports. The prompts are in `app/src/main/assets/dialogue/journal.json`.
+
+## Weight with Goku
+
+The Weigh-in card on the home screen (or "Weigh-in with Goku" on Goku's bond
+page) opens the weight tracker. Log one reading a day; today's first weigh-in
+pays what a difficulty-1 Workouts habit would: the same points (with Goku's
+perks), +10 bond XP with Goku and +25 Zeni. Correcting today's number doesn't
+pay twice. You can fill in earlier days for the chart, but they don't pay.
+Deleting a reading takes back what it paid.
+
+- **Chart:** the scale readings as blue dots and the trend as an orange line,
+  with the goal as a dashed line. The trend is a moving average that smooths
+  out day-to-day water and salt. Pick 2 weeks, 1 month, 3 months, 1 year or
+  everything; tap or drag to read a day.
+- **Trend change by week:** a bar for each of the last ten weeks.
+- **The numbers:** change this week, since the start, the pace per week (fitted
+  over the last four weeks), how far to the goal and roughly when you'll get
+  there, your lowest reading and your weigh-in streak.
+- **Milestones:** a star for every 5 lb (or 2 kg) on the trend.
+- **Talk to Goku:** ask how you're doing (he reads your numbers: first
+  weigh-in, early days, losing, too fast, a plateau, a bump, a new low, close
+  to the goal, goal reached, back after a break), for a tip, for a pep talk, why
+  the scale went up, or for a story. His lines are in
+  `app/src/main/assets/dialogue/goku_weight.json`, built by
+  `python3 tools/dialogue/goku_weight.py`.
+- **Settings:** pounds or kilograms, and the goal weight.
+
+Readings are stored in kilograms and included in exports. The unit and goal
+are kept on the phone. The thresholds (trend smoothing, "too fast", "close")
+are in `GameConfig.kt`.
 
 ## Mentor calls
 

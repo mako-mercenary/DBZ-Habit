@@ -28,6 +28,9 @@ enum class PowerSource {
 
     /** One checked-off item of a day's routine. */
     ROUTINE_ITEM,
+
+    /** The day's weigh-in, for Goku. */
+    WEIGH_IN,
 }
 
 /** What a time chamber session can be linked to. Stored in the database: do not rename. */

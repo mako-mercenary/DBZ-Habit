@@ -326,3 +326,13 @@ val MIGRATION_16_17 = object : Migration(16, 17) {
         )
     }
 }
+
+val MIGRATION_17_18 = object : Migration(17, 18) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `weigh_ins` (`epochDay` INTEGER NOT NULL, `kg` REAL NOT NULL, `note` TEXT NOT NULL, " +
+                "`points` INTEGER NOT NULL, `bondXp` INTEGER NOT NULL, `zeni` INTEGER NOT NULL, `createdAtMillis` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`epochDay`))",
+        )
+    }
+}
