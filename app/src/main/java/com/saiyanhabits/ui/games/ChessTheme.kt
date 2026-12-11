@@ -148,6 +148,39 @@ fun ChessToken(piece: Int, theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, siz
     val good = piece > 0
     val ring = if (good) theme.goodRing else theme.badRing
     val portrait = art[who.art]
+    if (portrait != null) {
+        // A supplied figurine stands on the square: a glow in the side's colour
+        // under its base, the picture uncropped, and the chess symbol.
+        Box(modifier.size(size), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.fillMaxSize()) {
+                val w = this.size.width
+                val h = this.size.height
+                drawOval(
+                    Brush.radialGradient(listOf(ring[1].copy(alpha = 0.75f), ring[1].copy(alpha = 0f)), Offset(w / 2, h * 0.88f), w * 0.48f),
+                    topLeft = Offset(w * 0.06f, h * 0.76f),
+                    size = Size(w * 0.88f, h * 0.24f),
+                )
+            }
+            Image(portrait, who.name, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+            Box(
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(size * 0.34f)
+                    .background(if (good) Color(0xFF0B1F5C) else Color(0xFF2A0505), CircleShape)
+                    .border(1.dp, ring[1], CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                androidx.compose.material3.Text(
+                    chessGlyph(piece),
+                    color = if (good) Color(0xFFFFE27A) else Color(0xFFFF8A80),
+                    fontSize = (size.value * 0.22f).sp,
+                    lineHeight = (size.value * 0.23f).sp,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Default,
+                )
+            }
+        }
+        return
+    }
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Box(
             Modifier
@@ -159,19 +192,15 @@ fun ChessToken(piece: Int, theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, siz
                 .background(Brush.verticalGradient(who.colors)),
             contentAlignment = Alignment.Center,
         ) {
-            if (portrait != null) {
-                Image(portrait, who.name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-            } else {
-                // A little shine, so the plain token reads as round.
-                Canvas(Modifier.fillMaxSize()) {
-                    drawCircle(Color.White.copy(alpha = 0.22f), radius = this.size.minDimension * 0.42f, center = Offset(this.size.width * 0.38f, this.size.height * 0.3f))
-                }
-                OutlinedText(
-                    who.initials,
-                    MaterialTheme.typography.titleMedium.copy(fontSize = (size.value * 0.28f).sp, fontWeight = FontWeight.Black, lineHeight = (size.value * 0.3f).sp),
-                    outlineWidth = 2.dp,
-                )
+            // A little shine, so the plain token reads as round.
+            Canvas(Modifier.fillMaxSize()) {
+                drawCircle(Color.White.copy(alpha = 0.22f), radius = this.size.minDimension * 0.42f, center = Offset(this.size.width * 0.38f, this.size.height * 0.3f))
             }
+            OutlinedText(
+                who.initials,
+                MaterialTheme.typography.titleMedium.copy(fontSize = (size.value * 0.28f).sp, fontWeight = FontWeight.Black, lineHeight = (size.value * 0.3f).sp),
+                outlineWidth = 2.dp,
+            )
         }
         // The chess symbol, bottom right.
         Box(
