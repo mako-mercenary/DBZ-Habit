@@ -29,6 +29,9 @@ class ZeniRepository(
         true
     }
 
+    /** How many times [source] has paid out today. */
+    suspend fun timesPaidToday(source: String): Int = dao.countOn(source, today().toEpochDay())
+
     /** True if [source] has paid out already today. */
     suspend fun paidToday(source: String): Boolean = dao.countOn(source, today().toEpochDay()) > 0
 }

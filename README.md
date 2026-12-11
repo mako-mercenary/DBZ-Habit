@@ -405,6 +405,24 @@ without replacing check-offs.
   serious. Hints, take-backs, promotion, resigning; the game saves itself. The
   engine is in `domain/games/Chess.kt` and is checked against the standard
   perft move counts.
+  - **Saiyan Saga board:** textured wasteland rock squares in a gold frame,
+    over a painted dusk backdrop. You lead the Z Fighters (white: Goku king,
+    Piccolo queen, Tien rooks, Krillin bishops, Gohan knights, Yamcha pawns);
+    Roshi plays the Saiyan invaders (black: Vegeta king, Nappa queen, Great
+    Ape rooks, Raditz bishops, Saiyan pods as knights, Saibamen pawns). Each
+    piece is a round token, gold-ringed for heroes and red for villains, with
+    the chess symbol in a badge. Pieces slide, captures burst, a king in check
+    glows red, and each side's strip shows the enemies it has defeated and
+    who's ahead. The portraits and backdrop are optional images (Settings >
+    Art > "Chess: Saiyan Saga"); until they're supplied the tokens show
+    initials. `docs/CHESS_ART_BRIEF.md` has prompts for making them. Themes
+    live in `ui/games/ChessTheme.kt`, ready for more boards.
+  - **Zeni for how you play:** a win pays 30 / 60 / 120 / 200 by level and a
+    draw a third of that; a game with no hints or take-backs adds 25%, mate
+    within 30 moves adds 25%, and every enemy piece taken pays (pawn 1,
+    knight or bishop 3, rook 5, queen 9, times 25% / 50% / 100% / 150% by
+    level), even in a loss. The first 3 finished games a day pay. All in
+    `GameConfig.kt`.
 - **Piccolo: morning meditation.** Not in the games list any more: from
   4 AM a card on the home screen (and a notification at 4 AM, channel
   "Morning meditation") suggests it until you've done it; it's also under

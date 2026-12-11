@@ -445,4 +445,22 @@ object GameConfig {
     /** The scale readings the log accepts, in kilograms. */
     const val WEIGHT_MIN_KG = 25.0
     const val WEIGHT_MAX_KG = 350.0
+
+    // ---- Chess (Roshi) ----
+
+    /** Zeni for beating Roshi, by level: Napping, Casual, Focused, Serious. A draw pays a third. */
+    val CHESS_WIN_ZENI = intArrayOf(30, 60, 120, 200)
+
+    /** Zeni per point of the enemy's pieces you took (pawn 1, knight or bishop 3, rook 5, queen 9), in percent, by level. Paid win, lose or draw. */
+    val CHESS_CAPTURE_ZENI_PERCENT = intArrayOf(25, 50, 100, 150)
+
+    /** Extra share of the win (or draw) Zeni for a game with no hints and no take-backs. */
+    const val CHESS_CLEAN_BONUS_PERCENT = 25
+
+    /** Extra share of the win Zeni for checkmate within this many of your moves. */
+    const val CHESS_QUICK_WIN_MOVES = 30
+    const val CHESS_QUICK_BONUS_PERCENT = 25
+
+    /** Finished games a day that pay Zeni. */
+    const val CHESS_PAID_GAMES_PER_DAY = 3
 }

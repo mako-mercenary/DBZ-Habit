@@ -56,6 +56,19 @@ enum class ArtKey(
     BIKE_PERSON_1("bike_person_1", "Pedestrian 1", 256, 512, ArtShape.FREE, optional = true),
     BIKE_PERSON_2("bike_person_2", "Pedestrian 2", 256, 512, ArtShape.FREE, optional = true),
     BIKE_SIGN("bike_sign", "City sign over the road", 1024, 512, ArtShape.FREE, optional = true),
+    CHESS_GOKU("chess_goku", "Chess: Goku (white king)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_PICCOLO("chess_piccolo", "Chess: Piccolo (white queen)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_TIEN("chess_tien", "Chess: Tien (white rook)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_KRILLIN("chess_krillin", "Chess: Krillin (white bishop)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_GOHAN("chess_gohan", "Chess: Gohan (white knight)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_YAMCHA("chess_yamcha", "Chess: Yamcha (white pawn)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_VEGETA("chess_vegeta", "Chess: Vegeta (black king)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_NAPPA("chess_nappa", "Chess: Nappa (black queen)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_GREAT_APE("chess_great_ape", "Chess: Great Ape (black rook)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_RADITZ("chess_raditz", "Chess: Raditz (black bishop)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_POD("chess_saiyan_pod", "Chess: Saiyan space pod (black knight)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_SAIBAMAN("chess_saibaman", "Chess: Saibaman (black pawn)", 512, 512, ArtShape.CIRCLE, optional = true),
+    CHESS_SAIYAN_BACKDROP("chess_saiyan_backdrop", "Chess: Saiyan Saga backdrop", 1080, 2340, ArtShape.FULL, optional = true),
     ;
 
     /** True for images the app loads while running; the launcher icon is baked in at build time. */
@@ -93,6 +106,13 @@ enum class ArtKey(
         val bikeBuildings = listOf(BIKE_BUILDING_1, BIKE_BUILDING_2, BIKE_BUILDING_3, BIKE_BUILDING_4)
         val bikeCars = listOf(BIKE_CAR_1, BIKE_CAR_2, BIKE_CAR_3)
         val bikePeople = listOf(BIKE_PERSON_1, BIKE_PERSON_2)
+
+        /** The chess boards' piece portraits and backdrops. */
+        val chess = listOf(
+            CHESS_GOKU, CHESS_PICCOLO, CHESS_TIEN, CHESS_KRILLIN, CHESS_GOHAN, CHESS_YAMCHA,
+            CHESS_VEGETA, CHESS_NAPPA, CHESS_GREAT_APE, CHESS_RADITZ, CHESS_POD, CHESS_SAIBAMAN,
+            CHESS_SAIYAN_BACKDROP,
+        )
     }
 }
 

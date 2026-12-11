@@ -68,9 +68,9 @@ class ArtManifestTest {
     }
 
     @Test
-    fun `only the hover-bike run's roadside images are optional`() {
+    fun `only the roadside and chess images are optional`() {
         val optional = ArtKey.entries.filter { it.optional }.toSet()
-        assertEquals((ArtKey.bikeBuildings + ArtKey.bikeCars + ArtKey.bikePeople + ArtKey.BIKE_PALM + ArtKey.BIKE_SIGN).toSet(), optional)
+        assertEquals((ArtKey.bikeBuildings + ArtKey.bikeCars + ArtKey.bikePeople + ArtKey.BIKE_PALM + ArtKey.BIKE_SIGN + ArtKey.chess).toSet(), optional)
     }
 
     @Test
