@@ -409,7 +409,7 @@ without replacing check-offs.
     over a painted dusk backdrop. You lead the Z Fighters (white: Goku king,
     Piccolo queen, Tien rooks, Krillin bishops, Gohan knights, Yamcha pawns);
     Roshi plays the Saiyan invaders (black: Vegeta king, Nappa queen, Great
-    Ape rooks, Raditz bishops, Saiyan pods as knights, Saibamen pawns). Each
+    Ape rooks, Raditz bishops, Saiyan space pods as knights, Saibamen pawns). Each
     piece is a round token, gold-ringed for heroes and red for villains, with
     the chess symbol in a badge. Pieces slide, captures burst, a king in check
     glows red, and each side's strip shows the enemies it has defeated and

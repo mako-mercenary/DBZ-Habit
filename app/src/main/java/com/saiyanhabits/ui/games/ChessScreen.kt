@@ -176,6 +176,7 @@ fun ChessScreen(onBack: () -> Unit) {
         say = when {
             won -> dialogue?.gameDone?.randomOrNull()
             drawn -> "A draw! Ho ho, we're too evenly matched."
+            resigned -> "Pulling back to fight another day? Ho ho, even Goku knew when to retreat."
             else -> dialogue?.gameLost?.randomOrNull()
         }
         if (won) sounds?.play(SoundKey.VICTORY)
@@ -254,7 +255,7 @@ fun ChessScreen(onBack: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 MentorPortrait(Mentor.ROSHI, Modifier.size(48.dp))
                 Column(Modifier.padding(start = 10.dp).weight(1f)) {
-                    Text("Roshi · ${chosen.title} · plays the ${theme.badTeam.lowercase()}", style = MaterialTheme.typography.titleSmall, color = SaiyanColors.Gold)
+                    Text("Roshi · ${chosen.title} · plays the ${theme.badTeam}", style = MaterialTheme.typography.titleSmall, color = SaiyanColors.Gold)
                     Text(
                         when {
                             thinking -> "Thinking..."
@@ -366,7 +367,7 @@ fun ChessScreen(onBack: () -> Unit) {
         AlertDialog(
             onDismissRequest = { confirmResign = false },
             title = { Text("Resign this game?") },
-            text = { Text("The ${theme.badTeam.lowercase()} take the win. You still get Zeni for the villains you've defeated.") },
+            text = { Text("The ${theme.badTeam} take the win. You still get Zeni for the villains you've defeated.") },
             confirmButton = { TextButton(onClick = { resigned = true; confirmResign = false }) { Text("Resign", color = SaiyanColors.Danger) } },
             dismissButton = { TextButton(onClick = { confirmResign = false }) { Text("Keep playing") } },
         )
@@ -383,7 +384,7 @@ private fun LevelPicker(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, line: 
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             TabLabel(theme.title.uppercase() + " BOARD", red = true)
             Text(
-                "You lead the ${theme.goodTeam} (white). Roshi takes the ${theme.badTeam.lowercase()} (black).",
+                "You lead the ${theme.goodTeam} (white). Roshi takes the ${theme.badTeam} (black).",
                 color = Color.White,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -604,6 +605,11 @@ private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: 
             // Where the selected piece can go, and the capture burst.
             Canvas(Modifier.fillMaxSize()) {
                 val c = size.width / 8
+                selected?.let { sq ->
+                    val center = Offset(fileOf(sq) * c + c / 2, (7 - rankOf(sq)) * c + c / 2)
+                    drawCircle(Color(0xFF7FE3FF), c * 0.47f, center, style = Stroke(3.dp.toPx()))
+                    drawCircle(Color(0x887FE3FF), c * 0.5f, center, style = Stroke(5.dp.toPx()))
+                }
                 for (sq in targets) {
                     val center = Offset(fileOf(sq) * c + c / 2, (7 - rankOf(sq)) * c + c / 2)
                     if (position[sq] != 0) {

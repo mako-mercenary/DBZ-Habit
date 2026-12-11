@@ -109,7 +109,7 @@ object ChessThemes {
             Piece.QUEEN to ChessCharacter("Nappa", "NA", listOf(Color(0xFF8D6E63), Color(0xFF3E2723)), ArtKey.CHESS_NAPPA),
             Piece.ROOK to ChessCharacter("Great Ape", "GA", listOf(Color(0xFF8B5A3C), Color(0xFF3B2116)), ArtKey.CHESS_GREAT_APE),
             Piece.BISHOP to ChessCharacter("Raditz", "RA", listOf(Color(0xFF616161), Color(0xFF1C1C1C)), ArtKey.CHESS_RADITZ),
-            Piece.KNIGHT to ChessCharacter("Saiyan pod", "PO", listOf(Color(0xFFCFD8DC), Color(0xFF607D8B)), ArtKey.CHESS_POD),
+            Piece.KNIGHT to ChessCharacter("Space pod", "PO", listOf(Color(0xFFCFD8DC), Color(0xFF607D8B)), ArtKey.CHESS_POD),
             Piece.PAWN to ChessCharacter("Saibaman", "SA", listOf(Color(0xFF8BC34A), Color(0xFF2E5E14)), ArtKey.CHESS_SAIBAMAN),
         ),
     )
