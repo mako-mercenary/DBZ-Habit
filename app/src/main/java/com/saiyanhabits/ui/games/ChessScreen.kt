@@ -344,7 +344,7 @@ fun ChessScreen(onBack: () -> Unit) {
                 Text(
                     if (castleRooks.isNotEmpty()) {
                         val rooks = castleRooks.joinToString(" or ") { "the ${theme.character(game.position[it]).name} on ${squareName(it)}" }
-                        "To castle, tap $rooks (or the glowing square beside the king)."
+                        "To castle, tap $rooks (or the glowing orb two squares from the king)."
                     } else if (hints + takeBacks == 0) {
                         "No hints or take-backs so far: a clean win pays +${GameConfig.CHESS_CLEAN_BONUS_PERCENT}%."
                     } else {

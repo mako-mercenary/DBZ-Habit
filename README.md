@@ -410,13 +410,16 @@ without replacing check-offs.
     Piccolo queen, Tien rooks, Krillin bishops, Gohan knights, Yamcha pawns);
     Roshi plays the Saiyan invaders (black: Vegeta king, Nappa queen, Great
     Ape rooks, Raditz bishops, Saiyan space pods as knights, Saibamen pawns). Each
-    piece is a round token, gold-ringed for heroes and red for villains, with
-    the chess symbol in a badge. Pieces slide, captures burst, a king in check
-    glows red, and each side's strip shows the enemies it has defeated and
-    who's ahead. The portraits and backdrop are optional images (Settings >
-    Art > "Chess: Saiyan Saga"); until they're supplied the tokens show
-    initials. `docs/CHESS_ART_BRIEF.md` has prompts for making them. Themes
-    live in `ui/games/ChessTheme.kt`, ready for more boards.
+    piece is a painted figurine on a gold-rimmed (heroes) or black (villains)
+    base, with the chess symbol in a badge. Pieces slide, captures burst, a
+    king in check glows red, and each side's strip shows the enemies it has
+    defeated and who's ahead. To castle, pick up the king and tap the rook
+    (it gets a gold ring) or the orb two squares over; the rook slides across
+    too. The figurines and backdrop are bundled and can be swapped under
+    Settings > Art > "Chess: Saiyan Saga"; without them the pieces fall back
+    to round tokens with initials. `docs/CHESS_ART_BRIEF.md` has the prompts
+    they were made from. Themes live in `ui/games/ChessTheme.kt`, ready for
+    more boards.
   - **Zeni for how you play:** a win pays 30 / 60 / 120 / 200 by level and a
     draw a third of that; a game with no hints or take-backs adds 25%, mate
     within 30 moves adds 25%, and every enemy piece taken pays (pawn 1,
