@@ -75,6 +75,7 @@ import com.saiyanhabits.domain.games.ChessResult
 import com.saiyanhabits.domain.games.ChessRewards
 import com.saiyanhabits.domain.games.Move
 import com.saiyanhabits.domain.games.Piece
+import com.saiyanhabits.domain.games.Position
 import com.saiyanhabits.domain.games.fileOf
 import com.saiyanhabits.domain.games.rankOf
 import com.saiyanhabits.domain.games.squareName
@@ -221,17 +222,33 @@ fun ChessScreen(onBack: () -> Unit) {
         save()
     }
 
+    fun castleLine(kingSq: Int, rookSq: Int): String {
+        val king = theme.character(game.position[kingSq]).name
+        val rook = theme.character(game.position[rookSq]).name
+        return "Ho ho! $king ducks in behind $rook. Safety first, that's how you live to be my age."
+    }
+
     fun tap(sq: Int) {
         if (over || thinking || !game.position.whiteToMove) return
         hint = null
         val piece = game.position[sq]
         val from = selected
         if (from != null) {
+            // King picked up, then its own rook tapped: castle that way.
+            game.position.castleToward(from, sq)?.let { castle ->
+                say = castleLine(from, sq)
+                game = game.play(castle)
+                selected = null
+                save()
+                sounds?.play(SoundKey.CHECK_OFF, 0.4f)
+                return
+            }
             val moves = game.position.legalMoves().filter { it.from == from && it.to == sq }
             when {
                 moves.size > 1 -> { promoting = moves; return }
                 moves.size == 1 -> {
                     val capture = piece != 0
+                    game.position.rookHop(moves.single())?.let { (rookSq, _) -> say = castleLine(from, rookSq) }
                     game = game.play(moves.single())
                     selected = null
                     save()
@@ -323,8 +340,12 @@ fun ChessScreen(onBack: () -> Unit) {
                     ) { Text("Hint") }
                     DbzSecondaryButton(onClick = { confirmResign = true }, enabled = !thinking, modifier = Modifier.weight(1f)) { Text("Resign") }
                 }
+                val castleRooks = castleRooks(game.position, selected)
                 Text(
-                    if (hints + takeBacks == 0) {
+                    if (castleRooks.isNotEmpty()) {
+                        val rooks = castleRooks.joinToString(" or ") { "the ${theme.character(game.position[it]).name} on ${squareName(it)}" }
+                        "To castle, tap $rooks (or the glowing square beside the king)."
+                    } else if (hints + takeBacks == 0) {
                         "No hints or take-backs so far: a clean win pays +${GameConfig.CHESS_CLEAN_BONUS_PERCENT}%."
                     } else {
                         "Hints or take-backs used, so no clean-game bonus this time."
@@ -506,12 +527,17 @@ private fun TeamBar(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, good: Bool
  * the last move and the selected piece lit up, glowing orbs where it can go,
  * pieces that slide, and a burst where a piece is taken.
  */
+/** With the king picked up: the corner rooks it can castle toward right now. */
+private fun castleRooks(position: Position, selected: Int?): List<Int> =
+    selected?.let { s -> listOf(s + 3, s - 4).filter { it in 0..63 && position.castleToward(s, it) != null } }.orEmpty()
+
 @Composable
 private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: ChessGame, selected: Int?, hint: Move?, onTap: (Int) -> Unit) {
     val position = game.position
     val targets = remember(position, selected) {
         selected?.let { s -> position.legalMoves().filter { it.from == s }.map { it.to }.toSet() }.orEmpty()
     }
+    val castleRooks = remember(position, selected) { castleRooks(position, selected) }
     val last = game.moves.lastOrNull()
     val checkedKing = if (position.inCheck()) position.kingSquare(position.whiteToMove) else -1
     val measurer = rememberTextMeasurer()
@@ -521,6 +547,7 @@ private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: 
     val burst = remember { Animatable(1f) }
     var seenMoves by remember { mutableIntStateOf(game.moves.size) }
     var burstSquare by remember { mutableIntStateOf(-1) }
+    var rookHop by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     LaunchedEffect(game.moves.size) {
         val forward = game.moves.size > seenMoves
         seenMoves = game.moves.size
@@ -529,6 +556,7 @@ private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: 
             return@LaunchedEffect
         }
         val before = game.takeBack(1).position
+        rookHop = before.rookHop(last)
         val moved = before[last.from]
         val took = before[last.to] != 0 || (abs(moved) == Piece.PAWN && fileOf(last.from) != fileOf(last.to))
         if (took) {
@@ -587,9 +615,16 @@ private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: 
             for (sq in 0 until 64) {
                 val piece = position[sq]
                 if (piece == 0) continue
-                val sliding = last != null && sq == last.to && slide.value < 1f
-                val dx = if (sliding) (fileOf(last!!.from) - fileOf(sq)) * (1 - slide.value) else 0f
-                val dy = if (sliding) (rankOf(sq) - rankOf(last!!.from)) * (1 - slide.value) else 0f
+                // The piece that moved slides in from where it was; when castling, so does the rook.
+                val hop = rookHop
+                val cameFrom = when {
+                    slide.value >= 1f || last == null -> -1
+                    sq == last.to -> last.from
+                    hop != null && sq == hop.second -> hop.first
+                    else -> -1
+                }
+                val dx = if (cameFrom >= 0) (fileOf(cameFrom) - fileOf(sq)) * (1 - slide.value) else 0f
+                val dy = if (cameFrom >= 0) (rankOf(sq) - rankOf(cameFrom)) * (1 - slide.value) else 0f
                 ChessToken(
                     piece,
                     theme,
@@ -609,6 +644,12 @@ private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: 
                     val center = Offset(fileOf(sq) * c + c / 2, (7 - rankOf(sq)) * c + c / 2)
                     drawCircle(Color(0xFF7FE3FF), c * 0.47f, center, style = Stroke(3.dp.toPx()))
                     drawCircle(Color(0x887FE3FF), c * 0.5f, center, style = Stroke(5.dp.toPx()))
+                }
+                // Rooks the king can castle toward: a gold ring with a small orb.
+                for (sq in castleRooks) {
+                    val center = Offset(fileOf(sq) * c + c / 2, (7 - rankOf(sq)) * c + c / 2)
+                    drawCircle(Color(0xFFFFC21A), c * 0.46f, center, style = Stroke(3.dp.toPx()))
+                    drawCircle(Color(0x88FFC21A), c * 0.5f, center, style = Stroke(4.dp.toPx()))
                 }
                 for (sq in targets) {
                     val center = Offset(fileOf(sq) * c + c / 2, (7 - rankOf(sq)) * c + c / 2)

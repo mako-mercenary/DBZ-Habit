@@ -4,8 +4,11 @@ import com.saiyanhabits.domain.games.ChessAi
 import com.saiyanhabits.domain.games.ChessGame
 import com.saiyanhabits.domain.games.ChessLevel
 import com.saiyanhabits.domain.games.ChessResult
+import com.saiyanhabits.domain.games.Move
+import com.saiyanhabits.domain.games.Piece
 import com.saiyanhabits.domain.games.Position
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
@@ -118,5 +121,54 @@ class ChessTest {
             assertTrue(m in g.position.legalMoves())
             g = g.play(m)
         }
+    }
+
+    // Castling by tapping the rook (e1 = 4, h1 = 7, a1 = 0, g1 = 6, c1 = 2, f1 = 5, d1 = 3).
+
+    @Test
+    fun `tapping the corner rook castles toward it`() {
+        val p = Position.fromFen("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1")
+        assertEquals(Move(4, 6), p.castleToward(4, 7))
+        assertEquals(Move(4, 2), p.castleToward(4, 0))
+        val after = p.play(p.castleToward(4, 7)!!)
+        assertEquals(Piece.KING, after[6])
+        assertEquals(Piece.ROOK, after[5])
+        assertEquals(0, after[7])
+    }
+
+    @Test
+    fun `black castles toward its rook too`() {
+        val p = Position.fromFen("r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1")
+        assertEquals(Move(60, 62), p.castleToward(60, 63))
+        assertEquals(Move(60, 58), p.castleToward(60, 56))
+    }
+
+    @Test
+    fun `no castling by rook when it is not allowed`() {
+        // Pieces in the way.
+        assertNull(Position.start().castleToward(4, 7))
+        // Rights lost.
+        assertNull(Position.fromFen("4k3/8/8/8/8/8/8/R3K2R w - - 0 1").castleToward(4, 7))
+        // In check.
+        assertNull(Position.fromFen("4r1k1/8/8/8/8/8/8/R3K2R w KQ - 0 1").castleToward(4, 7))
+        // Passing through an attacked square (f1).
+        assertNull(Position.fromFen("5rk1/8/8/8/8/8/8/R3K2R w KQ - 0 1").castleToward(4, 7))
+        // Queen side still fine there.
+        assertEquals(Move(4, 2), Position.fromFen("5rk1/8/8/8/8/8/8/R3K2R w KQ - 0 1").castleToward(4, 0))
+        // A rook that is not in the corner, or not a rook at all.
+        assertNull(Position.fromFen("4k3/8/8/8/8/8/8/4KR2 w - - 0 1").castleToward(4, 5))
+        assertNull(Position.fromFen("4k3/8/8/8/8/8/8/R3K1NR w KQ - 0 1").castleToward(4, 6))
+    }
+
+    @Test
+    fun `the rook hop is known for castling moves only`() {
+        val p = Position.fromFen("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1")
+        assertEquals(7 to 5, p.rookHop(Move(4, 6)))
+        assertEquals(0 to 3, p.rookHop(Move(4, 2)))
+        assertNull(p.rookHop(Move(4, 5)))
+        assertNull(p.rookHop(Move(7, 5)))
+        val b = Position.fromFen("r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1")
+        assertEquals(63 to 61, b.rookHop(Move(60, 62)))
+        assertEquals(56 to 59, b.rookHop(Move(60, 58)))
     }
 }

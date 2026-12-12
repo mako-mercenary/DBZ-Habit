@@ -54,6 +54,27 @@ class Position(
 
     fun kingSquare(white: Boolean): Int = board.indexOfFirst { it == if (white) Piece.KING else -Piece.KING }
 
+    /**
+     * With the king on [kingSq] picked up, tapping its own corner rook on
+     * [rookSq] means "castle that way": the legal castling move, or null.
+     */
+    fun castleToward(kingSq: Int, rookSq: Int): Move? {
+        val king = board[kingSq]
+        if (abs(king) != Piece.KING || board[rookSq] != (if (king > 0) Piece.ROOK else -Piece.ROOK)) return null
+        val to = when (rookSq) {
+            kingSq + 3 -> kingSq + 2
+            kingSq - 4 -> kingSq - 2
+            else -> return null
+        }
+        return legalMoves().firstOrNull { it.from == kingSq && it.to == to }
+    }
+
+    /** When [move] castles in this position, the rook's hop as (from, to); otherwise null. */
+    fun rookHop(move: Move): Pair<Int, Int>? {
+        if (abs(board[move.from]) != Piece.KING || abs(move.to - move.from) != 2) return null
+        return if (move.to > move.from) (move.to + 1) to (move.to - 1) else (move.to - 2) to (move.to + 1)
+    }
+
     /** True when [sq] is attacked by the side [byWhite]. */
     fun attacked(sq: Int, byWhite: Boolean): Boolean {
         val f = fileOf(sq)
