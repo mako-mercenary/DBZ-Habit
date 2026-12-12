@@ -411,7 +411,11 @@ without replacing check-offs.
     Roshi plays the Saiyan invaders (black: Vegeta king, Nappa queen, Great
     Ape rooks, Raditz bishops, Saiyan space pods as knights, Saibamen pawns). Each
     piece is a painted figurine on a gold-rimmed (heroes) or black (villains)
-    base, with the chess symbol in a badge. Pieces slide, captures burst, a
+    base. The game screen is laid out like a classic phone chess app: Roshi
+    in a speech bubble, a slim row for each side, the board edge to edge with
+    calm stone squares and coordinates in the corners, dots where a piece can
+    go and rings round what it can take, and Resign / Hint / Take back as
+    icons along the bottom. Pieces slide, captures burst, a
     king in check glows red, and each side's strip shows the enemies it has
     defeated and who's ahead. To castle, pick up the king and tap the rook
     (it gets a gold ring) or the orb two squares over; the rook slides across

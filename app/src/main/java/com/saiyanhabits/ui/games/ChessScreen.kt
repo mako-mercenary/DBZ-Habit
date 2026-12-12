@@ -1,5 +1,16 @@
 package com.saiyanhabits.ui.games
 
+import com.saiyanhabits.R
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Path
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -260,35 +271,74 @@ fun ChessScreen(onBack: () -> Unit) {
         selected = if (piece > 0) sq else null
     }
 
+    fun takeBack() {
+        // Back to your previous turn: your move and Roshi's reply.
+        val back = if (game.position.whiteToMove) 2 else 1
+        if (game.moves.size >= back) {
+            game = game.takeBack(back)
+            takeBacks++
+            selected = null
+            hint = null
+            save()
+        }
+    }
+
+    fun askHint() {
+        scope.launch {
+            thinking = true
+            hint = withContext(Dispatchers.Default) { ChessAi.hint(game.position) }
+            thinking = false
+            hints++
+            save()
+            say = hint?.let {
+                val who = theme.character(game.position[it.from]).name
+                "Hmm. Try $who from ${squareName(it.from)} to ${squareName(it.to)}."
+            }
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
-        ChessBackdrop(theme, art)
-        SubScreen(title = "Chess with Roshi", onBack = onBack) {
+        ChessBackdrop(theme, art, dim = level != null)
+        SubScreen(
+            title = "Chess with Roshi",
+            onBack = onBack,
+            bottomBar = {
+                if (level != null && !over) {
+                    ChessActionBar(
+                        canResign = !thinking,
+                        canHint = !thinking && game.position.whiteToMove,
+                        canTakeBack = !thinking && game.moves.size >= 2,
+                        onResign = { confirmResign = true },
+                        onHint = ::askHint,
+                        onTakeBack = ::takeBack,
+                    )
+                }
+            },
+        ) {
             val chosen = level
             if (chosen == null) {
                 LevelPicker(theme, art, dialogue?.game?.firstOrNull(), paidToday, onPick = ::newGame)
                 return@SubScreen
             }
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                MentorPortrait(Mentor.ROSHI, Modifier.size(48.dp))
-                Column(Modifier.padding(start = 10.dp).weight(1f)) {
-                    Text("Roshi · ${chosen.title} · plays the ${theme.badTeam}", style = MaterialTheme.typography.titleSmall, color = SaiyanColors.Gold)
-                    Text(
-                        when {
-                            thinking -> "Thinking..."
-                            over -> ""
-                            game.position.inCheck() && game.position.whiteToMove -> "Check! ${theme.character(Piece.KING).name} is under attack."
-                            else -> say ?: if (game.position.whiteToMove) "Your move." else ""
-                        },
-                        color = Color.White,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+            RoshiBubble(
+                chosen,
+                when {
+                    thinking -> "Hmm, let me think..."
+                    over -> say ?: "Good game!"
+                    game.position.inCheck() && game.position.whiteToMove -> "Check! ${theme.character(Piece.KING).name} is under attack."
+                    else -> say ?: if (game.position.whiteToMove) "Your move." else "..."
+                },
+            )
 
-            TeamBar(theme, art, good = false, game = game, active = !game.position.whiteToMove && !over)
-            ThemedBoard(theme, art, game, selected, hint, onTap = ::tap)
-            TeamBar(theme, art, good = true, game = game, active = game.position.whiteToMove && !over)
+            PlayerStrip(theme, art, good = false, game = game, active = !game.position.whiteToMove && !over)
+            // Edge to edge, like a real board on the table.
+            ThemedBoard(
+                theme, art, game, selected, hint,
+                onTap = ::tap,
+                modifier = Modifier.requiredWidth(LocalConfiguration.current.screenWidthDp.dp),
+            )
+            PlayerStrip(theme, art, good = true, game = game, active = game.position.whiteToMove && !over)
 
             if (over) {
                 ResultPanel(
@@ -305,46 +355,11 @@ fun ChessScreen(onBack: () -> Unit) {
                     onNew = { level = null },
                 )
             } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    DbzSecondaryButton(
-                        onClick = {
-                            // Back to your previous turn: your move and Roshi's reply.
-                            val back = if (game.position.whiteToMove) 2 else 1
-                            if (game.moves.size >= back) {
-                                game = game.takeBack(back)
-                                takeBacks++
-                                selected = null
-                                hint = null
-                                save()
-                            }
-                        },
-                        enabled = !thinking && game.moves.size >= 2,
-                        modifier = Modifier.weight(1f),
-                    ) { Text("Take back") }
-                    DbzSecondaryButton(
-                        onClick = {
-                            scope.launch {
-                                thinking = true
-                                hint = withContext(Dispatchers.Default) { ChessAi.hint(game.position) }
-                                thinking = false
-                                hints++
-                                save()
-                                say = hint?.let {
-                                    val who = theme.character(game.position[it.from]).name
-                                    "Hmm. Try $who from ${squareName(it.from)} to ${squareName(it.to)}."
-                                }
-                            }
-                        },
-                        enabled = !thinking && game.position.whiteToMove,
-                        modifier = Modifier.weight(1f),
-                    ) { Text("Hint") }
-                    DbzSecondaryButton(onClick = { confirmResign = true }, enabled = !thinking, modifier = Modifier.weight(1f)) { Text("Resign") }
-                }
                 val castleRooks = castleRooks(game.position, selected)
                 Text(
                     if (castleRooks.isNotEmpty()) {
                         val rooks = castleRooks.joinToString(" or ") { "the ${theme.character(game.position[it]).name} on ${squareName(it)}" }
-                        "To castle, tap $rooks (or the glowing orb two squares from the king)."
+                        "To castle, tap $rooks (or the dot two squares from the king)."
                     } else if (hints + takeBacks == 0) {
                         "No hints or take-backs so far: a clean win pays +${GameConfig.CHESS_CLEAN_BONUS_PERCENT}%."
                     } else {
@@ -461,9 +476,50 @@ private fun CastRow(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, good: Bool
     }
 }
 
-/** One side's strip: its name, whose turn it is, and the enemies it has taken. */
+/** Roshi with a speech bubble, and the level he's playing at under his portrait. */
 @Composable
-private fun TeamBar(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, good: Boolean, game: ChessGame, active: Boolean) {
+private fun RoshiBubble(level: ChessLevel, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(contentAlignment = Alignment.BottomCenter) {
+            MentorPortrait(Mentor.ROSHI, Modifier.padding(bottom = 10.dp).size(64.dp))
+            Text(
+                level.title,
+                style = MaterialTheme.typography.labelMedium,
+                color = Color.White,
+                modifier = Modifier
+                    .background(Color(0xE6241812), RoundedCornerShape(6.dp))
+                    .padding(horizontal = 6.dp, vertical = 1.dp),
+            )
+        }
+        Spacer(Modifier.width(4.dp))
+        // The bubble's tail, pointing at Roshi.
+        Canvas(Modifier.size(width = 10.dp, height = 18.dp)) {
+            drawPath(
+                Path().apply {
+                    moveTo(size.width, 0f)
+                    lineTo(0f, size.height / 2)
+                    lineTo(size.width, size.height)
+                    close()
+                },
+                Color.White,
+            )
+        }
+        Box(
+            contentAlignment = Alignment.CenterStart,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 60.dp)
+                .background(Color.White, RoundedCornerShape(16.dp))
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+        ) {
+            Text(text, color = Color(0xFF2A2420), style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}
+
+/** One side, slim: who they are, whose turn it is, the enemies they've taken and their lead. */
+@Composable
+private fun PlayerStrip(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, good: Boolean, game: ChessGame, active: Boolean) {
     val position = game.position
     // What this side has taken: the other side's missing pieces.
     val taken = buildList {
@@ -484,55 +540,100 @@ private fun TeamBar(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, good: Bool
         n
     }
     val lead = takenPoints - lostPoints
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(
-                Brush.horizontalGradient(
-                    if (good) listOf(Color(0xCC0B1F5C), Color(0x660B1F5C)) else listOf(Color(0xCC4A0A0A), Color(0x664A0A0A)),
-                ),
-                RoundedCornerShape(10.dp),
-            )
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-    ) {
-        ChessToken(if (good) Piece.KING else -Piece.KING, theme, art, 34.dp)
-        Spacer(Modifier.width(8.dp))
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(38.dp)
+                .background(if (good) Color(0x33FFC21A) else Color(0x33FF5A3C), RoundedCornerShape(8.dp))
+                .border(2.dp, if (active) SaiyanColors.Gold else Color.Transparent, RoundedCornerShape(8.dp)),
+        ) {
+            ChessToken(if (good) Piece.KING else -Piece.KING, theme, art, 34.dp, onBoard = true)
+        }
+        Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                (if (good) "${theme.goodTeam} · you" else "${theme.badTeam} · Roshi").uppercase(),
-                style = MaterialTheme.typography.labelLarge,
+                if (good) "${theme.goodTeam} (you)" else "${theme.badTeam} (Roshi)",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
                 color = if (active) SaiyanColors.Gold else Color.White,
             )
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(20.dp)) {
                 if (taken.isEmpty()) {
-                    Text(if (active) "To move" else " ", style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
+                    Text(if (active) "To move" else "", style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
                 } else {
                     // Defeated enemies, overlapping a little.
-                    Box(Modifier.height(20.dp).width((taken.size * 11 + 9).dp)) {
+                    Box(Modifier.height(20.dp).width((taken.size * 12 + 8).dp)) {
                         taken.forEachIndexed { i, p ->
-                            ChessToken(p, theme, art, 20.dp, Modifier.offset(x = (i * 11).dp))
+                            ChessToken(p, theme, art, 20.dp, Modifier.offset(x = (i * 12).dp), onBoard = true)
                         }
                     }
                 }
                 if (lead > 0) Text("  +$lead", style = MaterialTheme.typography.labelLarge, color = SaiyanColors.Gold)
             }
         }
-        if (active) Text("●", color = SaiyanColors.Gold, fontSize = 18.sp)
     }
 }
 
-/**
- * The board: textured rock squares in a gold frame, coordinates on the edges,
- * the last move and the selected piece lit up, glowing orbs where it can go,
- * pieces that slide, and a burst where a piece is taken.
- */
+/** The bar along the bottom: icon buttons for resign, hint and take back. */
+@Composable
+private fun ChessActionBar(
+    canResign: Boolean,
+    canHint: Boolean,
+    canTakeBack: Boolean,
+    onResign: () -> Unit,
+    onHint: () -> Unit,
+    onTakeBack: () -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(Color(0xF2140D09))
+            .navigationBarsPadding()
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+    ) {
+        ActionItem(R.drawable.ic_flag, "Resign", canResign, onResign)
+        ActionItem(R.drawable.ic_hint, "Hint", canHint, onHint)
+        ActionItem(R.drawable.ic_undo, "Take back", canTakeBack, onTakeBack)
+    }
+}
+
+@Composable
+private fun RowScope.ActionItem(icon: Int, label: String, enabled: Boolean, onClick: () -> Unit) {
+    val tint = Color(0xFFD8CFC4).copy(alpha = if (enabled) 1f else 0.35f)
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .weight(1f)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(vertical = 6.dp),
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(28.dp))
+        Text(label, color = tint, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
 /** With the king picked up: the corner rooks it can castle toward right now. */
 private fun castleRooks(position: Position, selected: Int?): List<Int> =
     selected?.let { s -> listOf(s + 3, s - 4).filter { it in 0..63 && position.castleToward(s, it) != null } }.orEmpty()
 
+/**
+ * The board, laid out like a classic phone chess app: edge to edge, calm
+ * stone squares, coordinates tucked in the corners, the last move and the
+ * picked-up piece tinted, dots where it can go and rings round what it can
+ * take. Pieces slide, and a burst marks a capture.
+ */
 @Composable
-private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: ChessGame, selected: Int?, hint: Move?, onTap: (Int) -> Unit) {
+private fun ThemedBoard(
+    theme: ChessTheme,
+    art: Map<ArtKey, ImageBitmap>,
+    game: ChessGame,
+    selected: Int?,
+    hint: Move?,
+    onTap: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val position = game.position
     val targets = remember(position, selected) {
         selected?.let { s -> position.legalMoves().filter { it.from == s }.map { it.to }.toSet() }.orEmpty()
@@ -570,44 +671,35 @@ private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: 
         0.45f, 0.9f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "check",
     )
 
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .aspectRatio(1f)
-            .background(Brush.linearGradient(listOf(Color(0xFFFFF0A0), Color(0xFFF5B800), Color(0xFFB06A00), Color(0xFFF5B800))), RoundedCornerShape(10.dp))
-            .padding(5.dp)
-            .background(Color(0xFF3A2200), RoundedCornerShape(6.dp))
-            .padding(2.dp),
-    ) {
+    Box(modifier.aspectRatio(1f)) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val cell = maxWidth / 8
             Canvas(Modifier.fillMaxSize()) {
                 val c = size.width / 8
                 fun corner(sq: Int) = Offset(fileOf(sq) * c, (7 - rankOf(sq)) * c)
                 for (sq in 0 until 64) paintRockSquare(theme, sq, corner(sq), c)
+                // The last move and the picked-up piece: a warm yellow tint.
                 if (last != null) {
-                    for (sq in listOf(last.from, last.to)) drawRect(Color(0x66FFE066), corner(sq), Size(c, c))
+                    for (sq in listOf(last.from, last.to)) drawRect(Color(0x73F2D94E), corner(sq), Size(c, c))
                 }
                 if (hint != null) {
-                    for (sq in listOf(hint.from, hint.to)) drawRect(Color(0x888CFF6A), corner(sq), Size(c, c))
+                    for (sq in listOf(hint.from, hint.to)) drawRect(Color(0x8072C95A), corner(sq), Size(c, c))
                 }
-                selected?.let { sq ->
-                    val center = corner(sq) + Offset(c / 2, c / 2)
-                    drawRect(Brush.radialGradient(listOf(Color(0xCC7FE3FF), Color(0x337FE3FF)), center, c * 0.7f), corner(sq), Size(c, c))
-                }
+                selected?.let { sq -> drawRect(Color(0xA6F2D94E), corner(sq), Size(c, c)) }
                 if (checkedKing >= 0) {
                     val center = corner(checkedKing) + Offset(c / 2, c / 2)
                     drawCircle(Brush.radialGradient(listOf(Color(0xFFFF3B30).copy(alpha = pulse), Color.Transparent), center, c * 0.75f), c * 0.75f, center)
                 }
-                // Coordinates in the corners of the edge squares.
-                val style = TextStyle(color = theme.coordinates, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                // Coordinates in the corners of the edge squares, in the other square colour.
+                fun ink(sq: Int) = if ((rankOf(sq) + fileOf(sq)) % 2 == 1) theme.dark else theme.light
+                val inset = 3.dp.toPx()
                 for (f in 0..7) {
-                    val m = measurer.measure("${'a' + f}", style)
-                    drawText(m, topLeft = Offset(f * c + c - m.size.width - 2.dp.toPx(), 8 * c - m.size.height))
+                    val m = measurer.measure("${'a' + f}", TextStyle(color = ink(f), fontSize = 12.sp, fontWeight = FontWeight.Bold))
+                    drawText(m, topLeft = Offset(f * c + c - m.size.width - inset, 8 * c - m.size.height - 1.dp.toPx()))
                 }
                 for (r in 0..7) {
-                    val m = measurer.measure("${r + 1}", style)
-                    drawText(m, topLeft = Offset(2.dp.toPx(), (7 - r) * c + 1.dp.toPx()))
+                    val m = measurer.measure("${r + 1}", TextStyle(color = ink(r * 8), fontSize = 12.sp, fontWeight = FontWeight.Bold))
+                    drawText(m, topLeft = Offset(inset, (7 - r) * c + 1.dp.toPx()))
                 }
             }
 
@@ -634,29 +726,25 @@ private fun ThemedBoard(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, game: 
                         val px = cell.roundToPx()
                         IntOffset(((fileOf(sq) + dx) * px).roundToInt(), (((7 - rankOf(sq)) + dy) * px).roundToInt())
                     },
+                    onBoard = true,
                 )
             }
 
             // Where the selected piece can go, and the capture burst.
             Canvas(Modifier.fillMaxSize()) {
                 val c = size.width / 8
-                selected?.let { sq ->
-                    val center = Offset(fileOf(sq) * c + c / 2, (7 - rankOf(sq)) * c + c / 2)
-                    drawCircle(Color(0xFF7FE3FF), c * 0.47f, center, style = Stroke(3.dp.toPx()))
-                    drawCircle(Color(0x887FE3FF), c * 0.5f, center, style = Stroke(5.dp.toPx()))
-                }
-                // Rooks the king can castle toward: a gold ring with a small orb.
+                // Rooks the king can castle toward: a gold ring.
                 for (sq in castleRooks) {
                     val center = Offset(fileOf(sq) * c + c / 2, (7 - rankOf(sq)) * c + c / 2)
-                    drawCircle(Color(0xFFFFC21A), c * 0.46f, center, style = Stroke(3.dp.toPx()))
-                    drawCircle(Color(0x88FFC21A), c * 0.5f, center, style = Stroke(4.dp.toPx()))
+                    drawCircle(Color(0xD9FFB300), c * 0.44f, center, style = Stroke(c * 0.08f))
                 }
+                // Where the picked-up piece can go: a soft dot, or a ring round what it can take.
                 for (sq in targets) {
                     val center = Offset(fileOf(sq) * c + c / 2, (7 - rankOf(sq)) * c + c / 2)
                     if (position[sq] != 0) {
-                        drawCircle(Color(0xFFFF5A3C), c * 0.46f, center, style = Stroke(3.dp.toPx()))
+                        drawCircle(Color(0x47000000), c * 0.44f, center, style = Stroke(c * 0.08f))
                     } else {
-                        drawCircle(Brush.radialGradient(listOf(Color(0xFFFFF7C2), Color(0xFFFFC21A), Color(0x00FFC21A)), center, c * 0.2f), c * 0.2f, center)
+                        drawCircle(Color(0x38000000), c * 0.16f, center)
                     }
                 }
                 if (burstSquare >= 0 && burst.value < 1f) {

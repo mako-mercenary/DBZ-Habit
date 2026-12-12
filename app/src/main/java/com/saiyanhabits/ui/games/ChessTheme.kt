@@ -1,5 +1,9 @@
 package com.saiyanhabits.ui.games
 
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -85,10 +89,11 @@ object ChessThemes {
         title = "Saiyan Saga",
         goodTeam = "Z Fighters",
         badTeam = "Saiyan invaders",
-        light = Color(0xFFE2C394),
-        lightSpeck = Color(0xFFC9A26E),
-        dark = Color(0xFF9A5434),
-        darkSpeck = Color(0xFF7A3D22),
+        // Muted desert stone: calm enough that the figurines stand out on both.
+        light = Color(0xFFEDE2CC),
+        lightSpeck = Color(0xFFD9C8A8),
+        dark = Color(0xFFAD8E70),
+        darkSpeck = Color(0xFF977859),
         coordinates = Color(0xCC3A1A08),
         goodRing = listOf(Color(0xFFFFF0A0), Color(0xFFF5B800), Color(0xFFB06A00)),
         badRing = listOf(Color(0xFFFF8A80), Color(0xFFD32F2F), Color(0xFF5A0000)),
@@ -132,9 +137,43 @@ fun rememberChessArt(theme: ChessTheme): Map<ArtKey, ImageBitmap> {
     val version by art.version.collectAsStateWithLifecycle()
     val loaded by produceState(emptyMap<ArtKey, ImageBitmap>(), theme, version) {
         val keys = (theme.good.values + theme.bad.values).map { it.art } + theme.backdrop
-        value = keys.mapNotNull { k -> if (art.has(k)) art.image(k)?.let { k to it } else null }.toMap()
+        value = withContext(Dispatchers.Default) {
+            keys.mapNotNull { k ->
+                if (!art.has(k)) return@mapNotNull null
+                val image = art.image(k) ?: return@mapNotNull null
+                // Pieces are cropped to the figure, so each one fills its square.
+                k to if (k == theme.backdrop) image else trimTransparent(image)
+            }.toMap()
+        }
     }
     return loaded
+}
+
+/** [image] cropped to its visible (not fully transparent) pixels; unchanged if there are none. */
+private fun trimTransparent(image: ImageBitmap): ImageBitmap {
+    val bitmap = image.asAndroidBitmap()
+    val w = bitmap.width
+    val h = bitmap.height
+    val pixels = IntArray(w * h)
+    bitmap.getPixels(pixels, 0, w, 0, 0, w, h)
+    var left = w
+    var right = -1
+    var top = h
+    var bottom = -1
+    for (y in 0 until h) {
+        val row = y * w
+        for (x in 0 until w) {
+            if ((pixels[row + x] ushr 24) > 16) {
+                if (x < left) left = x
+                if (x > right) right = x
+                if (y < top) top = y
+                bottom = y
+            }
+        }
+    }
+    if (right < left || bottom < top) return image
+    if (left == 0 && top == 0 && right == w - 1 && bottom == h - 1) return image
+    return android.graphics.Bitmap.createBitmap(bitmap, left, top, right - left + 1, bottom - top + 1).asImageBitmap()
 }
 
 /**
@@ -143,14 +182,24 @@ fun rememberChessArt(theme: ChessTheme): Map<ArtKey, ImageBitmap> {
  * badge so you can always tell what it moves like.
  */
 @Composable
-fun ChessToken(piece: Int, theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, size: Dp, modifier: Modifier = Modifier) {
+fun ChessToken(piece: Int, theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, size: Dp, modifier: Modifier = Modifier, onBoard: Boolean = false) {
     val who = theme.character(piece)
     val good = piece > 0
     val ring = if (good) theme.goodRing else theme.badRing
     val portrait = art[who.art]
+    if (portrait != null && onBoard) {
+        // On the board a figurine stands on its square on its own, as large as fits, base down.
+        Image(
+            portrait,
+            who.name,
+            modifier.size(size).padding(start = size * 0.05f, end = size * 0.05f, top = size * 0.06f, bottom = size * 0.05f),
+            contentScale = ContentScale.Fit,
+            alignment = Alignment.BottomCenter,
+        )
+        return
+    }
     if (portrait != null) {
-        // A supplied figurine stands on the square: a glow in the side's colour
-        // under its base, the picture uncropped, and the chess symbol.
+        // Elsewhere: a glow in the side's colour under its base, and the chess symbol.
         Box(modifier.size(size), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {
                 val w = this.size.width
@@ -224,7 +273,7 @@ fun ChessToken(piece: Int, theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, siz
 
 /** Behind the chess screen: the supplied backdrop, or a painted wasteland at dusk. */
 @Composable
-fun ChessBackdrop(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, modifier: Modifier = Modifier) {
+fun ChessBackdrop(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, modifier: Modifier = Modifier, dim: Boolean = false) {
     val picture = art[theme.backdrop]
     Box(modifier.fillMaxSize()) {
         if (picture != null) {
@@ -232,7 +281,8 @@ fun ChessBackdrop(theme: ChessTheme, art: Map<ArtKey, ImageBitmap>, modifier: Mo
         } else {
             Canvas(Modifier.fillMaxSize()) { paintWasteland(theme) }
         }
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x99000000), Color(0x44000000), Color(0xAA000000)))))
+        val scrim = if (dim) listOf(Color(0xCC0A0604), Color(0xB30A0604), Color(0xE60A0604)) else listOf(Color(0x99000000), Color(0x44000000), Color(0xAA000000))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(scrim)))
     }
 }
 
@@ -279,15 +329,18 @@ fun DrawScope.paintRockSquare(theme: ChessTheme, sq: Int, topLeft: Offset, cell:
     val base = if (light) theme.light else theme.dark
     val speck = if (light) theme.lightSpeck else theme.darkSpeck
     drawRect(base, topLeft, Size(cell, cell))
+    // A soft inset edge, like a set-in tile.
+    val inset = cell * 0.035f
     drawRect(
-        Brush.linearGradient(listOf(Color.White.copy(alpha = 0.10f), Color.Transparent, Color.Black.copy(alpha = 0.12f)), topLeft, Offset(topLeft.x + cell, topLeft.y + cell)),
-        topLeft,
-        Size(cell, cell),
+        Color.White.copy(alpha = if (light) 0.35f else 0.14f),
+        Offset(topLeft.x + inset, topLeft.y + inset),
+        Size(cell - 2 * inset, cell - 2 * inset),
+        style = androidx.compose.ui.graphics.drawscope.Stroke(cell * 0.02f),
     )
     val rnd = Random(sq * 7919 + 13)
-    repeat(10) {
-        val r = cell * (0.015f + rnd.nextFloat() * 0.03f)
-        drawCircle(speck.copy(alpha = 0.55f), r, Offset(topLeft.x + rnd.nextFloat() * cell, topLeft.y + rnd.nextFloat() * cell))
+    repeat(8) {
+        val r = cell * (0.012f + rnd.nextFloat() * 0.022f)
+        drawCircle(speck.copy(alpha = 0.35f), r, Offset(topLeft.x + rnd.nextFloat() * cell, topLeft.y + rnd.nextFloat() * cell))
     }
     if (rnd.nextFloat() < 0.35f) {
         var x = topLeft.x + rnd.nextFloat() * cell
@@ -295,7 +348,7 @@ fun DrawScope.paintRockSquare(theme: ChessTheme, sq: Int, topLeft: Offset, cell:
         repeat(3) {
             val nx = (x + (rnd.nextFloat() - 0.5f) * cell * 0.4f).coerceIn(topLeft.x, topLeft.x + cell)
             val ny = (y + cell * (0.15f + rnd.nextFloat() * 0.2f)).coerceAtMost(topLeft.y + cell)
-            drawLine(speck.copy(alpha = 0.7f), Offset(x, y), Offset(nx, ny), strokeWidth = cell * 0.018f, cap = StrokeCap.Round)
+            drawLine(speck.copy(alpha = 0.45f), Offset(x, y), Offset(nx, ny), strokeWidth = cell * 0.01f, cap = StrokeCap.Round)
             x = nx
             y = ny
         }
