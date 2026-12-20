@@ -1,5 +1,6 @@
 package com.saiyanhabits.ui.kids
 
+import com.saiyanhabits.GameConfig
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -71,7 +72,14 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.random.Random
 
-private enum class KidsTab(val label: String) { TODAY("Today"), RAINY("Rainy day"), PROJECTS("Projects"), MOMENTS("Moments"), DAD("Dad wins") }
+private enum class KidsTab(val label: String, val playIdea: Boolean = false) {
+    TODAY("Today", playIdea = true), RAINY("Rainy day", playIdea = true), PROJECTS("Projects"), MOMENTS("Moments"), DAD("Dad wins");
+
+    companion object {
+        /** The tabs on show: the play-idea ones only while they're switched on. */
+        val shown: List<KidsTab> get() = entries.filter { !it.playIdea || GameConfig.KIDS_PLAY_IDEAS_OPEN }
+    }
+}
 
 private fun ages(kids: List<Kid>): List<Int> {
     val now = YearMonth.now()
@@ -85,7 +93,7 @@ fun KidsScreen(onBack: () -> Unit, onOpenTodos: () -> Unit) {
     val app = LocalContext.current.applicationContext as SaiyanApp
     val book by produceState<KidsBook?>(null) { value = app.kidsRepository.book() }
     val kids by app.prefs.kids.collectAsStateWithLifecycle()
-    var tab by remember { mutableStateOf(KidsTab.TODAY) }
+    var tab by remember { mutableStateOf(KidsTab.shown.first()) }
     var editingKids by remember { mutableStateOf(false) }
     if (editingKids) KidsEditor(kids, onDone = { app.prefs.setKids(it); editingKids = false }, onCancel = { editingKids = false })
     SubScreen(title = "Kids & projects", onBack = onBack) {
@@ -95,7 +103,11 @@ fun KidsScreen(onBack: () -> Unit, onOpenTodos: () -> Unit) {
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    b.intro.getOrNull((LocalDate.now().toEpochDay() % b.intro.size.coerceAtLeast(1)).toInt()) ?: "",
+                    if (!GameConfig.KIDS_PLAY_IDEAS_OPEN) {
+                        "Projects to build together, the moments worth keeping, and your wins. Let's get to work."
+                    } else {
+                        b.intro.getOrNull((LocalDate.now().toEpochDay() % b.intro.size.coerceAtLeast(1)).toInt()) ?: ""
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White,
                 )
@@ -108,7 +120,7 @@ fun KidsScreen(onBack: () -> Unit, onOpenTodos: () -> Unit) {
             TextButton(onClick = { editingKids = true }) { Text("Edit") }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            KidsTab.entries.forEach { t -> FilterChip(selected = tab == t, onClick = { tab = t }, label = { Text(t.label) }) }
+            KidsTab.shown.forEach { t -> FilterChip(selected = tab == t, onClick = { tab = t }, label = { Text(t.label) }) }
         }
         when (tab) {
             KidsTab.TODAY -> TodayIdeas(b, kids)
@@ -396,11 +408,16 @@ fun KidsHomeCard(onClick: () -> Unit) {
             MentorPortrait(Mentor.BULMA, Modifier.size(44.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                TabLabel("Play ideas")
-                kids.forEachIndexed { i, k ->
-                    KidsRules.ideaOfDay(b.ideas, ageList[i], today, i)?.let { idea ->
-                        Text("${k.name}: ${idea.title} (${idea.minutes} min)", style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 1)
+                if (GameConfig.KIDS_PLAY_IDEAS_OPEN) {
+                    TabLabel("Play ideas")
+                    kids.forEachIndexed { i, k ->
+                        KidsRules.ideaOfDay(b.ideas, ageList[i], today, i)?.let { idea ->
+                            Text("${k.name}: ${idea.title} (${idea.minutes} min)", style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 1)
+                        }
                     }
+                } else {
+                    TabLabel("Kids & projects")
+                    Text("Projects, moments and wins with the kids.", style = MaterialTheme.typography.bodyMedium, color = Color.White)
                 }
             }
         }

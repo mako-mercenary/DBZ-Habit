@@ -22,6 +22,17 @@ Fully offline: no accounts, no backend, no ads, no analytics.
 | 13 | Card battles | Done |
 | 14 | Weight tracker with Goku | Done |
 
+### Switched off
+
+Three areas are hidden for now. Nothing behind them is deleted, and each one
+comes back by setting its switch to `true` in `GameConfig.kt` and rebuilding:
+
+| Switch | What it hides |
+|---|---|
+| `GAMES_OPEN` | The mini games: the games button on the home screen and the Train buttons on Roshi's and Vegeta's pages, so chess and the gravity-room sparring. Piccolo's morning meditation stays. |
+| `SHOP_OPEN` | The Shop tab (card packs, songs and the book stall). Books you own stay in the library, reached from Piccolo's page. |
+| `KIDS_PLAY_IDEAS_OPEN` | Bulma's play ideas: the Today and Rainy day tabs and the ideas on the home card. Kids & projects still has Projects, Moments and the wins. |
+
 ## Build
 
 Needs a JDK (17 or newer) and the Android SDK (platform 37, build-tools 37.0.0).

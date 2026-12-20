@@ -23,4 +23,16 @@ class MiniGameRulesTest {
         assertEquals(MiniGame.RHYTHM, MiniGame.of(Mentor.VEGETA))
         for (mentor in Mentor.entries) MiniGame.of(mentor)?.let { assertEquals(mentor, it.mentor) }
     }
+
+    @Test
+    fun `mentor pages offer games only while they're switched on, and meditation always`() {
+        assertEquals(MiniGame.MEDITATION, MiniGame.onPage(Mentor.PICCOLO))
+        assertEquals(true, MiniGame.canOpen(MiniGame.MEDITATION))
+        assertEquals(false, MiniGame.canOpen(MiniGame.FISHING))
+        assertEquals(false, MiniGame.canOpen(MiniGame.HOVER_BIKE))
+        for (game in listOf(MiniGame.CHESS, MiniGame.RHYTHM)) {
+            assertEquals(GameConfig.GAMES_OPEN, MiniGame.canOpen(game))
+            assertEquals(if (GameConfig.GAMES_OPEN) game else null, MiniGame.onPage(game.mentor))
+        }
+    }
 }

@@ -178,8 +178,10 @@ fun HomeScreen(
                     outlineWidth = 4.dp,
                     modifier = Modifier.weight(1f).padding(start = 4.dp),
                 )
-                IconButton(onClick = onOpenGames) {
-                    Icon(painterResource(R.drawable.ic_games), contentDescription = "Mini games", tint = Color.White)
+                if (com.saiyanhabits.GameConfig.GAMES_OPEN) {
+                    IconButton(onClick = onOpenGames) {
+                        Icon(painterResource(R.drawable.ic_games), contentDescription = "Mini games", tint = Color.White)
+                    }
                 }
                 IconButton(onClick = onOpenHistory) {
                     Icon(painterResource(R.drawable.ic_history), contentDescription = "History", tint = Color.White)

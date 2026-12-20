@@ -8,6 +8,18 @@ package com.saiyanhabits
  */
 object GameConfig {
 
+    // ---- Areas switched off ----
+    // Set one to true and rebuild to bring it back; nothing behind them is deleted.
+
+    /** The mini games (chess with Roshi, Vegeta's gravity-room sparring): the home games button and the mentor pages' Train buttons. Piccolo's meditation stays. */
+    const val GAMES_OPEN = false
+
+    /** The Capsule Corp shop tab (card packs, songs, the book stall). */
+    const val SHOP_OPEN = false
+
+    /** Bulma's play ideas for the kids (the Today and Rainy day tabs, and the ideas on the home card). Projects, moments and wins stay. */
+    const val KIDS_PLAY_IDEAS_OPEN = false
+
     // ---- Power level ----
 
     /** Power level of a brand new fighter. */

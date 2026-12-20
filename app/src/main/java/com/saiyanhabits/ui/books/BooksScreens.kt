@@ -269,12 +269,12 @@ fun LibraryScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     val books by produceState(emptyList<Book>()) { value = repo.books() }
     SubScreen(title = "Library", onBack = onBack) {
         Text(
-            "${owned.size} of ${books.size} books found. ${owned.count { it.finishedAtMillis != null }} read. New books turn up in the shop each day.",
+            "${owned.size} of ${books.size} books found. ${owned.count { it.finishedAtMillis != null }} read." + if (com.saiyanhabits.GameConfig.SHOP_OPEN) " New books turn up in the shop each day." else "",
             style = MaterialTheme.typography.bodyMedium,
             color = SaiyanColors.TextDim,
         )
         val mine = books.filter { b -> owned.any { it.bookId == b.id } }
-        if (mine.isEmpty()) Text("Your shelf is empty. The shop has three books a day.", color = Color.White)
+        if (mine.isEmpty()) Text(if (com.saiyanhabits.GameConfig.SHOP_OPEN) "Your shelf is empty. The shop has three books a day." else "Your shelf is empty.", color = Color.White)
         val reading = mine.filter { b -> owned.first { it.bookId == b.id }.let { it.finishedAtMillis == null && it.furthestPage >= 0 } }
         val unread = mine.filter { b -> owned.first { it.bookId == b.id }.furthestPage < 0 }
         val read = mine.filter { b -> owned.first { it.bookId == b.id }.finishedAtMillis != null }

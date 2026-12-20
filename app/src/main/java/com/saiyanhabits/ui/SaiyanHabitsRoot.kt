@@ -174,6 +174,12 @@ private enum class Tab(val route: String, val label: String, @DrawableRes val ic
     CARDS(Routes.CARDS, "Cards", R.drawable.ic_cards),
     BONDS(Routes.BONDS, "Bonds", R.drawable.ic_bonds),
     SHOP(Routes.SHOP, "Shop", R.drawable.ic_shop),
+    ;
+
+    companion object {
+        /** The tabs in the bar right now: the shop only while it's switched on. */
+        val shown: List<Tab> get() = entries.filter { it != SHOP || GameConfig.SHOP_OPEN }
+    }
 }
 
 @Composable
@@ -320,9 +326,9 @@ fun SaiyanHabitsRoot() {
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = { SnackbarHost(snackbars) },
             bottomBar = {
-                if (Tab.entries.any { it.route == currentRoute }) {
+                if (Tab.shown.any { it.route == currentRoute }) {
                     DbzNavBar(
-                        Tab.entries.map { tab ->
+                        Tab.shown.map { tab ->
                             NavItem(
                                 label = tab.label,
                                 icon = tab.icon,
@@ -495,7 +501,9 @@ fun SaiyanHabitsRoot() {
                     com.saiyanhabits.ui.duel.DdQuickScreen(onBack = { navController.popBackStack(Routes.DUEL, inclusive = true) })
                 }
                 composable(Routes.SHOP) {
-                    com.saiyanhabits.ui.shop.ShopScreen(onOpenLibrary = { navController.navigate(Routes.LIBRARY) })
+                    if (GameConfig.SHOP_OPEN) {
+                        com.saiyanhabits.ui.shop.ShopScreen(onOpenLibrary = { navController.navigate(Routes.LIBRARY) })
+                    }
                 }
                 composable(Routes.LIBRARY) {
                     com.saiyanhabits.ui.books.LibraryScreen(
@@ -532,6 +540,7 @@ fun SaiyanHabitsRoot() {
                     )
                 }
                 composable(Routes.GAMES) {
+                    if (!GameConfig.GAMES_OPEN) return@composable
                     val bests by app.gameRepository.bests.collectAsStateWithLifecycle(initialValue = emptyMap())
                     com.saiyanhabits.ui.games.GamesScreen(
                         bests = bests,
@@ -542,6 +551,7 @@ fun SaiyanHabitsRoot() {
                 composable(Routes.GAME) { entry ->
                     val name = entry.arguments?.getString(Routes.GAME_ARG)
                     val game = com.saiyanhabits.domain.MiniGame.entries.firstOrNull { it.name == name } ?: return@composable
+                    if (!com.saiyanhabits.domain.MiniGame.canOpen(game)) return@composable
                     com.saiyanhabits.ui.games.GameHost(
                         game = game,
                         onBack = { navController.popBackStack(Routes.GAME, inclusive = true) },

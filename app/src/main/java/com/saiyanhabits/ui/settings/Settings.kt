@@ -347,9 +347,11 @@ private fun MusicSettingsSection() {
                 Text("Main menu", style = MaterialTheme.typography.titleMedium)
                 Text(names(settings.menuSongs).ifEmpty { "No songs picked" }, style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
                 TextButton(onClick = { picking = "menu" }) { Text("Choose songs") }
-                Text("Shop", style = MaterialTheme.typography.titleMedium)
-                Text(names(settings.shopSongs).ifEmpty { "Same as the main menu" }, style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
-                TextButton(onClick = { picking = "shop" }) { Text("Choose songs") }
+                if (com.saiyanhabits.GameConfig.SHOP_OPEN) {
+                    Text("Shop", style = MaterialTheme.typography.titleMedium)
+                    Text(names(settings.shopSongs).ifEmpty { "Same as the main menu" }, style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
+                    TextButton(onClick = { picking = "shop" }) { Text("Choose songs") }
+                }
             }
         }
     }
@@ -373,7 +375,7 @@ private fun MusicSettingsSection() {
                             Text(song.title, modifier = Modifier.padding(start = 8.dp))
                         }
                     }
-                    Text("More songs are in the shop.", style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
+                    if (com.saiyanhabits.GameConfig.SHOP_OPEN) Text("More songs are in the shop.", style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
                 }
             },
             confirmButton = {

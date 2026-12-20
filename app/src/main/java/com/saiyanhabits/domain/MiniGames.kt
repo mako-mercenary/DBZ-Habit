@@ -27,7 +27,11 @@ enum class MiniGame(
         fun of(mentor: Mentor): MiniGame? = entries.firstOrNull { it.mentor == mentor && it.listed }
 
         /** What a mentor's page offers to do: their game, or Piccolo's meditation. */
-        fun onPage(mentor: Mentor): MiniGame? = of(mentor) ?: if (mentor == Mentor.PICCOLO) MEDITATION else null
+        fun onPage(mentor: Mentor): MiniGame? =
+            (if (com.saiyanhabits.GameConfig.GAMES_OPEN) of(mentor) else null) ?: if (mentor == Mentor.PICCOLO) MEDITATION else null
+
+        /** Whether [game] can be opened now: meditation always, the others only while games are switched on. */
+        fun canOpen(game: MiniGame): Boolean = game == MEDITATION || (com.saiyanhabits.GameConfig.GAMES_OPEN && game.listed)
     }
 }
 
