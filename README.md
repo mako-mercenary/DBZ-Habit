@@ -24,13 +24,14 @@ Fully offline: no accounts, no backend, no ads, no analytics.
 
 ### Switched off
 
-Three areas are hidden for now. Nothing behind them is deleted, and each one
+Four areas are hidden for now. Nothing behind them is deleted, and each one
 comes back by setting its switch to `true` in `GameConfig.kt` and rebuilding:
 
 | Switch | What it hides |
 |---|---|
 | `GAMES_OPEN` | The mini games: the games button on the home screen and the Train buttons on Roshi's and Vegeta's pages, so chess and the gravity-room sparring. Piccolo's morning meditation stays. |
 | `SHOP_OPEN` | The Shop tab (card packs, songs and the book stall). Books you own stay in the library, reached from Piccolo's page. |
+| `CARDS_OPEN` | The Cards tab: card battles, the Dragon Road, quick duels and the tournament. Your collection is kept. |
 | `KIDS_PLAY_IDEAS_OPEN` | Bulma's play ideas: the Today and Rainy day tabs and the ideas on the home card. Kids & projects still has Projects, Moments and the wins. |
 
 ## Build
@@ -575,7 +576,7 @@ until then books get plain cloth covers and pages skip the pictures.
 ## Background music
 
 Off by default. In Settings, under Music: switch it on, set its volume, and
-choose songs (from those you own) for the main menu and, separately, the
+choose songs (any song in the game, bought or not) for the main menu and, separately, the
 shop. Pick one song to repeat it, or several to play them in turn; with no
 shop songs picked, the shop plays the menu's. It plays everywhere outside the
 games, pauses while a shop preview plays, and stops when the app is out of

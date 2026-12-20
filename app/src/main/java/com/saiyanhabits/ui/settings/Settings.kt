@@ -314,14 +314,15 @@ private fun Modifier.settingToggle(checked: Boolean, onChange: (Boolean) -> Unit
 
 /**
  * Background music outside the games: on or off, its volume, and the songs for
- * the main menu and the shop, from the songs you own. One song repeats;
+ * the main menu and the shop, from every song in the game. One song repeats;
  * several play in turn.
  */
 @Composable
 private fun MusicSettingsSection() {
     val app = androidx.compose.ui.platform.LocalContext.current.applicationContext as com.saiyanhabits.SaiyanApp
     val settings by app.prefs.music.collectAsStateWithLifecycle()
-    val owned by app.shopRepository.ownedSongs.collectAsStateWithLifecycle(initialValue = emptyList())
+    // Every song can be background music, bought or not.
+    val owned by app.shopRepository.musicSongs.collectAsStateWithLifecycle(initialValue = emptyList())
     var picking by remember { mutableStateOf<String?>(null) }
     SectionLabel("Music")
     SwitchRow(
@@ -329,7 +330,7 @@ private fun MusicSettingsSection() {
         detail = "Plays outside the games. Pick one song to repeat it, or several to play them in turn.",
         checked = settings.on,
         onChange = { on ->
-            // Switching on with nothing picked starts with the first song you own.
+            // Switching on with nothing picked starts with the first song.
             val menu = if (on && settings.menuSongs.isEmpty()) owned.take(1).map { it.file } else settings.menuSongs
             app.prefs.setMusic(settings.copy(on = on, menuSongs = menu))
         },
@@ -375,7 +376,6 @@ private fun MusicSettingsSection() {
                             Text(song.title, modifier = Modifier.padding(start = 8.dp))
                         }
                     }
-                    if (com.saiyanhabits.GameConfig.SHOP_OPEN) Text("More songs are in the shop.", style = MaterialTheme.typography.bodySmall, color = SaiyanColors.TextDim)
                 }
             },
             confirmButton = {

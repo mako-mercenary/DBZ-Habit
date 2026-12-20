@@ -17,6 +17,9 @@ object GameConfig {
     /** The Capsule Corp shop tab (card packs, songs, the book stall). */
     const val SHOP_OPEN = false
 
+    /** The Cards tab: card battles, the Dragon Road, quick duels and the tournament. */
+    const val CARDS_OPEN = false
+
     /** Bulma's play ideas for the kids (the Today and Rainy day tabs, and the ideas on the home card). Projects, moments and wins stay. */
     const val KIDS_PLAY_IDEAS_OPEN = false
 

@@ -34,7 +34,7 @@ class MusicPlayer(
 
     init {
         scope.launch {
-            combine(prefs.music, area, visible, held, shop.ownedSongs) { settings, where, shown, hold, owned ->
+            combine(prefs.music, area, visible, held, shop.musicSongs) { settings, where, shown, hold, owned ->
                 State(settings, if (shown && !hold) where else MusicArea.NONE, owned.map { it.file }.toSet())
             }.collect { apply(it) }
         }

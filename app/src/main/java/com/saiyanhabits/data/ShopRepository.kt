@@ -42,6 +42,9 @@ class ShopRepository(
 
     suspend fun ownedSongsNow(): List<Song> = ownedSongs.first()
 
+    /** The songs for the background music: every song, bought or not. */
+    val musicSongs: Flow<List<Song>> = kotlinx.coroutines.flow.flow { emit(allSongs) }
+
     fun price(kind: PackKind): Int = when (kind) {
         PackKind.STANDARD -> GameConfig.SHOP_PACK_STANDARD
         PackKind.EPIC -> GameConfig.SHOP_PACK_EPIC

@@ -177,8 +177,14 @@ private enum class Tab(val route: String, val label: String, @DrawableRes val ic
     ;
 
     companion object {
-        /** The tabs in the bar right now: the shop only while it's switched on. */
-        val shown: List<Tab> get() = entries.filter { it != SHOP || GameConfig.SHOP_OPEN }
+        /** The tabs in the bar right now: the shop and the cards only while they're switched on. */
+        val shown: List<Tab> get() = entries.filter {
+            when (it) {
+                SHOP -> GameConfig.SHOP_OPEN
+                CARDS -> GameConfig.CARDS_OPEN
+                else -> true
+            }
+        }
     }
 }
 
@@ -488,6 +494,7 @@ fun SaiyanHabitsRoot() {
                     )
                 }
                 composable(Routes.CARDS) {
+                    if (!GameConfig.CARDS_OPEN) return@composable
                     com.saiyanhabits.ui.cards.CardBattleScreen(
                         onBack = { navController.navigate(Routes.HOME) { popUpTo(Routes.HOME) { inclusive = true } } },
                         onOpenDuel = { navController.navigate(Routes.DUEL) },
@@ -495,9 +502,11 @@ fun SaiyanHabitsRoot() {
                     )
                 }
                 composable(Routes.ROAD) {
+                    if (!GameConfig.CARDS_OPEN) return@composable
                     com.saiyanhabits.ui.duel.RoadScreen(onBack = { navController.popBackStack(Routes.ROAD, inclusive = true) })
                 }
                 composable(Routes.DUEL) {
+                    if (!GameConfig.CARDS_OPEN) return@composable
                     com.saiyanhabits.ui.duel.DdQuickScreen(onBack = { navController.popBackStack(Routes.DUEL, inclusive = true) })
                 }
                 composable(Routes.SHOP) {
